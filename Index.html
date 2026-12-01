@@ -365,6 +365,8 @@
     .mnav { display: flex; align-items: center; gap: 10px; }
     .mnav b { font-size: 20px; font-weight: 800; min-width: 200px; text-align: center; letter-spacing: -.01em; }
     .jd-sum { font-size: 13px; color: var(--muted); }
+    .jd-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    #jdPdf { padding: 11px 18px; font-size: 13px; }
     .jd-sum b { color: var(--ink); }
     .wk { margin-bottom: 30px; }
     .wk-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -637,7 +639,9 @@
           </div>
           <div class="jd-bar">
             <div class="mnav"><button class="mini" data-jm="-1" aria-label="Bulan sebelumnya">◀</button><b id="jdMonth"></b><button class="mini" data-jm="1" aria-label="Bulan berikutnya">▶</button></div>
-            <div class="jd-sum" id="jdSum"></div>
+            <div class="jd-right"><div class="jd-sum" id="jdSum"></div>
+              <button class="btn" id="jdPdf" type="button" title="Unduh jadwal bulan ini sebagai PDF">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export PDF</button></div>
           </div>
           <div id="jdBody"></div>
         </main>
@@ -1271,6 +1275,146 @@
     draw();
   }
 
+  // ---- PDF export of a month (jsPDF + AutoTable, loaded only when needed) ----
+  const PDF_LIBS = [
+    ['https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'],
+    ['https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'],
+  ];
+  function loadScript(urls) {
+    return urls.reduce((p, url) => p.catch(() => new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = url; el.onload = resolve; el.onerror = () => { el.remove(); reject(new Error('load ' + url)); };
+      document.head.appendChild(el);
+    })), Promise.reject(new Error('start')));
+  }
+  let pdfReady = null;
+  function loadPdfLibs() {
+    if (!pdfReady) {
+      pdfReady = loadScript(PDF_LIBS[0]).then(() => loadScript(PDF_LIBS[1]))
+        .catch(e => { pdfReady = null; throw new Error('Library PDF tidak bisa dimuat. Cek koneksi internet lalu coba lagi.'); });
+    }
+    return pdfReady;
+  }
+
+  function exportMonthPdf() {
+    const d = state.sched;
+    if (!d) return;
+    const btn = $('jdPdf');
+    busy(btn, true, 'Membuat PDF…');
+    loadPdfLibs().then(() => {
+      const doc = buildMonthPdf(d);
+      const [y, m] = d.month.split('-').map(Number);
+      doc.save('Jadwal PAW AOG JKT - ' + ID_MONTHS[m - 1] + ' ' + y + '.pdf');
+      toast('PDF diunduh.');
+    }).catch(err => toast(err.message)).finally(() => busy(btn, false));
+  }
+
+  function buildMonthPdf(d) {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 10;
+    const INK = [10, 10, 10], MUTED = [115, 115, 115], LINE = [225, 225, 225], SOFT = [245, 245, 245], GOLD = [201, 165, 75];
+    const [y, m] = d.month.split('-').map(Number);
+    // jsPDF's built-in font only knows Latin-1: swap characters it cannot draw.
+    const safe = t => String(t || '').replace(/[–—]/g, '-').replace(/[^\x20-\xFF]/g, '');
+    const info = (date, ch) => (d.infos || {})[date + '|' + ch] || {};
+
+    // Title
+    doc.setFillColor(...INK); doc.rect(0, 0, W, 22, 'F');
+    doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
+    doc.text('JADWAL PELAYANAN PAW AOG JKT', M, 10);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+    doc.text(ID_MONTHS[m - 1].toUpperCase() + ' ' + y + '   ·   CP · GANCIT · PURI · PLUIT'.replace(/·/g, '|'), M, 16.5);
+    doc.setFillColor(...GOLD); doc.circle(W - M - 2, 11, 1.6, 'F');
+    let cursor = 30;
+
+    d.weeks.forEach(w => {
+      const per = d.churches.map(c => d.slots.filter(s => s.date === w.date && s.church === c.key).sort((a, b) => a.order - b.order));
+      // Extra info lines per church (only filled ones)
+      const extra = d.churches.map(c => {
+        const i = info(w.date, c.key), out = [];
+        if (i.practiceTime || i.practicePlace) out.push(['LATIHAN', [i.practiceDate && i.practiceDate !== w.date ? fmtShort(i.practiceDate) : '', i.practiceTime, i.practicePlace ? '@' + i.practicePlace.replace(/^@/, '') : ''].filter(Boolean).join(' ')]);
+        if (i.costume) out.push(['KOSTUM', i.costume + (i.costumePic ? ' (PIC ' + i.costumePic + ')' : '')]);
+        if (i.qc) out.push(['QC', i.qc]);
+        if (i.foh || i.assistant) out.push(['SOUND', [i.foh ? 'FOH ' + i.foh : '', i.assistant ? 'Asst ' + i.assistant : ''].filter(Boolean).join(', ')]);
+        return out;
+      });
+      const nSlots = Math.max(1, ...per.map(p => p.length));
+      const nExtra = Math.max(0, ...extra.map(x => x.length));
+      const estimate = 18 + (nSlots + nExtra) * 5.2;
+      if (cursor + Math.min(estimate, H - 40) > H - 12) { doc.addPage(); cursor = 14; }
+
+      // Week heading
+      doc.setFillColor(...INK); doc.roundedRect(M, cursor - 4.6, 24, 7, 3.5, 3.5, 'F');
+      doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+      doc.text(w.label, M + 12, cursor, { align: 'center' });
+      doc.setTextColor(...INK); doc.setFontSize(10.5);
+      doc.text(safe(fmtLong(w.date)), M + 28, cursor);
+      const filled = d.slots.filter(s => s.date === w.date && s.name).length, total = d.slots.filter(s => s.date === w.date).length;
+      if (total) { doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...MUTED); doc.text(filled + '/' + total + ' terisi', W - M, cursor, { align: 'right' }); }
+
+      const head = [d.churches.map((c, i) => {
+        const g = per[i].length ? per[i][0].group : '';
+        return { content: c.label + (g ? '   ' + g : ''), colSpan: 3 };
+      })];
+      const body = [];
+      for (let r = 0; r < nSlots; r++) {
+        body.push(d.churches.flatMap((c, i) => {
+          const s = per[i][r];
+          if (!per[i].length) return r === 0 ? [{ content: 'Belum ada jadwal', colSpan: 3, styles: { textColor: MUTED, fontStyle: 'italic' } }] : [{ content: '', colSpan: 3 }];
+          if (!s) return ['', '', ''];
+          return [safe(s.position), s.name ? safe(s.name) : '-', { content: '', confirmed: !!(s.name && s.confirmed) }];
+        }));
+      }
+      for (let r = 0; r < nExtra; r++) {
+        body.push(d.churches.flatMap((c, i) => {
+          const x = extra[i][r];
+          return x ? [{ content: x[0], styles: { textColor: MUTED, fillColor: SOFT } }, { content: safe(x[1]), colSpan: 2, styles: { fillColor: SOFT } }] : [{ content: '', colSpan: 3, styles: { fillColor: SOFT } }];
+        }));
+      }
+      const colW = (W - 2 * M) / 4;
+      const columnStyles = {};
+      for (let i = 0; i < 4; i++) {
+        columnStyles[i * 3] = { cellWidth: 21, textColor: MUTED, fontSize: 6.8, fontStyle: 'bold' };
+        columnStyles[i * 3 + 1] = { cellWidth: colW - 21 - 6 };
+        columnStyles[i * 3 + 2] = { cellWidth: 6 };
+      }
+      doc.autoTable({
+        startY: cursor + 3, head, body, margin: { left: M, right: M },
+        theme: 'plain', tableWidth: W - 2 * M,
+        styles: { font: 'helvetica', fontSize: 8, cellPadding: { top: 1.3, bottom: 1.3, left: 1.6, right: 1.2 }, textColor: INK, lineColor: LINE, lineWidth: { bottom: 0.15 }, overflow: 'ellipsize', valign: 'middle' },
+        headStyles: { fillColor: INK, textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 8.5, lineWidth: 0 },
+        columnStyles,
+        rowPageBreak: 'avoid',
+        didDrawCell: data => {
+          // gold dot for confirmed; vertical separators between churches
+          if (data.section === 'body' && data.cell.raw && data.cell.raw.confirmed) {
+            doc.setFillColor(...GOLD);
+            doc.circle(data.cell.x + data.cell.width / 2, data.cell.y + data.cell.height / 2, 1.3, 'F');
+          }
+          if (data.column.index % 3 === 0 && data.column.index > 0) {
+            doc.setDrawColor(...(data.section === 'head' ? [255, 255, 255] : [200, 200, 200])); doc.setLineWidth(0.3);
+            doc.line(data.cell.x, data.cell.y, data.cell.x, data.cell.y + data.cell.height);
+          }
+        },
+      });
+      cursor = doc.lastAutoTable.finalY + 12;
+    });
+
+    // Footer on every page
+    const pages = doc.getNumberOfPages();
+    const now = new Date();
+    for (let p = 1; p <= pages; p++) {
+      doc.setPage(p);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
+      doc.setFillColor(...GOLD); doc.circle(M + 1.2, H - 6.2, 1.1, 'F');
+      doc.text('= sudah konfirmasi', M + 3.5, H - 5.5);
+      doc.text('Dibuat ' + now.getDate() + ' ' + ID_MONTHS[now.getMonth()] + ' ' + now.getFullYear() + ' · ' + safe(state.user ? state.user.name : ''), W / 2, H - 5.5, { align: 'center' });
+      doc.text('Hal. ' + p + '/' + pages, W - M, H - 5.5, { align: 'right' });
+    }
+    return doc;
+  }
+
   // ---- Editor for one service (one church on one date) ----
   function serviceEditor(date, churchKey) {
     const d = state.sched;
@@ -1887,6 +2031,7 @@
   $('vTable').onclick = () => setView('table');
   $('refresh').onclick = () => (state.page === 'users' ? loadUsers() : state.page === 'jadwal' ? (load(), loadSchedule(state.schedMonth)) : load());
   $('uq').addEventListener('input', renderUserList);
+  $('jdPdf').onclick = exportMonthPdf;
   document.addEventListener('submit', e => {
     if (e.target.id !== 'defForm') return;
     e.preventDefault();

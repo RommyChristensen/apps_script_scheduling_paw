@@ -18,6 +18,9 @@ behind a login (same system as the AOG Youth Puri dashboard).
   people first), and Streak / Terakhir / 8 minggu / Berikutnya in each volunteer's panel (optional table columns too).
 - **WhatsApp text** (WA button on each service): the team's broadcast format, with rehearsal, Kostum, PIC Kostum,
   QC Team and Sound from the service's *Info pelayanan* (JADWAL INFO tab). "Nama depan saja" for short names.
+- **Export PDF** (Jadwal page): the month as an A4 landscape PDF, one week per page, 4 churches side by side,
+  gold dot = confirmed, plus rehearsal / costume / QC / sound info. Built in the browser with jsPDF
+  (loaded from jsDelivr, cdnjs as fallback) — no extra Google permissions.
 - **Kelola Pengguna** (Admin & Core Team): add / edit / reset password / deactivate accounts, default password.
 - **Ganti password** and **Keluar**.
 
