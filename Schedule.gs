@@ -12,6 +12,14 @@
  */
 
 const SCHEDULE_SHEET_NAME = 'JADWAL';
+// Per-service info used for the WhatsApp text (one row per church per date).
+const INFO_SHEET_NAME = 'JADWAL INFO';
+const INFO_FIELDS = [
+  ['practiceDate', 'Tanggal Latihan'], ['practiceTime', 'Jam Latihan'], ['practicePlace', 'Tempat Latihan'],
+  ['costume', 'Kostum'], ['costumePic', 'PIC Kostum'], ['qc', 'QC Team'], ['foh', 'FOH'], ['assistant', 'Assistant'],
+];
+const INFO_HEADERS = ['Tanggal', 'Gereja'].concat(INFO_FIELDS.map(f => f[1])).concat(['Diperbarui oleh', 'Diperbarui pada']);
+const HISTORY_WEEKS = 12; // weeks of history sent with a month, for streaks
 const SCHEDULE_HEADERS = ['Tanggal', 'Minggu', 'Gereja', 'Group', 'Urutan', 'Posisi', 'Nama', 'Konfirmasi', 'Catatan',
   'Diperbarui oleh', 'Diperbarui pada'];
 // key = value in the Gereja column; code = value used in the database's Recommended GL column.
@@ -47,7 +55,8 @@ function isoDate_(v, display) {
 
 /** All rows of JADWAL: [{ row, date, week, church, group, order, position, name, confirmed, note, by, at }] */
 function readSchedule_(ss) {
-  const sh = scheduleSheet_(ss);
+  const sh = ss.getSheetByName(SCHEDULE_SHEET_NAME);
+  if (!sh) return [];
   const last = sh.getLastRow();
   if (last < 2) return [];
   const range = sh.getRange(2, 1, last - 1, SCHEDULE_HEADERS.length);
@@ -80,6 +89,91 @@ function writeSchedule_(ss, rows) {
     r.date, r.week, r.church, r.group, r.order, r.position, r.name, !!r.confirmed, r.note, r.by, r.at]));
 }
 
+// ───────── JADWAL INFO ─────────
+
+function infoSheet_(ss) {
+  let sh = ss.getSheetByName(INFO_SHEET_NAME);
+  if (!sh) {
+    sh = ensureSheet_(ss, INFO_SHEET_NAME, INFO_HEADERS);
+    sh.getRange('A2:J').setNumberFormat('@');
+  }
+  return sh;
+}
+
+/** { 'yyyy-MM-dd|CHURCH': { practiceDate, practiceTime, ... } } */
+function readInfo_(ss) {
+  const sh = ss.getSheetByName(INFO_SHEET_NAME);
+  const out = {};
+  if (!sh || sh.getLastRow() < 2) return out;
+  const range = sh.getRange(2, 1, sh.getLastRow() - 1, INFO_HEADERS.length);
+  const vals = range.getValues(), disp = range.getDisplayValues();
+  disp.forEach((r, i) => {
+    const date = isoDate_(vals[i][0], r[0]), church = norm_(r[1]);
+    if (!date || !church) return;
+    const info = {};
+    INFO_FIELDS.forEach((f, j) => { info[f[0]] = j === 0 ? isoDate_(vals[i][2], r[2]) : String(r[2 + j]).trim(); });
+    out[date + '|' + church] = info;
+  });
+  return out;
+}
+
+function writeInfo_(ss, map, by, at) {
+  const sh = infoSheet_(ss);
+  const keys = Object.keys(map).sort();
+  const last = sh.getLastRow();
+  if (last >= 2) sh.getRange(2, 1, last - 1, INFO_HEADERS.length).clearContent();
+  if (!keys.length) return;
+  const rows = keys.map(k => {
+    const [date, church] = k.split('|'), info = map[k];
+    return [date, church].concat(INFO_FIELDS.map(f => info[f[0]] || '')).concat([info.by || by, info.at || at]);
+  });
+  sh.getRange(2, 1, rows.length, INFO_HEADERS.length).setNumberFormat('@');
+  sh.getRange(2, 1, rows.length, INFO_HEADERS.length).setValues(rows);
+}
+
+function parseIso_(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function addDays_(iso, n) {
+  const dt = parseIso_(iso);
+  dt.setDate(dt.getDate() + n);
+  return Utilities.formatDate(dt, TIME_ZONE, 'yyyy-MM-dd');
+}
+
+/**
+ * Serving stats per (lowercased) name, as of today:
+ * { last, next, nextChurch, streak (Saturdays in a row up to the last one), count8 (last 8 weeks) }
+ */
+function serveStats_(ss) {
+  const today = Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd');
+  let lastSat = today;
+  while (parseIso_(lastSat).getDay() !== SERVICE_WEEKDAY) lastSat = addDays_(lastSat, -1);
+  const from8 = addDays_(lastSat, -7 * 7);
+  const byName = {};
+  readSchedule_(ss).forEach(r => {
+    if (!r.name) return;
+    const k = r.name.toLowerCase().replace(/\s+/g, ' ').trim();
+    (byName[k] = byName[k] || {})[r.date] = r.church;
+  });
+  const out = {};
+  Object.keys(byName).forEach(k => {
+    const dates = byName[k];
+    const all = Object.keys(dates).sort();
+    const past = all.filter(d => d <= today), future = all.filter(d => d > today);
+    let streak = 0, d = lastSat;
+    while (dates[d]) { streak++; d = addDays_(d, -7); }
+    out[k] = {
+      last: past.length ? past[past.length - 1] : '',
+      next: future.length ? future[0] : '',
+      nextChurch: future.length ? dates[future[0]] : '',
+      streak,
+      count8: past.filter(x => x >= from8).length,
+    };
+  });
+  return out;
+}
+
 /** Saturdays (yyyy-MM-dd) of a month 'yyyy-MM'. */
 function serviceDates_(month) {
   const [y, m] = month.split('-').map(Number);
@@ -105,14 +199,29 @@ function monthOf_(value) {
 
 function schedulePayload_(ss, session, month) {
   const dates = serviceDates_(month);
+  const all = readSchedule_(ss);
+  const start = month + '-01', histFrom = addDays_(start, -7 * HISTORY_WEEKS);
+  const infoAll = readInfo_(ss);
+  const infos = {}, lastInfo = {};
+  Object.keys(infoAll).sort().forEach(k => {
+    const [date, church] = k.split('|');
+    if (date.slice(0, 7) === month) infos[k] = infoAll[k];
+    // Most recent rehearsal time/place per church, as defaults for a new service.
+    if (date < addDays_(month + '-01', 40) && (infoAll[k].practiceTime || infoAll[k].practicePlace)) {
+      lastInfo[church] = { practiceTime: infoAll[k].practiceTime, practicePlace: infoAll[k].practicePlace };
+    }
+  });
   return {
+    infos,
+    lastInfo,
+    history: all.filter(r => r.name && r.date >= histFrom && r.date < start).map(r => ({ date: r.date, name: r.name })),
     month,
     weeks: dates.map(d => ({ date: d, label: weekLabel_(d) })),
     churches: SCHEDULE_CHURCHES,
     defaultPositions: DEFAULT_POSITIONS,
     positionTypes: DEFAULT_POSITIONS.concat(EXTRA_POSITIONS),
     groupOptions: GROUP_OPTIONS,
-    slots: readSchedule_(ss).filter(r => r.date.slice(0, 7) === month).map(r => {
+    slots: all.filter(r => r.date.slice(0, 7) === month).map(r => {
       const o = Object.assign({}, r); delete o.row; return o;
     }),
     canEdit: canEditVolunteers_(session),
@@ -153,6 +262,18 @@ function saveService(token, req) {
     }));
     const keep = readSchedule_(ss).filter(r => !(r.date === date && r.church === church));
     writeSchedule_(ss, keep.concat(fresh));
+    const infoMap = readInfo_(ss);
+    const key = date + '|' + church;
+    if (fresh.length && req.info) {
+      const info = {};
+      INFO_FIELDS.forEach(f => { info[f[0]] = String(req.info[f[0]] == null ? '' : req.info[f[0]]).replace(/\s+/g, ' ').trim().replace(/^[=+\-]+/, '').slice(0, 120); });
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(info.practiceDate)) info.practiceDate = '';
+      infoMap[key] = Object.assign(info, { by, at });
+      writeInfo_(ss, infoMap, by, at);
+    } else if (!fresh.length && infoMap[key]) {
+      delete infoMap[key];
+      writeInfo_(ss, infoMap, by, at);
+    }
     SpreadsheetApp.flush();
     const filled = fresh.filter(r => r.name).length;
     logChange_(ss, session, 'Jadwal', church + ' · ' + date,

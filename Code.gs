@@ -92,6 +92,7 @@ function readVolunteers_(ss) {
   };
   const titleCase = s => s.length <= 3 ? s.toUpperCase() : s.charAt(0).toUpperCase() + s.slice(1);
 
+  const stats = serveStats_(ss);
   const people = [];
   for (let r = HEADER_ROW; r < values.length; r++) {
     const row = values[r];
@@ -114,6 +115,7 @@ function readVolunteers_(ss) {
       notes: clean(row[col.notes]),
       deptLain: /^(yes|ya|true)$/i.test(clean(row[col.deptLain])),
       deptName: clean(row[col.deptName]),
+      serve: stats[name.toLowerCase().replace(/\s+/g, ' ').trim()] || { last: '', next: '', nextChurch: '', streak: 0, count8: 0 },
       cells: columns.reduce((o, c) => {
         o[c.key] = String(display[r][Number(c.key.slice(1))] || '').trim();
         return o;

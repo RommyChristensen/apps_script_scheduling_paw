@@ -14,6 +14,10 @@ behind a login (same system as the AOG Youth Puri dashboard).
   (group, positions, volunteers) and tick ✓ when a volunteer confirmed; everyone else can view. Stored one row
   per slot in the **JADWAL** tab. The name picker suggests active people with the right role and church who
   aren't scheduled elsewhere that day, and shows how often they serve this month.
+- **Streak**: 🔥 badges on the schedule (2+ Saturdays in a row, red from 3), streak in the name picker (rested
+  people first), and Streak / Terakhir / 8 minggu / Berikutnya in each volunteer's panel (optional table columns too).
+- **WhatsApp text** (WA button on each service): the team's broadcast format, with rehearsal, Kostum, PIC Kostum,
+  QC Team and Sound from the service's *Info pelayanan* (JADWAL INFO tab). "Nama depan saja" for short names.
 - **Kelola Pengguna** (Admin & Core Team): add / edit / reset password / deactivate accounts, default password.
 - **Ganti password** and **Keluar**.
 

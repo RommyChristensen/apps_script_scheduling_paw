@@ -399,6 +399,26 @@
     .xbtn { border: 1px solid var(--line); background: var(--paper); border-radius: 10px; height: 38px; font-size: 18px; line-height: 1; color: var(--muted); }
     .xbtn:hover { border-color: var(--ink); color: var(--ink); }
     .sv-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .svc-acts { margin-left: auto; display: flex; gap: 6px; }
+    .svc-head .svc-acts .mini { margin-left: 0; }
+    .wa-mini { display: grid; place-items: center; padding: 5px 9px; }
+    .streak { display: inline-block; font-style: normal; font-size: 10.5px; font-weight: 800; color: #8a6d24; }
+    .slot .streak { display: block; }
+    .streak.hot { color: #b3261e; }
+    .sv-info { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .sv-info-head { font-weight: 800; font-size: 14px; }
+    .sv-info-head span { font-weight: 500; color: var(--muted); font-size: 12.5px; margin-left: 6px; }
+    .wa-opt { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+    .wa-opt input { accent-color: var(--ink); width: 16px; height: 16px; }
+    .wa-text { width: 100%; border: 1px solid var(--line); background: var(--soft); border-radius: 12px; padding: 14px; font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; resize: vertical; outline: none; }
+    .wa-text:focus { border-color: var(--ink); background: var(--paper); }
+    a.btn { text-decoration: none; }
+    .serve-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .sv-stat { background: var(--soft); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .sv-stat span { font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+    .sv-stat b { font-size: 14px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sv-stat.hot b { color: #b3261e; }
+
     @media (max-width: 1200px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) {
       .svc-grid { grid-template-columns: 1fr; }
@@ -1094,6 +1114,20 @@
     const d = new Date(y, m - 1 + delta, 1);
     loadSchedule(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'));
   }
+  /** "lowercased name|date" for every filled slot we know (history weeks + this month). */
+  function servedSet() {
+    const set = new Set();
+    if (!state.sched) return set;
+    (state.sched.history || []).concat(state.sched.slots).forEach(s => { if (s.name) set.add(lc(s.name) + '|' + s.date); });
+    return set;
+  }
+  const addDaysIso = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const t = new Date(y, m - 1, d + n); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+  /** Saturdays in a row this person served right before `date`. */
+  function streakBefore(set, name, date) {
+    let n = 0, d = addDaysIso(date, -7);
+    while (set.has(lc(name) + '|' + d)) { n++; d = addDaysIso(d, -7); }
+    return n;
+  }
   /** Times each (lowercased) name is scheduled in the loaded month. */
   function monthCounts() {
     const c = {};
@@ -1129,19 +1163,23 @@
         (d.canEdit ? '<button class="mini" data-svc="edit"' + attrs + '>+ Buat jadwal</button>' : '') + '</div>';
     }
     const group = slots[0].group;
+    const served = servedSet();
     return '<div class="svc"><div class="svc-head"><b>' + esc(c.label) + '</b>' + (group ? '<span class="grp">' + esc(group) + '</span>' : '') +
-      (d.canEdit ? '<button class="mini" data-svc="edit"' + attrs + '>Edit</button>' : '') + '</div>' +
+      '<span class="svc-acts"><button class="mini wa-mini" data-wa' + attrs + ' title="Teks WhatsApp">' + WA_ICON + '</button>' +
+      (d.canEdit ? '<button class="mini" data-svc="edit"' + attrs + '>Edit</button>' : '') + '</span></div>' +
       slots.map(s => {
         const p = personByName(s.name);
         let warn = '';
         if (s.name && perName[lc(s.name)] > 1) warn = perName[lc(s.name)] + 'x minggu ini';
         else if (s.name && state.people.length && !p) warn = 'tidak ada di database';
         else if (p && !p.active) warn = p.status;
+        const run = s.name ? streakBefore(served, s.name, s.date) + 1 : 0; // Saturdays in a row incl. this one
+        const fire = run >= 2 ? '<em class="streak' + (run >= 3 ? ' hot' : '') + '" title="' + run + ' Sabtu berturut-turut">🔥 ' + run + ' mgg berturut</em>' : '';
         const ck = !s.name ? '<span></span>'
           : d.canEdit ? '<button class="ck' + (s.confirmed ? ' on' : '') + '" data-ck' + attrs + ' data-order="' + s.order + '" data-name="' + esc(s.name) + '" title="' + (s.confirmed ? 'Sudah konfirmasi' : 'Tandai sudah konfirmasi') + '">✓</button>'
           : '<span class="ck' + (s.confirmed ? ' on' : '') + '">✓</span>';
         return '<div class="slot"><span class="pos">' + esc(s.position) + '</span><span class="nm' + (s.name ? '' : ' none') + '" title="' + esc(s.note || '') + '">' +
-          (s.name ? esc(s.name) : '–') + (warn ? '<em class="warn">' + esc(warn) + '</em>' : '') + '</span>' + ck + '</div>';
+          (s.name ? esc(s.name) : '–') + (warn ? '<em class="warn">' + esc(warn) + '</em>' : '') + fire + '</span>' + ck + '</div>';
       }).join('') + '</div>';
   }
 
@@ -1152,17 +1190,106 @@
       .then(renderSchedule).catch(err => { btn.classList.toggle('on', !on); toast(err.message); });
   }
 
+  // ---- WhatsApp text for one service ----
+  const VOCAL_RE = /^(CO-?)?WL|WORSHIP|SINGER|VOCAL|^B\d$/i;
+  const CORE_INSTR_RE = /KEY|PIANO|GUITAR|BASS|DRUM/i;
+  const INSTR_LABELS = [[/LEAD KEY|^KEY/i, 'Lead Keys'], [/SYNTH/i, 'Synth'], [/GUITAR/i, 'Guitar'], [/BASS/i, 'Bass'], [/DRUM/i, 'Drum'], [/VIOLIN/i, 'Violin'], [/SAX/i, 'Saxophone']];
+  function serviceText(date, churchKey, short) {
+    const d = state.sched;
+    const c = d.churches.find(x => x.key === churchKey);
+    const slots = d.slots.filter(s => s.date === date && s.church === churchKey).sort((a, b) => a.order - b.order);
+    const info = (d.infos || {})[date + '|' + churchKey] || {};
+    const nm = n => (short ? n.split(' ')[0] : n);
+    const [y, m, dd] = date.split('-').map(Number);
+    const tags = name => { const p = personByName(name); return p ? p.roles.filter(r => /^(SD|MD)$/i.test(r)).map(r => r.toUpperCase()) : []; };
+    const ok = s => (s.name && s.confirmed ? '✅' : '');
+    const vocal = slots.filter(s => VOCAL_RE.test(s.position));
+    const music = slots.filter(s => !VOCAL_RE.test(s.position));
+    const hasCo = vocal.some(s => /^CO-?WL/i.test(s.position) && s.name);
+    const vocalTag = s => {
+      const pos = s.position.toUpperCase();
+      if (/\(GL\)/.test(pos)) return ' (GL)';
+      if (/^CO-?WL/.test(pos)) return ' (WL 2)';
+      if (/^WL\s*\d/.test(pos)) return ' (' + pos + ')';
+      if (/^WL/.test(pos)) return hasCo ? ' (WL 1)' : ' (WL)';
+      const t = tags(s.name); return t.length ? ' (' + t.join(', ') + ')' : '';
+    };
+    const instr = s => {
+      const base = (INSTR_LABELS.find(([re]) => re.test(s.position)) || [null, s.position.replace(/\s*\d+$/, '').toLowerCase().replace(/\b\w/g, x => x.toUpperCase())])[1];
+      const same = music.filter(x => (INSTR_LABELS.find(([re]) => re.test(x.position)) || [])[1] === base).length;
+      const num = (s.position.match(/(\d+)\s*$/) || [])[1];
+      return same > 1 && num ? base + ' ' + num : base;
+    };
+    const L = [];
+    L.push('[AOG ' + c.label + '] — (' + dd + ' ' + ID_MONTHS[m - 1] + ' ' + y + ')');
+    L.push('');
+    L.push('Jadwal Latihan: ' + fmtLong(info.practiceDate || date) + (info.practiceTime ? ' Jam ' + info.practiceTime : '') + (info.practicePlace ? ' @' + info.practicePlace.replace(/^@/, '') : ''));
+    L.push('');
+    L.push('Kostum: ' + (info.costume || ''));
+    L.push('PIC Kostum: ' + (info.costumePic ? nm(info.costumePic) : ''));
+    L.push('');
+    const gl = slots.find(s => /\(GL\)/i.test(s.position) && s.name);
+    L.push('GL: ' + (gl ? nm(gl.name) : ''));
+    L.push('');
+    L.push('QC Team : ' + (info.qc ? nm(info.qc) : ''));
+    L.push('');
+    let n = 0;
+    L.push('WL & SINGERS');
+    vocal.filter(s => s.name).forEach(s => L.push(++n + '. ' + nm(s.name) + vocalTag(s) + ok(s)));
+    L.push('');
+    L.push('MUSICIANS');
+    music.forEach(s => {
+      if (!s.name && !CORE_INSTR_RE.test(s.position)) return; // optional instrument left empty: skip
+      const t = s.name ? tags(s.name).filter(x => x === 'MD') : [];
+      L.push(++n + '. ' + instr(s) + ' — ' + (s.name ? nm(s.name) + (t.length ? ' (MD)' : '') : 'TBA') + ok(s));
+    });
+    L.push('');
+    L.push('SOUND');
+    L.push('1. FOH – ' + (info.foh ? nm(info.foh) : ''));
+    L.push('2. Assistant – ' + (info.assistant ? nm(info.assistant) : ''));
+    return L.join('\n');
+  }
+  function waExport(date, churchKey) {
+    let short = store.get('paw-wa-short') === '1';
+    const draw = () => {
+      const text = serviceText(date, churchKey, short);
+      openModal('<h3>Teks WhatsApp</h3>' +
+        '<label class="wa-opt"><input type="checkbox" id="waShort"' + (short ? ' checked' : '') + '> Nama depan saja</label>' +
+        '<textarea class="wa-text" id="waText" rows="18">' + esc(text) + '</textarea>' +
+        '<div class="modal-actions"><a class="btn ghost" id="waOpen" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(text) + '">Buka WhatsApp</a>' +
+        '<button class="btn" type="button" id="waCopy">Salin</button></div>');
+      $('modalCard').classList.add('wide');
+      $('waShort').onchange = e => { short = e.target.checked; store.set('paw-wa-short', short ? '1' : null); draw(); };
+      $('waText').oninput = e => { $('waOpen').href = 'https://wa.me/?text=' + encodeURIComponent(e.target.value); };
+      $('waCopy').onclick = () => {
+        const t = $('waText');
+        const done = () => { $('waCopy').textContent = 'Tersalin ✓'; toast('Teks disalin. Tempel di WhatsApp.'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(done, () => { t.select(); document.execCommand('copy'); done(); });
+        else { t.select(); document.execCommand('copy'); done(); }
+      };
+    };
+    draw();
+  }
+
   // ---- Editor for one service (one church on one date) ----
   function serviceEditor(date, churchKey) {
     const d = state.sched;
     const c = d.churches.find(x => x.key === churchKey);
     const existing = d.slots.filter(s => s.date === date && s.church === churchKey);
     let group = existing.length ? existing[0].group : '';
+    const last = (d.lastInfo || {})[churchKey] || {};
+    let info = Object.assign({ practiceDate: date, practiceTime: last.practiceTime || '', practicePlace: last.practicePlace || '',
+      costume: '', costumePic: '', qc: '', foh: '', assistant: '' }, (d.infos || {})[date + '|' + churchKey] || {});
+    if (!info.practiceDate) info.practiceDate = date;
+    const INFO_UI = [['practiceDate', 'Tanggal latihan', 'date'], ['practiceTime', 'Jam latihan', 'text', '13.00'],
+      ['practicePlace', 'Tempat latihan', 'text', 'mis. EK 3 GMS Puri'], ['costume', 'Kostum', 'text', ''],
+      ['costumePic', 'PIC Kostum', 'people', ''], ['qc', 'QC Team', 'people', ''], ['foh', 'Sound · FOH', 'people', ''], ['assistant', 'Sound · Assistant', 'people', '']];
     let slots = existing.length
       ? existing.map(s => ({ position: s.position, name: s.name, confirmed: s.confirmed, note: s.note }))
       : d.defaultPositions.map(p => ({ position: p, name: '', confirmed: false, note: '' }));
     const week = d.weeks.find(w => w.date === date);
     const counts = monthCounts();
+    const served = servedSet();
     // Who already serves elsewhere on this date (another church).
     const elsewhere = {};
     d.slots.filter(s => s.date === date && s.church !== churchKey && s.name).forEach(s => {
@@ -1179,13 +1306,15 @@
         const churchOk = !p.recommended.length || p.recommended.indexOf(c.code) >= 0;
         const busy = elsewhere[l] ? 'sudah di ' + elsewhere[l] : taken[l] ? 'sudah di jadwal ini' : '';
         const n = counts[l] || 0;
+        const run = streakBefore(served, p.name, date);
         const tier = !p.active ? 3 : fit && churchOk && !busy ? 0 : fit ? 1 : 2;
         const info = [n + 'x bulan ini'];
+        if (run) info.push('🔥 ' + run + ' mgg berturut');
         if (busy) info.push(busy);
         if (fit && !churchOk) info.push('biasanya ' + p.recommended.join('/'));
         if (!p.active) info.push(p.status);
-        return { name: p.name, tier, n, label: p.name + ' · ' + info.join(' · ') };
-      }).sort((a, b) => a.tier - b.tier || a.n - b.n || a.name.localeCompare(b.name));
+        return { name: p.name, tier, n, run, label: p.name + ' · ' + info.join(' · ') };
+      }).sort((a, b) => a.tier - b.tier || a.run - b.run || a.n - b.n || a.name.localeCompare(b.name));
       const groups = ['Disarankan', 'Role cocok (lainnya)', 'Volunteer lain', 'Tidak aktif'];
       const opt = r => '<option value="' + esc(r.name) + '"' + (lc(r.name) === lc(slot.name) ? ' selected' : '') + '>' + esc(r.label) + '</option>';
       let html = '<option value="">— kosong —</option>';
@@ -1205,6 +1334,7 @@
         note: r.dataset.note || '',
       }));
       group = $('svGroup').value.trim();
+      INFO_UI.forEach(f => { info[f[0]] = $('svi_' + f[0]).value.trim(); });
     }
     function draw() {
       const card = $('modalCard'), top = card.scrollTop;
@@ -1221,6 +1351,10 @@
             '<label class="cf"><input type="checkbox"' + (s.confirmed ? ' checked' : '') + (s.name ? '' : ' disabled') + '></label>' +
             '<button type="button" class="xbtn" data-sv-del="' + i + '" title="Hapus posisi">×</button></div>').join('') + '</div>' +
         '<div><button type="button" class="mini" id="svAdd">+ Tambah posisi</button></div>' +
+        '<div class="sv-info"><div class="sv-info-head">Info pelayanan <span>untuk teks WhatsApp</span></div><div class="vform">' +
+          INFO_UI.map(f => '<label class="fld">' + f[1] + '<input id="svi_' + f[0] + '" type="' + (f[2] === 'date' ? 'date' : 'text') + '"' +
+            (f[2] === 'people' ? ' list="svPeople"' : '') + ' value="' + esc(info[f[0]] || '') + '" placeholder="' + esc(f[3] || '') + '"></label>').join('') +
+        '</div><datalist id="svPeople">' + state.people.map(p => '<option value="' + esc(p.name) + '">').join('') + '</datalist></div>' +
         '<div class="form-err" id="svErr"></div>' +
         '<div class="sv-foot">' + (existing.length ? '<button type="button" class="link" id="svClear">Hapus jadwal ini</button>' : '<span></span>') +
         '<div class="modal-actions" style="margin:0"><button class="btn ghost" type="button" data-modal="no">Batal</button><button class="btn" type="button" id="svSave">Simpan</button></div></div>');
@@ -1246,7 +1380,7 @@
         collect();
         if (slots.some(s => !s.position)) { $('svErr').textContent = 'Isi nama posisi yang masih kosong, atau hapus barisnya.'; return; }
         busy($('svSave'), true, 'Menyimpan…');
-        api('saveService', { date, church: churchKey, group, slots })
+        api('saveService', { date, church: churchKey, group, slots, info })
           .then(res => { closeModal(); renderSchedule(res); toast('Jadwal ' + c.label + ' tersimpan.'); })
           .catch(err => { $('svErr').textContent = err.message; busy($('svSave'), false); });
       };
@@ -1346,6 +1480,9 @@
     const roleAt = list.findIndex(c => lc(c.label) === 'role');
     list.splice(roleAt >= 0 ? roleAt + 1 : list.length, 0,
       { key: 'v_field', label: 'Field Pelayanan', virtual: true }, { key: 'v_tags', label: 'Tags', virtual: true });
+    list.push({ key: 'v_streak', label: 'Streak (mgg berturut)', virtual: true, from: 'Jadwal' },
+      { key: 'v_last', label: 'Terakhir melayani', virtual: true, from: 'Jadwal' },
+      { key: 'v_count8', label: 'Melayani 8 mgg', virtual: true, from: 'Jadwal' });
     list.forEach(c => c.kind = kindOf(c));
     const rank = c => { const i = DEFAULT_COLS.indexOf(lc(c.label)); return i < 0 ? 100 : i; };
     return list.map((c, i) => ({ c, i })).sort((a, b) => (rank(a.c) - rank(b.c)) || (a.i - b.i)).map(x => x.c);
@@ -1359,8 +1496,12 @@
   function saveVisible() {
     try { localStorage.setItem('paw-cols', JSON.stringify(state.columns.filter(c => state.visible.has(c.key)).map(c => lc(c.label)))); } catch (e) {}
   }
+  const serveOf = p => p.serve || { last: '', next: '', nextChurch: '', streak: 0, count8: 0 };
   const val = (p, c) => c.key === 'v_field' ? fieldOf(p).join(', ')
     : c.key === 'v_tags' ? tagsOf(p).join(', ')
+    : c.key === 'v_streak' ? (serveOf(p).streak ? String(serveOf(p).streak) : '')
+    : c.key === 'v_last' ? serveOf(p).last
+    : c.key === 'v_count8' ? (serveOf(p).count8 ? String(serveOf(p).count8) : '')
     : ((p.cells || {})[c.key] || '');
 
   // ---------- Data ----------
@@ -1563,7 +1704,7 @@
       state.columns.map(c => {
         const lock = c.kind === 'name';
         return '<label><input type="checkbox" data-col="' + c.key + '"' + (state.visible.has(c.key) ? ' checked' : '') + (lock ? ' disabled' : '') + '>' +
-          esc(c.label) + (lock ? '<span class="lock">selalu tampil</span>' : c.virtual ? '<span class="virt">dari Role</span>' : '') + '</label>';
+          esc(c.label) + (lock ? '<span class="lock">selalu tampil</span>' : c.virtual ? '<span class="virt">dari ' + (c.from || 'Role') + '</span>' : '') + '</label>';
       }).join('');
   }
   function setCols(mode) {
@@ -1583,6 +1724,8 @@
   function cellHtml(p, c) {
     const v = val(p, c);
     if (c.kind === 'status') return statusPill(p);
+    if (c.key === 'v_last') return v ? esc(fmtShort(v)) : '<span class="nil">–</span>';
+    if (c.key === 'v_streak') return v ? '<span class="streak' + (Number(v) >= 3 ? ' hot' : '') + '">🔥 ' + v + '</span>' : '<span class="nil">–</span>';
     if (c.kind === 'field') return v ? fieldOf(p).map(r => '<span class="badge">' + esc(r) + '</span>').join('') : '<span class="nil">–</span>';
     if (c.kind === 'tags') return v ? tagsOf(p).map(t => '<span class="tag">' + esc(t) + '</span>').join('') : '<span class="nil">–</span>';
     if (!v) return '<span class="nil">–</span>';
@@ -1655,11 +1798,21 @@
         '<div class="status' + (p.active ? '' : ' off') + '"><span class="dot ' + (p.active ? 'on' : 'off') + '"></span>' + esc(p.status) + '</div>' +
         (canEdit() ? '<div class="drawer-acts"><button class="dbtn" data-vact="edit" data-vid="' + p.id + '">Edit</button><button class="dbtn" data-vact="delete" data-vid="' + p.id + '">Hapus</button></div>' : '') +
       '</div>' +
-      '<div class="drawer-body">' + rows.join('') + notes.join('') + '</div>';
+      '<div class="drawer-body">' + serveBlock(p) + rows.join('') + notes.join('') + '</div>';
     $('drawer').classList.add('open');
     $('drawer').setAttribute('aria-hidden', 'false');
     $('scrim').classList.add('open');
     $('closeDrawer').onclick = closeDrawer;
+  }
+  const fmtShort = iso => { const [y, m, d] = String(iso).split('-').map(Number); return d ? d + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][m - 1] + ' ' + y : iso; };
+  function serveBlock(p) {
+    const s = serveOf(p);
+    const cell = (k, v, cls) => '<div class="sv-stat' + (cls ? ' ' + cls : '') + '"><span>' + k + '</span><b>' + v + '</b></div>';
+    return '<div class="serve-box">' +
+      cell('Streak', s.streak ? '🔥 ' + s.streak + ' mgg' : '–', s.streak >= 3 ? 'hot' : '') +
+      cell('8 minggu', s.count8 + 'x') +
+      cell('Terakhir', s.last ? fmtShort(s.last) : '–') +
+      cell('Berikutnya', s.next ? fmtShort(s.next) + (s.nextChurch ? ' · ' + esc(s.nextChurch) : '') : '–') + '</div>';
   }
   function closeDrawer() {
     $('drawer').classList.remove('open');
@@ -1686,6 +1839,8 @@
     if (e.target === $('modal')) { closeModal(false); return; }
     const jm = e.target.closest('[data-jm]');
     if (jm) { shiftMonth(Number(jm.dataset.jm)); return; }
+    const wab = e.target.closest('[data-wa]');
+    if (wab) { waExport(wab.dataset.date, wab.dataset.church); return; }
     const sv = e.target.closest('[data-svc]');
     if (sv) { serviceEditor(sv.dataset.date, sv.dataset.church); return; }
     const ckb = e.target.closest('button[data-ck]');
@@ -1777,6 +1932,7 @@
         String(2019 + i % 7), 'Jl. Contoh No. ' + (i + 1) + ', Jakarta Barat', ['Member', 'Sponsor', 'CG Leader', 'Coach'][i % 4],
         '@' + f.toLowerCase(), i % 6 === 0 ? 'Contoh catatan' : ''];
       p.cells = {}; columns.forEach((c, j) => p.cells[c.key] = vals[j] || '');
+      p.serve = { last: i % 3 ? '2026-11-28' : '', next: i % 4 ? '' : '2026-12-12', nextChurch: 'CP', streak: i % 5, count8: i % 6 };
       return p;
     }) };
   })();
