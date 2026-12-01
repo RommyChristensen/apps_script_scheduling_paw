@@ -498,6 +498,44 @@
       .song-row .chips { grid-column: 2; flex-wrap: wrap; }
     }
 
+    /* ---------- Detail Aransemen & Bank Lirik ---------- */
+    .cover.xs { width: 40px; flex: none; border-radius: 9px; box-shadow: none; }
+    .cover.xs .ph { font-size: 12px; }
+    .cover.xs .ph i { width: 4px; height: 4px; }
+    .x-row { grid-template-columns: 40px minmax(0, 1fr) auto; }
+    .x-row:disabled { cursor: default; opacity: .6; }
+    .xf button { font-size: 12.5px; font-weight: 700; padding: 8px 13px; }
+    .x-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .x-btn { text-align: left; border: 1.5px solid var(--ink); border-radius: 14px; padding: 12px 14px; background: var(--paper); display: flex; flex-direction: column; gap: 2px; }
+    .x-btn b { font-size: 13.5px; font-weight: 800; }
+    .x-btn span { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .x-btn:hover { background: var(--ink); color: #fff; }
+    .x-btn:hover span { color: var(--gold); }
+    .x-btn.new { border-style: dashed; border-color: #c8c8c8; }
+    .x-btn.off { border: 1px dashed var(--line); color: var(--muted); }
+    .x-head { display: flex; gap: 14px; align-items: center; }
+    .x-head h3 { margin: 0; }
+    .x-head p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+    .x-head p b { color: var(--ink); }
+    .x-kind { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a6d24; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .da-view { display: flex; flex-direction: column; gap: 14px; }
+    .da-sec { display: flex; flex-direction: column; gap: 6px; }
+    .da-name { align-self: flex-start; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; padding: 5px 12px; border-radius: 999px; }
+    .da-sec pre, .lyr-view { margin: 0; white-space: pre-wrap; background: var(--soft); border-radius: 12px; padding: 12px 16px; }
+    .da-sec pre { font: 600 16px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .02em; }
+    .lyr-view { font: 15px/1.75 inherit; font-family: inherit; max-height: 60vh; overflow: auto; }
+    .da-rows { display: flex; flex-direction: column; gap: 12px; }
+    .da-row { border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .da-row-top { display: grid; grid-template-columns: minmax(0, 1fr) 38px 38px 38px; gap: 6px; }
+    .da-in { border: 1px solid var(--line); background: var(--soft); border-radius: 10px; padding: 9px 12px; font: 800 13px/1.2 inherit; font-family: inherit; letter-spacing: .06em; text-transform: uppercase; outline: none; min-width: 0; }
+    .da-in:focus, .da-row textarea:focus, .lyr-edit:focus { border-color: var(--ink); background: var(--paper); }
+    .xbtn:disabled { opacity: .35; cursor: default; }
+    .da-row textarea, .lyr-edit { width: 100%; border: 1px solid var(--line); background: var(--soft); border-radius: 10px; padding: 10px 12px; outline: none; resize: vertical; }
+    .da-row textarea { font: 600 15px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .lyr-edit { font: 15px/1.7 inherit; font-family: inherit; min-height: 300px; }
+    .da-row textarea::placeholder, .lyr-edit::placeholder { color: #c4c4c4; font-style: italic; font-weight: 500; }
+    @media (max-width: 640px) { .x-row { grid-template-columns: 40px minmax(0, 1fr); } .x-row .chips { grid-column: 2; } }
+
     /* ---------- Modal + toast ---------- */
     .modal { position: fixed; inset: 0; z-index: 40; background: rgba(10,10,10,.45); display: grid; place-items: center; padding: 16px; }
     .modal-card { background: var(--paper); border-radius: 22px; width: min(460px, 100%); padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.4); max-height: calc(100vh - 32px); overflow: auto; }
@@ -615,7 +653,9 @@
         <button class="nav-item" data-page="data"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14.8c1.7.8 2.8 2.5 3.2 5.2"/></svg>Data Volunteer</button>
         <button class="nav-item" data-page="jadwal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17.5h6"/></svg>Jadwal</button>
         <div class="side-label">Tools</div>
-        <button class="nav-item" data-page="songs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Song Bank</button>
+        <button class="nav-item" data-page="songs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Bank Lagu</button>
+        <button class="nav-item" data-page="da"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 10h10M4 15h16M4 20h8"/><circle cx="19" cy="10" r="1.6" fill="currentColor"/><circle cx="15" cy="20" r="1.6" fill="currentColor"/></svg>Detail Aransemen</button>
+        <button class="nav-item" data-page="lirik"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>Bank Lirik</button>
         <div class="side-label" data-mgr>Pengaturan</div>
         <button class="nav-item" data-page="users" data-mgr><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.9-3.4 3.6-5.5 7-5.5"/><circle cx="18" cy="17" r="2.5"/><path d="M18 13v1.5M18 19.5V21M21.5 17H20M16 17h-1.5"/></svg>Kelola Pengguna</button>
       </nav>
@@ -717,11 +757,11 @@
         </main>
       </div>
 
-      <!-- Song Bank -->
+      <!-- Bank Lagu (Song Bank) -->
       <div class="page" data-view="songs">
         <main class="wrap page-pad">
           <div class="page-head">
-            <span class="section-pill">Song Bank</span>
+            <span class="section-pill">Bank Lagu</span>
             <p>Bank lagu PAW: album, referensi, lirik, BPM, key dan struktur lagu.</p>
           </div>
           <div class="toolbar" id="sbTools">
@@ -738,6 +778,44 @@
             <div class="sb-count" id="sbCount"></div>
           </div>
           <div id="sbBody"></div>
+        </main>
+      </div>
+
+      <!-- Detail Aransemen -->
+      <div class="page" data-view="da">
+        <main class="wrap page-pad">
+          <div class="page-head">
+            <span class="section-pill">Detail Aransemen</span>
+            <p>Chord bernomor per bagian lagu. Klik lagu untuk melihat atau membuat detail aransemennya.</p>
+          </div>
+          <div class="toolbar">
+            <label class="search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="daq" type="search" placeholder="Cari lagu, artis atau album…" autocomplete="off">
+            </label>
+            <div class="seg xf" role="tablist"><button data-xf="da" data-v="all" class="on">Semua</button><button data-xf="da" data-v="has">Sudah ada</button><button data-xf="da" data-v="none">Belum ada</button></div>
+            <div class="sb-count" id="daSum"></div>
+          </div>
+          <div id="daBody"></div>
+        </main>
+      </div>
+
+      <!-- Bank Lirik -->
+      <div class="page" data-view="lirik">
+        <main class="wrap page-pad">
+          <div class="page-head">
+            <span class="section-pill">Bank Lirik</span>
+            <p>Lirik lagu dalam format teks. Klik lagu untuk melihat atau menulis liriknya.</p>
+          </div>
+          <div class="toolbar">
+            <label class="search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="lyq" type="search" placeholder="Cari judul, artis atau isi lirik…" autocomplete="off">
+            </label>
+            <div class="seg xf" role="tablist"><button data-xf="lirik" data-v="all" class="on">Semua</button><button data-xf="lirik" data-v="has">Sudah ada</button><button data-xf="lirik" data-v="none">Belum ada</button></div>
+            <div class="sb-count" id="lySum"></div>
+          </div>
+          <div id="lyBody"></div>
         </main>
       </div>
 
@@ -888,7 +966,7 @@
 
   function showPage(page) {
     if (page === 'users' && !(state.user && state.user.canManageUsers)) page = 'dashboard';
-    if (['dashboard', 'data', 'jadwal', 'songs', 'users', 'account'].indexOf(page) < 0) page = 'dashboard';
+    if (['dashboard', 'data', 'jadwal', 'songs', 'da', 'lirik', 'users', 'account'].indexOf(page) < 0) page = 'dashboard';
     state.page = page;
     store.set(PAGE_KEY, page);
     document.querySelectorAll('.page').forEach(el => el.hidden = el.dataset.view !== page);
@@ -898,6 +976,7 @@
     if (page === 'users') loadUsers();
     if (page === 'jadwal') loadSchedule();
     if (page === 'songs') loadSongs();
+    if (page === 'da' || page === 'lirik') loadExtra(page);
     if (page === 'account') { ['acOld', 'acNew', 'acNew2'].forEach(id => $(id).value = ''); $('acErr').textContent = ''; }
     window.scrollTo(0, 0);
   }
@@ -1643,7 +1722,7 @@
   function loadSongs() {
     if (!state.songs) $('sbBody').innerHTML = '<div class="skeleton" style="height:320px"></div>';
     api('getSongs').then(renderSongs).catch(err => {
-      $('sbBody').innerHTML = '<div class="error"><b>Tidak bisa memuat Song Bank.</b><br><span style="color:var(--muted)">' + esc(err.message) + '</span></div>';
+      $('sbBody').innerHTML = '<div class="error"><b>Tidak bisa memuat Bank Lagu.</b><br><span style="color:var(--muted)">' + esc(err.message) + '</span></div>';
     });
   }
 
@@ -1670,6 +1749,10 @@
   function renderSongs(d) {
     if (d) state.songs = d;
     if (!state.songs) return;
+    // Keep an open song panel in sync (e.g. "+ Buat" → "7 bagian" after saving a DA).
+    const open = $('drawer').classList.contains('open') && $('drawer').dataset.openSong;
+    if (d && open) { if (state.songs.songs.some(x => x.id === open)) openSong(open); else closeDrawer(); }
+    if (state.page === 'da' || state.page === 'lirik') renderExtraPage(state.page);
     $('sbAdd').hidden = !sbCanEdit();
     $('sbSort').value = state.sbSort;
     const q = lc($('sbq').value);
@@ -1688,7 +1771,7 @@
       : x.artist.localeCompare(y.artist) || x.album.localeCompare(y.album));
     $('sbCount').innerHTML = '<b>' + albums.length + '</b> album · <b>' + albums.reduce((n, a) => n + a.songs.length, 0) + '</b>' + (q ? ' dari ' + total : '') + ' lagu';
     if (!albums.length) {
-      $('sbBody').innerHTML = '<div class="empty"><b>' + (total ? 'Tidak ada yang cocok' : 'Song Bank masih kosong') + '</b>' +
+      $('sbBody').innerHTML = '<div class="empty"><b>' + (total ? 'Tidak ada yang cocok' : 'Bank Lagu masih kosong') + '</b>' +
         (total ? 'Coba kata kunci lain.' : sbCanEdit() ? 'Klik <b>+ Tambah lagu</b> untuk lagu pertama.' : 'Belum ada lagu.') + '</div>';
       return;
     }
@@ -1729,6 +1812,14 @@
     };
   }
 
+  function extraButtons(s) {
+    const a = arrOf(s.id), l = lyrOf(s.id), ed = sbCanEdit();
+    const b = (kind, title, ok, info) => (ok || ed)
+      ? '<button class="x-btn' + (ok ? '' : ' new') + '" data-open-x="' + kind + '" data-xid="' + esc(s.id) + '"><b>' + title + '</b><span>' + (ok ? info : '+ Buat') + '</span></button>'
+      : '<div class="x-btn off"><b>' + title + '</b><span>Belum ada</span></div>';
+    return '<div class="x-btns">' + b('da', 'Detail Aransemen', !!a, a ? a.sections.length + ' bagian' : '') +
+      b('lirik', 'Lirik', !!l, l ? l.text.split('\n').filter(t => t.trim()).length + ' baris' : '') + '</div>';
+  }
   function openSong(id) {
     const s = state.songs.songs.find(x => x.id === id);
     if (!s) return;
@@ -1741,7 +1832,7 @@
         '<div class="song-facts"><span><small>Key</small>' + esc(s.key || '–') + '</span><span><small>BPM</small>' + esc(s.bpm || '–') + '</span></div>' +
         (ed ? '<div class="drawer-acts"><button class="dbtn" data-sb-act="edit" data-sid="' + esc(s.id) + '">Edit</button><button class="dbtn" data-sb-act="delete" data-sid="' + esc(s.id) + '">Hapus</button></div>' : '') +
       '</div>' +
-      '<div class="drawer-body">' +
+      '<div class="drawer-body">' + extraButtons(s) +
         (s.youtube ? '<a class="yt" href="' + esc(s.youtube) + '" target="_blank" rel="noopener">' +
           (yt ? '<img src="https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg" alt="" referrerpolicy="no-referrer">' : '') +
           '<span class="yt-play">▶ Tonton referensi di YouTube</span></a>' : '') +
@@ -1751,6 +1842,7 @@
         '<p class="song-by">Ditambahkan oleh ' + esc(s.createdBy || '–') + (s.createdAt ? ' · ' + esc(s.createdAt) : '') +
           (s.updatedAt && s.updatedAt !== s.createdAt ? '<br>Diperbarui oleh ' + esc(s.updatedBy || '–') + ' · ' + esc(s.updatedAt) : '') + '</p>' +
       '</div>';
+    $('drawer').dataset.openSong = s.id;
     $('drawer').classList.add('open');
     $('drawer').setAttribute('aria-hidden', 'false');
     $('scrim').classList.add('open');
@@ -1869,6 +1961,164 @@
       .then(ok => ok && api('deleteSong', { id }).then(res => { closeDrawer(); renderSongs(res); toast('Lagu dihapus.'); }).catch(err => toast(err.message)));
   }
 
+  // ---------- Detail Aransemen (DA) & Bank Lirik ----------
+  const SECTION_NAMES = ['INTRO', 'VERSE', 'VERSE 1', 'VERSE 2', 'VERSE 3', 'PRE-CHORUS', 'CHORUS', 'CHORUS 2', 'POST-CHORUS', 'BRIDGE',
+    'INTERLUDE', 'INSTRUMENTAL', 'TAG', 'REFRAIN', 'OUTRO', 'ENDING'];
+  const arrOf = id => (state.songs && state.songs.arrangements && state.songs.arrangements[id]) || null;
+  const lyrOf = id => (state.songs && state.songs.lyrics && state.songs.lyrics[id]) || null;
+  const songOf = id => state.songs.songs.find(x => x.id === id);
+  state.extraFilter = { da: 'all', lirik: 'all' };
+
+  /** "Intro\nVerse 1 - Verse 2\nChorus x2" → ['INTRO', 'VERSE 1', 'VERSE 2', 'CHORUS'] (unique, in order). */
+  function sectionsFromStructure(structure) {
+    const seen = {}, out = [];
+    String(structure || '').split(/\n|,|-(?=\s)|\s-|→|>|\|/).forEach(part => {
+      const name = part.replace(/\(.*?\)/g, '').replace(/\s*[x×]\s*\d+\s*$/i, '').replace(/\s+/g, ' ').trim().toUpperCase();
+      if (name && name.length <= 40 && !seen[name]) { seen[name] = 1; out.push(name); }
+    });
+    return out;
+  }
+  function daText(s, a) {
+    return [s.title + (s.key ? ' · ' + s.key : '') + (s.bpm ? ' · ' + s.bpm + ' BPM' : ''), '']
+      .concat(a.sections.flatMap(x => [x.section, x.chords, ''])).join('\n').trim();
+  }
+  function copyText(text, btn) {
+    const done = () => { if (btn) btn.textContent = 'Tersalin ✓'; toast('Disalin.'); };
+    const fallback = () => { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
+  const songHeadHtml = s => '<div class="x-head">' + coverHtml(sbAlbums().find(a => a.key === sbKey(s.artist, s.album)) || { album: s.album, coverId: '' }, 'sm') +
+    '<div><h3>' + esc(s.title) + '</h3><p>' + esc(s.artist) + ' · ' + esc(s.album) + (s.key ? ' · <b>' + esc(s.key) + '</b>' : '') + (s.bpm ? ' · ' + esc(s.bpm) + ' BPM' : '') + '</p></div></div>';
+
+  // ---- Viewers ----
+  function viewArrangement(id) {
+    const s = songOf(id), a = arrOf(id);
+    if (!s) return;
+    if (!a) { if (sbCanEdit()) editArrangement(id); return; }
+    openModal(songHeadHtml(s) + '<div class="x-kind">Detail Aransemen</div>' +
+      '<div class="da-view">' + a.sections.map(x => '<div class="da-sec"><span class="da-name">' + esc(x.section) + '</span><pre>' + esc(x.chords || '–') + '</pre></div>').join('') + '</div>' +
+      '<p class="song-by">Diperbarui oleh ' + esc(a.by || '–') + (a.at ? ' · ' + esc(a.at) : '') + '</p>' +
+      '<div class="modal-actions"><button class="btn ghost" type="button" data-modal="no">Tutup</button>' +
+      '<button class="btn ghost" type="button" id="daCopy">Salin</button>' + (sbCanEdit() ? '<button class="btn" type="button" id="daEdit">Edit</button>' : '') + '</div>');
+    $('modalCard').classList.add('wide');
+    $('daCopy').onclick = e => copyText(daText(s, a), e.target);
+    if ($('daEdit')) $('daEdit').onclick = () => editArrangement(id);
+  }
+  function viewLyrics(id) {
+    const s = songOf(id), l = lyrOf(id);
+    if (!s) return;
+    if (!l) { if (sbCanEdit()) editLyrics(id); return; }
+    openModal(songHeadHtml(s) + '<div class="x-kind">Lirik</div><pre class="lyr-view">' + esc(l.text) + '</pre>' +
+      '<p class="song-by">Diperbarui oleh ' + esc(l.by || '–') + (l.at ? ' · ' + esc(l.at) : '') + '</p>' +
+      '<div class="modal-actions"><button class="btn ghost" type="button" data-modal="no">Tutup</button>' +
+      '<button class="btn ghost" type="button" id="lyCopy">Salin</button>' + (sbCanEdit() ? '<button class="btn" type="button" id="lyEdit">Edit</button>' : '') + '</div>');
+    $('modalCard').classList.add('wide');
+    $('lyCopy').onclick = e => copyText(s.title + '\n\n' + l.text, e.target);
+    if ($('lyEdit')) $('lyEdit').onclick = () => editLyrics(id);
+  }
+
+  // ---- Editors ----
+  function editArrangement(id) {
+    const s = songOf(id), a = arrOf(id);
+    let secs = a ? a.sections.map(x => ({ section: x.section, chords: x.chords }))
+      : (sectionsFromStructure(s.structure).length ? sectionsFromStructure(s.structure) : ['INTRO', 'VERSE', 'CHORUS']).map(n => ({ section: n, chords: '' }));
+    const collect = () => {
+      secs = [...document.querySelectorAll('#daRows .da-row')].map(r => ({ section: r.querySelector('.da-in').value, chords: r.querySelector('textarea').value }));
+    };
+    const draw = () => {
+      const top = $('modalCard').scrollTop;
+      openModal(songHeadHtml(s) + '<div class="x-kind">' + (a ? 'Edit' : 'Buat') + ' Detail Aransemen</div>' +
+        (!a && s.structure ? '<p class="fine-l" style="margin-top:-6px">Bagian diambil dari struktur lagu. Ubah, urutkan atau hapus sesuai kebutuhan.</p>' : '') +
+        '<datalist id="daNames">' + SECTION_NAMES.map(n => '<option value="' + n + '">').join('') + '</datalist>' +
+        '<div id="daRows" class="da-rows">' + secs.map((x, i) =>
+          '<div class="da-row"><div class="da-row-top"><input class="da-in" list="daNames" value="' + esc(x.section) + '" placeholder="NAMA BAGIAN">' +
+            '<button type="button" class="xbtn" data-da-mv="' + i + ':-1" title="Naik"' + (i ? '' : ' disabled') + '>↑</button>' +
+            '<button type="button" class="xbtn" data-da-mv="' + i + ':1" title="Turun"' + (i < secs.length - 1 ? '' : ' disabled') + '>↓</button>' +
+            '<button type="button" class="xbtn" data-da-del="' + i + '" title="Hapus bagian">×</button></div>' +
+            '<textarea rows="3" spellcheck="false" placeholder="mis. 1... 2... 3... 4...">' + esc(x.chords) + '</textarea></div>').join('') + '</div>' +
+        '<div><button type="button" class="mini" id="daAdd">+ Tambah bagian</button></div>' +
+        '<div class="form-err" id="daErr"></div>' +
+        '<div class="sv-foot">' + (a ? '<button type="button" class="link" id="daClear">Hapus detail aransemen</button>' : '<span></span>') +
+        '<div class="modal-actions" style="margin:0"><button class="btn ghost" type="button" data-modal="no">Batal</button><button class="btn" type="button" id="daSave">Simpan</button></div></div>');
+      $('modalCard').classList.add('wide');
+      $('modalCard').scrollTop = top;
+      $('daRows').addEventListener('click', e => {
+        const mv = e.target.closest('[data-da-mv]'), del = e.target.closest('[data-da-del]');
+        if (mv) { collect(); const [i, d] = mv.dataset.daMv.split(':').map(Number); const t = secs[i]; secs[i] = secs[i + d]; secs[i + d] = t; draw(); }
+        if (del) { collect(); secs.splice(Number(del.dataset.daDel), 1); draw(); }
+      });
+      $('daAdd').onclick = () => { collect(); secs.push({ section: '', chords: '' }); draw(); setTimeout(() => { const ins = document.querySelectorAll('#daRows .da-in'); ins[ins.length - 1].focus(); }, 30); };
+      const save = list => {
+        busy($('daSave'), true, 'Menyimpan…');
+        api('saveArrangement', { songId: id, sections: list })
+          .then(res => { renderSongs(res); toast(list.length ? 'Detail aransemen tersimpan.' : 'Detail aransemen dihapus.'); if (list.length) viewArrangement(id); else closeModal(); })
+          .catch(err => { $('daErr').textContent = err.message; busy($('daSave'), false); });
+      };
+      $('daSave').onclick = () => {
+        collect();
+        const list = secs.filter(x => x.section.trim() || x.chords.trim());
+        if (list.some(x => !x.section.trim())) { $('daErr').textContent = 'Setiap bagian perlu nama (mis. VERSE, CHORUS).'; return; }
+        if (!list.length) { $('daErr').textContent = 'Isi minimal satu bagian.'; return; }
+        save(list);
+      };
+      if ($('daClear')) $('daClear').onclick = () => confirmBox('Hapus detail aransemen?', 'Semua bagian chord <b>' + esc(s.title) + '</b> dihapus.', 'Hapus')
+        .then(ok => { if (!ok) { draw(); return; } api('saveArrangement', { songId: id, sections: [] }).then(res => { renderSongs(res); toast('Detail aransemen dihapus.'); }).catch(err => toast(err.message)); });
+    };
+    draw();
+  }
+  function editLyrics(id) {
+    const s = songOf(id), l = lyrOf(id);
+    openModal(songHeadHtml(s) + '<div class="x-kind">' + (l ? 'Edit' : 'Buat') + ' Lirik</div>' +
+      '<textarea class="lyr-edit" id="lyText" rows="18" placeholder="VERSE 1&#10;I love You Lord&#10;...&#10;&#10;CHORUS&#10;...">' + esc(l ? l.text : '') + '</textarea>' +
+      '<div class="form-err" id="lyErr"></div>' +
+      '<div class="sv-foot">' + (l ? '<button type="button" class="link" id="lyClear">Hapus lirik</button>' : '<span></span>') +
+      '<div class="modal-actions" style="margin:0"><button class="btn ghost" type="button" data-modal="no">Batal</button><button class="btn" type="button" id="lySave">Simpan</button></div></div>');
+    $('modalCard').classList.add('wide');
+    setTimeout(() => $('lyText').focus(), 50);
+    $('lySave').onclick = () => {
+      if (!$('lyText').value.trim()) { $('lyErr').textContent = 'Lirik masih kosong.'; return; }
+      busy($('lySave'), true, 'Menyimpan…');
+      api('saveLyrics', { songId: id, text: $('lyText').value })
+        .then(res => { renderSongs(res); toast('Lirik tersimpan.'); viewLyrics(id); })
+        .catch(err => { $('lyErr').textContent = err.message; busy($('lySave'), false); });
+    };
+    if ($('lyClear')) $('lyClear').onclick = () => confirmBox('Hapus lirik?', 'Lirik <b>' + esc(s.title) + '</b> dihapus.', 'Hapus')
+      .then(ok => { if (!ok) { editLyrics(id); return; } api('saveLyrics', { songId: id, text: '' }).then(res => { renderSongs(res); toast('Lirik dihapus.'); }).catch(err => toast(err.message)); });
+  }
+
+  // ---- The two Tools pages: a song list ----
+  function renderExtraPage(kind) {
+    const box = $(kind === 'da' ? 'daBody' : 'lyBody');
+    if (!state.songs) { box.innerHTML = '<div class="skeleton" style="height:280px"></div>'; return; }
+    const q = lc($(kind === 'da' ? 'daq' : 'lyq').value);
+    const f = state.extraFilter[kind];
+    const has = s => kind === 'da' ? !!arrOf(s.id) : !!lyrOf(s.id);
+    const all = state.songs.songs.slice().sort((x, y) => x.title.localeCompare(y.title));
+    const list = all.filter(s => (f === 'all' || (f === 'has') === has(s)) &&
+      (!q || lc(s.title + ' ' + s.artist + ' ' + s.album + ' ' + (kind === 'lirik' && lyrOf(s.id) ? lyrOf(s.id).text : '')).includes(q)));
+    const nHas = all.filter(has).length;
+    $(kind === 'da' ? 'daSum' : 'lySum').innerHTML = '<b>' + nHas + '</b>/' + all.length + ' lagu sudah punya ' + (kind === 'da' ? 'detail aransemen' : 'lirik');
+    document.querySelectorAll('[data-xf="' + kind + '"]').forEach(b => b.classList.toggle('on', b.dataset.v === f));
+    if (!all.length) { box.innerHTML = '<div class="empty"><b>Belum ada lagu</b>Tambahkan lagu dulu di Bank Lagu.</div>'; return; }
+    if (!list.length) { box.innerHTML = '<div class="empty"><b>Tidak ada yang cocok</b>Coba kata kunci atau filter lain.</div>'; return; }
+    box.innerHTML = '<div class="song-list">' + list.map(s => {
+      const a = arrOf(s.id), l = lyrOf(s.id);
+      const info = kind === 'da' ? (a ? a.sections.map(x => x.section).join(' · ') : '') : (l ? l.text.split('\n').find(t => t.trim()) || '' : '');
+      const chip = has(s) ? '<i class="chip-k">' + (kind === 'da' ? a.sections.length + ' bagian' : l.text.split('\n').filter(t => t.trim()).length + ' baris') + '</i>'
+        : '<i class="chip-i">Belum ada</i>';
+      const al = sbAlbums().find(x => x.key === sbKey(s.artist, s.album)) || { album: s.album, coverId: '' };
+      return '<button class="song-row x-row" data-x="' + kind + '" data-xid="' + esc(s.id) + '"' + (!has(s) && !sbCanEdit() ? ' disabled' : '') + '>' + coverHtml(al, 'xs') +
+        '<span class="sn"><b>' + esc(s.title) + '</b><small>' + esc(s.artist + ' · ' + s.album) + (info ? ' — ' + esc(info) : '') + '</small></span>' +
+        '<span class="chips">' + (s.key ? '<i class="chip-i">' + esc(s.key) + '</i>' : '') + chip + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function loadExtra(kind) {
+    renderExtraPage(kind);
+    api('getSongs').then(d => { state.songs = d; renderExtraPage(kind); }).catch(err => {
+      $(kind === 'da' ? 'daBody' : 'lyBody').innerHTML = '<div class="error"><b>Tidak bisa memuat data.</b><br><span style="color:var(--muted)">' + esc(err.message) + '</span></div>';
+    });
+  }
+
   // ---------- Demo server (only when the page is opened outside Apps Script) ----------
   function demoServer(fn, args) {
     const db = demoServer.db || (demoServer.db = {
@@ -1907,8 +2157,10 @@
         db.songs = db.songs || [{ id: 's1', title: 'Goodness of God', artist: 'Bethel Music', album: 'Victory', youtube: 'https://youtu.be/l9AzO1FMgM8', bpm: '63', key: 'Ab', structure: 'Intro - Verse 1 - Chorus - Verse 2 - Chorus - Bridge - Chorus', lyricsId: '', lyricsName: '', createdBy: 'rommy (Admin)', createdAt: '2026-12-01 09:00' }];
         if (fn === 'saveSong') { const r = args[1]; const x = r.id ? db.songs.find(z => z.id === r.id) : (db.songs.push({ id: 's' + Date.now(), createdBy: 'rommy (Admin)', createdAt: 'baru saja' }), db.songs[db.songs.length - 1]); Object.assign(x, { title: r.title, artist: r.artist, album: r.album, youtube: r.youtube, bpm: r.bpm, key: r.key, structure: r.structure }); return { songs: db.songs, albums: [], canEdit: true, id: x.id }; }
         if (fn === 'deleteSong') db.songs = db.songs.filter(z => z.id !== args[1].id);
-        return { songs: db.songs, albums: [], canEdit: true };
+        return { songs: db.songs, albums: [], arrangements: db.arr || {}, lyrics: db.lyr || {}, canEdit: true };
       }
+      case 'saveArrangement': db.arr = db.arr || {}; if (args[1].sections.length) db.arr[args[1].songId] = { sections: args[1].sections, by: 'rommy (Admin)', at: 'baru saja' }; else delete db.arr[args[1].songId]; return { songs: db.songs, albums: [], arrangements: db.arr, lyrics: db.lyr || {}, canEdit: true };
+      case 'saveLyrics': db.lyr = db.lyr || {}; if (args[1].text) db.lyr[args[1].songId] = { text: args[1].text, by: 'rommy (Admin)', at: 'baru saja' }; else delete db.lyr[args[1].songId]; return { songs: db.songs, albums: [], arrangements: db.arr || {}, lyrics: db.lyr, canEdit: true };
       case 'getSchedule': case 'saveService': case 'setSlotConfirm': {
         const month = (fn === 'getSchedule' ? args[1] : args[1].date) || new Date().toISOString().slice(0, 7);
         const mo = String(month).slice(0, 7), [yy, mm] = mo.split('-').map(Number);
@@ -2271,6 +2523,7 @@
       rows.push('<div class="field"><div class="k">' + esc(c.label) + '</div><div class="v">' + html + '</div></div>');
     });
     const tags = tagsOf(p);
+    $('drawer').dataset.openSong = '';
     $('drawer').innerHTML =
       '<div class="drawer-head"><button class="close" id="closeDrawer" aria-label="Close">✕</button>' +
         '<div class="avatar">' + esc(initials(p.name)) + '</div><h3>' + esc(p.name) + '</h3>' +
@@ -2317,6 +2570,12 @@
     const md = e.target.closest('[data-modal]');
     if (md) { closeModal(md.dataset.modal === 'yes'); return; }
     if (e.target === $('modal')) { closeModal(false); return; }
+    const xr = e.target.closest('[data-x]');
+    if (xr) { (xr.dataset.x === 'da' ? viewArrangement : viewLyrics)(xr.dataset.xid); return; }
+    const xf = e.target.closest('[data-xf]');
+    if (xf) { state.extraFilter[xf.dataset.xf] = xf.dataset.v; renderExtraPage(xf.dataset.xf); return; }
+    const od = e.target.closest('[data-open-x]');
+    if (od) { (od.dataset.openX === 'da' ? viewArrangement : viewLyrics)(od.dataset.xid); return; }
     const sbA = e.target.closest('[data-sb-album]');
     if (sbA) { state.sbAlbum = sbA.dataset.sbAlbum; renderSongs(); window.scrollTo(0, 0); return; }
     if (e.target.closest('[data-sb-back]')) { state.sbAlbum = ''; renderSongs(); return; }
@@ -2373,12 +2632,14 @@
   $('sort').addEventListener('change', e => { state.sortKey = e.target.value; state.sortDir = 1; renderList(); });
   $('vGrid').onclick = () => setView('grid');
   $('vTable').onclick = () => setView('table');
-  $('refresh').onclick = () => (state.page === 'users' ? loadUsers() : state.page === 'jadwal' ? (load(), loadSchedule(state.schedMonth)) : state.page === 'songs' ? loadSongs() : load());
+  $('refresh').onclick = () => (state.page === 'users' ? loadUsers() : state.page === 'jadwal' ? (load(), loadSchedule(state.schedMonth)) : state.page === 'songs' ? loadSongs() : (state.page === 'da' || state.page === 'lirik') ? loadExtra(state.page) : load());
   $('uq').addEventListener('input', renderUserList);
   $('jdPdf').onclick = exportMonthPdf;
   $('sbq').addEventListener('input', () => renderSongs());
   $('sbSort').addEventListener('change', e => { state.sbSort = e.target.value; store.set('paw-sb-sort', e.target.value); renderSongs(); });
   $('sbAdd').onclick = () => songForm(null);
+  $('daq').addEventListener('input', () => renderExtraPage('da'));
+  $('lyq').addEventListener('input', () => renderExtraPage('lirik'));
   document.addEventListener('submit', e => {
     if (e.target.id !== 'defForm') return;
     e.preventDefault();

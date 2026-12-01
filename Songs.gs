@@ -4,6 +4,8 @@
  *   SONG BANK  : ID | Judul | Artis | Album | YouTube | Lirik File ID | Lirik Nama | BPM | Base Key | Struktur |
  *                Dibuat oleh | Dibuat pada | Diperbarui oleh | Diperbarui pada
  *   SONG ALBUM : Artis | Album | Cover File ID | Diperbarui oleh | Diperbarui pada
+ *   DETAIL ARANSEMEN : Song ID | Judul | Urutan | Bagian | Chord | Diperbarui oleh | Diperbarui pada  (one row per section)
+ *   BANK LIRIK : Song ID | Judul | Lirik | Diperbarui oleh | Diperbarui pada
  *
  * - Everyone who is logged in can read; Admin and Core Team add / edit / delete.
  * - Files (covers, lyrics) are stored in the "PAW Song Bank" folder of the script owner's Drive and
@@ -15,6 +17,10 @@ const SONG_HEADERS = ['ID', 'Judul', 'Artis', 'Album', 'YouTube', 'Lirik File ID
   'Dibuat oleh', 'Dibuat pada', 'Diperbarui oleh', 'Diperbarui pada'];
 const ALBUM_SHEET_NAME = 'SONG ALBUM';
 const ALBUM_HEADERS = ['Artis', 'Album', 'Cover File ID', 'Diperbarui oleh', 'Diperbarui pada'];
+const DA_SHEET_NAME = 'DETAIL ARANSEMEN';
+const DA_HEADERS = ['Song ID', 'Judul', 'Urutan', 'Bagian', 'Chord', 'Diperbarui oleh', 'Diperbarui pada'];
+const LYRICS_SHEET_NAME = 'BANK LIRIK';
+const LYRICS_HEADERS = ['Song ID', 'Judul', 'Lirik', 'Diperbarui oleh', 'Diperbarui pada'];
 const SONG_FOLDER_NAME = 'PAW Song Bank';
 const MAX_COVER_BYTES = 3 * 1024 * 1024;
 const MAX_LYRICS_BYTES = 5 * 1024 * 1024;
@@ -38,7 +44,10 @@ function writeTable_(ss, name, headers, rows) {
   if (!rows.length) return;
   const range = sh.getRange(2, 1, rows.length, headers.length);
   range.setNumberFormat('@');
-  range.setValues(rows.map(o => headers.map(h => o[h] == null ? '' : String(o[h]))));
+  range.setValues(rows.map(o => headers.map(h => {
+    const v = o[h] == null ? '' : String(o[h]);
+    return /^[=+\-@]/.test(v) ? "'" + v : v; // keep e.g. "- 1 2" or "=..." as plain text
+  })));
 }
 
 function readSongs_(ss) { return readTable_(ss, SONG_SHEET_NAME, SONG_HEADERS).filter(r => r.ID && r.Judul); }
@@ -51,7 +60,18 @@ function songsPayload_(ss, session) {
     createdBy: r['Dibuat oleh'], createdAt: r['Dibuat pada'], updatedBy: r['Diperbarui oleh'], updatedAt: r['Diperbarui pada'],
   }));
   const albums = readAlbums_(ss).map(r => ({ artist: r.Artis, album: r.Album, coverId: r['Cover File ID'] }));
-  return { songs, albums, canEdit: canEditVolunteers_(session) };
+  const arrangements = {};
+  readTable_(ss, DA_SHEET_NAME, DA_HEADERS).filter(r => r['Song ID']).forEach(r => {
+    const a = arrangements[r['Song ID']] = arrangements[r['Song ID']] || { sections: [], by: '', at: '' };
+    a.sections.push({ order: Number(r.Urutan) || 0, section: r.Bagian, chords: r.Chord });
+    a.by = r['Diperbarui oleh']; a.at = r['Diperbarui pada'];
+  });
+  Object.keys(arrangements).forEach(k => arrangements[k].sections.sort((x, y) => x.order - y.order));
+  const lyrics = {};
+  readTable_(ss, LYRICS_SHEET_NAME, LYRICS_HEADERS).filter(r => r['Song ID'] && r.Lirik).forEach(r => {
+    lyrics[r['Song ID']] = { text: r.Lirik, by: r['Diperbarui oleh'], at: r['Diperbarui pada'] };
+  });
+  return { songs, albums, arrangements, lyrics, canEdit: canEditVolunteers_(session) };
 }
 
 /** Called by the page. */
@@ -194,7 +214,62 @@ function deleteSong(token, req) {
     if (!song) throw new Error('Lagu tidak ditemukan. Refresh dulu.');
     trashFile_(song['Lirik File ID']);
     writeTable_(ss, SONG_SHEET_NAME, SONG_HEADERS, songs.filter(s => s !== song));
+    const da = readTable_(ss, DA_SHEET_NAME, DA_HEADERS);
+    if (da.some(r => r['Song ID'] === song.ID)) writeTable_(ss, DA_SHEET_NAME, DA_HEADERS, da.filter(r => r['Song ID'] !== song.ID));
+    const ly = readTable_(ss, LYRICS_SHEET_NAME, LYRICS_HEADERS);
+    if (ly.some(r => r['Song ID'] === song.ID)) writeTable_(ss, LYRICS_SHEET_NAME, LYRICS_HEADERS, ly.filter(r => r['Song ID'] !== song.ID));
     logChange_(ss, session, 'Hapus lagu', song.Judul, song.Artis + ' · ' + song.Album);
+    return songsPayload_(ss, session);
+  });
+}
+
+// ───────── Detail Aransemen & Bank Lirik ─────────
+
+const multiline_ = (v, n) => String(v == null ? '' : v).replace(/\r/g, '').replace(/[ \t]+$/gm, '').replace(/^\n+|\n+$/g, '').slice(0, n);
+
+function songById_(ss, id) {
+  const song = readSongs_(ss).find(s => s.ID === String(id || ''));
+  if (!song) throw new Error('Lagu tidak ditemukan. Refresh dulu.');
+  return song;
+}
+
+/**
+ * Saves the Detail Aransemen of a song (replaces all its sections).
+ * req = { songId, sections: [{ section, chords }] }; an empty list removes it.
+ */
+function saveArrangement(token, req) {
+  const ss = getSpreadsheet_();
+  const session = requireSession_(token, ss);
+  requireEditor_(session);
+  const list = Array.isArray(req && req.sections) ? req.sections : [];
+  if (list.length > 40) throw new Error('Maksimal 40 bagian.');
+  const sections = list.map(x => ({ section: cleanText_(x.section, 40).toUpperCase(), chords: multiline_(x.chords, 3000) }))
+    .filter(x => x.section || x.chords);
+  if (sections.some(x => !x.section)) throw new Error('Setiap bagian perlu nama (mis. VERSE, CHORUS).');
+  return withScriptLock_(() => {
+    const song = songById_(ss, req.songId);
+    const by = who_(session), at = now_();
+    const rows = readTable_(ss, DA_SHEET_NAME, DA_HEADERS).filter(r => r['Song ID'] !== song.ID)
+      .concat(sections.map((x, i) => ({ 'Song ID': song.ID, Judul: song.Judul, Urutan: i + 1, Bagian: x.section, Chord: x.chords,
+        'Diperbarui oleh': by, 'Diperbarui pada': at })));
+    writeTable_(ss, DA_SHEET_NAME, DA_HEADERS, rows);
+    logChange_(ss, session, 'Detail aransemen', song.Judul, sections.length ? sections.length + ' bagian' : 'Dihapus');
+    return songsPayload_(ss, session);
+  });
+}
+
+/** Saves the lyrics of a song as plain text. req = { songId, text }; empty text removes them. */
+function saveLyrics(token, req) {
+  const ss = getSpreadsheet_();
+  const session = requireSession_(token, ss);
+  requireEditor_(session);
+  const text = multiline_(req && req.text, 40000);
+  return withScriptLock_(() => {
+    const song = songById_(ss, req.songId);
+    const rows = readTable_(ss, LYRICS_SHEET_NAME, LYRICS_HEADERS).filter(r => r['Song ID'] !== song.ID);
+    if (text) rows.push({ 'Song ID': song.ID, Judul: song.Judul, Lirik: text, 'Diperbarui oleh': who_(session), 'Diperbarui pada': now_() });
+    writeTable_(ss, LYRICS_SHEET_NAME, LYRICS_HEADERS, rows);
+    logChange_(ss, session, 'Lirik', song.Judul, text ? text.split('\n').length + ' baris' : 'Dihapus');
     return songsPayload_(ss, session);
   });
 }

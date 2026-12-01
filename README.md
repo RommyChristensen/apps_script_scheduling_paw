@@ -21,10 +21,16 @@ behind a login (same system as the AOG Youth Puri dashboard).
 - **Export PDF** (Jadwal page): the month as an A4 landscape PDF, one week per page, 4 churches side by side,
   gold dot = confirmed, plus rehearsal / costume / QC / sound info. Built in the browser with jsPDF
   (loaded from jsDelivr, cdnjs as fallback) — no extra Google permissions.
-- **Tools → Song Bank**: album cards (cover, album, artist, n lagu), sort by artist / album / newest, search; album page
+- **Tools → Bank Lagu**: album cards (cover, album, artist, n lagu), sort by artist / album / newest, search; album page
   with its songs; song panel with key, BPM, YouTube reference, lyrics file and structure. Admin & Core Team add /
   edit / delete songs and change album covers; Users view. Stored in the **SONG BANK** and **SONG ALBUM** tabs;
   covers (resized to 800 px) and lyrics files go to a **PAW Song Bank** folder in the owner's Drive, shared by link.
+- **Tools → Detail Aransemen (DA)**: numbered chords per song section (e.g. `VERSE` → `1... 2... 3... 4...`).
+  Sections are pre-filled from the song's Struktur; one free-text box per section, reorder / add / remove sections.
+  Stored one row per section in the **DETAIL ARANSEMEN** tab.
+- **Tools → Bank Lirik**: plain-text lyrics per song, with a copy button. Stored in the **BANK LIRIK** tab.
+  Both open from their own pages or from the *Detail Aransemen* / *Lirik* buttons in a song's panel.
+  Everyone views; Admin & Core Team create / edit. Deleting a song also removes its DA and lyrics.
 - **Kelola Pengguna** (Admin & Core Team): add / edit / reset password / deactivate accounts, default password.
 - **Ganti password** and **Keluar**.
 
@@ -56,7 +62,7 @@ then *Install app* / *Add to Home Screen*).
 | `Code.gs` | `doGet`, reading DATABASE AOG JKT |
 | `Auth.gs` | login, password hashing, sessions, lock-out |
 | `Users.gs` | Kelola pengguna |
-| `Songs.gs` | Song Bank (SONG BANK + SONG ALBUM tabs, Drive uploads) |
+| `Songs.gs` | Bank Lagu, Detail Aransemen, Bank Lirik (SONG BANK, SONG ALBUM, DETAIL ARANSEMEN, BANK LIRIK tabs; Drive uploads) |
 | `Schedule.gs` | Jadwal (JADWAL tab) |
 | `Volunteers.gs` | add / edit / remove volunteers, archive, change log |
 | `Index.html` | the whole page (login, sidebar, pages) |
