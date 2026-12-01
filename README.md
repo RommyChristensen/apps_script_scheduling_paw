@@ -11,7 +11,7 @@ behind a login (same system as the AOG Youth Puri dashboard).
   in a volunteer's detail panel. Only changed cells are written; the No column (=SEQUENCE) is never touched.
   Removed rows go to the **Arsip Volunteer** tab first; every change is written to **Log Perubahan**.
 - **Jadwal**: month view (WEEK I–V × CP · GANCIT · PURI · PLUIT). Admin & Core Team create/edit a service
-  (group, positions, volunteers) and tick ✓ when a volunteer confirmed; everyone else can view. Stored one row
+  (positions, volunteers) and tick ✓ when a volunteer confirmed; everyone else can view. Stored one row
   per slot in the **JADWAL** tab. The name picker suggests active people with the right role and church who
   aren't scheduled elsewhere that day, and shows how often they serve this month.
 - **Streak**: 🔥 badges on the schedule (2+ Saturdays in a row, red from 3), streak in the name picker (rested

@@ -377,7 +377,6 @@
     .svc { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 10px; background: var(--paper); display: flex; flex-direction: column; min-width: 0; }
     .svc-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; min-height: 30px; }
     .svc-head b { font-size: 15px; font-weight: 800; letter-spacing: .04em; }
-    .svc-head .grp { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; color: #6f5719; background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
     .svc-head .mini { margin-left: auto; }
     .slot { display: grid; grid-template-columns: 84px minmax(0, 1fr) 22px; gap: 8px; align-items: center; font-size: 13px; padding: 6px 0; border-top: 1px dashed var(--line); }
     .slot .pos { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
@@ -1166,9 +1165,8 @@
       return '<div class="svc empty"><div class="svc-head"><b>' + esc(c.label) + '</b></div><p>Belum ada jadwal</p>' +
         (d.canEdit ? '<button class="mini" data-svc="edit"' + attrs + '>+ Buat jadwal</button>' : '') + '</div>';
     }
-    const group = slots[0].group;
     const served = servedSet();
-    return '<div class="svc"><div class="svc-head"><b>' + esc(c.label) + '</b>' + (group ? '<span class="grp">' + esc(group) + '</span>' : '') +
+    return '<div class="svc"><div class="svc-head"><b>' + esc(c.label) + '</b>' +
       '<span class="svc-acts"><button class="mini wa-mini" data-wa' + attrs + ' title="Teks WhatsApp">' + WA_ICON + '</button>' +
       (d.canEdit ? '<button class="mini" data-svc="edit"' + attrs + '>Edit</button>' : '') + '</span></div>' +
       slots.map(s => {
@@ -1353,10 +1351,7 @@
       const filled = d.slots.filter(s => s.date === w.date && s.name).length, total = d.slots.filter(s => s.date === w.date).length;
       if (total) { doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...MUTED); doc.text(filled + '/' + total + ' terisi', W - M, cursor, { align: 'right' }); }
 
-      const head = [d.churches.map((c, i) => {
-        const g = per[i].length ? per[i][0].group : '';
-        return { content: c.label + (g ? '   ' + g : ''), colSpan: 3 };
-      })];
+      const head = [d.churches.map(c => ({ content: c.label, colSpan: 3 }))];
       const body = [];
       for (let r = 0; r < nSlots; r++) {
         body.push(d.churches.flatMap((c, i) => {
@@ -1420,7 +1415,7 @@
     const d = state.sched;
     const c = d.churches.find(x => x.key === churchKey);
     const existing = d.slots.filter(s => s.date === date && s.church === churchKey);
-    let group = existing.length ? existing[0].group : '';
+    const group = existing.length ? existing[0].group : ''; // not shown in the app for now; kept as it is
     const last = (d.lastInfo || {})[churchKey] || {};
     let info = Object.assign({ practiceDate: date, practiceTime: last.practiceTime || '', practicePlace: last.practicePlace || '',
       costume: '', costumePic: '', qc: '', foh: '', assistant: '' }, (d.infos || {})[date + '|' + churchKey] || {});
@@ -1477,15 +1472,13 @@
         confirmed: r.querySelector('.cf input').checked,
         note: r.dataset.note || '',
       }));
-      group = $('svGroup').value.trim();
       INFO_UI.forEach(f => { info[f[0]] = $('svi_' + f[0]).value.trim(); });
     }
     function draw() {
       const card = $('modalCard'), top = card.scrollTop;
       openModal('<h3>' + esc(c.label) + ' · ' + esc(week ? week.label : '') + '</h3>' +
         '<p class="sv-meta">' + fmtLong(date) + ' · ' + esc(c.name) + '</p>' +
-        '<label class="fld">Group<input id="svGroup" list="svGroups" value="' + esc(group) + '" placeholder="mis. GROUP 1A"></label>' +
-        '<datalist id="svGroups">' + d.groupOptions.map(g => '<option value="' + esc(g) + '">').join('') + '</datalist>' +
+
         '<datalist id="svPos">' + d.positionTypes.map(p => '<option value="' + esc(p) + '">').join('') + '</datalist>' +
         '<div class="sv-row sv-head-row"><span>Posisi</span><span>Nama</span><span title="Sudah konfirmasi">Konf.</span><span></span></div>' +
         '<div class="sv-rows" id="svRows">' + slots.map((s, i) =>
