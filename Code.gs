@@ -5,8 +5,8 @@
  * Deploy: Deploy → New deployment → Web app.
  */
 
-// The "SCHEDULING PAW AOG JKT" spreadsheet (the long ID in its URL).
-const SPREADSHEET_ID = '1imQp5-WFAHrw-a3zQoXPK7StaDrxSf8A8hX0NcCv5cY';
+// The "SCHEDULING PAW AOG JKT - APPS" spreadsheet (the long ID in its URL).
+const SPREADSHEET_ID = '14mPqqlsUydi8dl2FA1rrFSM776iEQ88NtsHOqhwfJRU';
 const SHEET_NAME = 'DATABASE AOG JKT';
 const HEADER_ROW = 2; // headers are in row 2, data starts in row 3
 
