@@ -21,6 +21,10 @@ behind a login (same system as the AOG Youth Puri dashboard).
 - **Export PDF** (Jadwal page): the month as an A4 landscape PDF, one week per page, 4 churches side by side,
   gold dot = confirmed, plus rehearsal / costume / QC / sound info. Built in the browser with jsPDF
   (loaded from jsDelivr, cdnjs as fallback) — no extra Google permissions.
+- **Tools → Song Bank**: album cards (cover, album, artist, n lagu), sort by artist / album / newest, search; album page
+  with its songs; song panel with key, BPM, YouTube reference, lyrics file and structure. Admin & Core Team add /
+  edit / delete songs and change album covers; Users view. Stored in the **SONG BANK** and **SONG ALBUM** tabs;
+  covers (resized to 800 px) and lyrics files go to a **PAW Song Bank** folder in the owner's Drive, shared by link.
 - **Kelola Pengguna** (Admin & Core Team): add / edit / reset password / deactivate accounts, default password.
 - **Ganti password** and **Keluar**.
 
@@ -52,6 +56,7 @@ then *Install app* / *Add to Home Screen*).
 | `Code.gs` | `doGet`, reading DATABASE AOG JKT |
 | `Auth.gs` | login, password hashing, sessions, lock-out |
 | `Users.gs` | Kelola pengguna |
+| `Songs.gs` | Song Bank (SONG BANK + SONG ALBUM tabs, Drive uploads) |
 | `Schedule.gs` | Jadwal (JADWAL tab) |
 | `Volunteers.gs` | add / edit / remove volunteers, archive, change log |
 | `Index.html` | the whole page (login, sidebar, pages) |
@@ -60,7 +65,7 @@ then *Install app* / *Add to Home Screen*).
 | `dev/build-icons.js` | renders the launcher icons |
 
 ## Deploy
-1. Apps Script project with `Code.gs`, `Auth.gs`, `Users.gs`, `Volunteers.gs`, `Schedule.gs` (scripts) and `Index` (HTML).
+1. Apps Script project with `Code.gs`, `Auth.gs`, `Users.gs`, `Volunteers.gs`, `Schedule.gs`, `Songs.gs` (scripts) and `Index` (HTML).
 2. **Deploy → New deployment → Web app**: *Execute as* **Me**, *Who has access* **Anyone**
    (the app asks for a login itself). After changes: **Manage deployments → ✏️ → New version → Deploy**.
 3. In the **Authentication** tab, type a password for your ADMIN row, open the web app and log in.
