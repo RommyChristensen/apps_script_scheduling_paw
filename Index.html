@@ -2077,6 +2077,8 @@
 
   // ---------- Start ----------
   if (state.token) enterApp(); else showLogin('');
+  // When shown inside the installable launcher (docs/), tell it the app has really loaded.
+  try { if (window.top && window.top !== window) window.top.postMessage({ pawdb: 'ready' }, '*'); } catch (e) { /* not framed */ }
 </script>
 </body>
 </html>

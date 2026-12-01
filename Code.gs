@@ -31,7 +31,10 @@ const COLUMNS = {
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('PAW Database · AOG JKT')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover')
+    // ALLOWALL lets the installable launcher (docs/) show the app full screen inside its own page.
+    // The app still needs a login and every data call needs the session token.
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 let SS_ = null;

@@ -41,6 +41,11 @@ behind a login (same system as the AOG Youth Puri dashboard).
 - Changing a password, role or status signs that user out everywhere straight away.
 - Keep the spreadsheet itself shared only with people who may see everything: the app reads it for them.
 
+## Phone app (launcher)
+`docs/` is an installable launcher (PWA) for Android and iPhone that opens the web app full screen with its own icon.
+Setup: see [docs/README.md](docs/README.md) (paste the /exec URL in `docs/config.js`, publish `docs/` with GitHub Pages,
+then *Install app* / *Add to Home Screen*).
+
 ## Files
 | File | Purpose |
 |---|---|
@@ -51,6 +56,8 @@ behind a login (same system as the AOG Youth Puri dashboard).
 | `Volunteers.gs` | add / edit / remove volunteers, archive, change log |
 | `Index.html` | the whole page (login, sidebar, pages) |
 | `appsscript.json` | optional manifest |
+| `docs/` | phone launcher (PWA): `index.html`, `config.js`, `manifest.webmanifest`, `sw.js`, `icons/` |
+| `dev/build-icons.js` | renders the launcher icons |
 
 ## Deploy
 1. Apps Script project with `Code.gs`, `Auth.gs`, `Users.gs`, `Volunteers.gs`, `Schedule.gs` (scripts) and `Index` (HTML).

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PAW Database</title>
+  <meta name="description" content="Database, jadwal pelayanan dan volunteer PAW AOG JKT.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PAW Database">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <style>
+    :root { --ink: #0a0a0a; --paper: #ffffff; --muted: #8a8a8a; --line: #2a2a2a; --gold: #c9a54b; --gold-soft: #f8f2e2; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--ink); color: #fff;
+      font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    /* The app fills the screen inside the safe area (notch / home indicator). */
+    #frame {
+      position: absolute; border: 0; background: var(--paper);
+      top: env(safe-area-inset-top, 0px); left: env(safe-area-inset-left, 0px);
+      width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+      height: calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    }
+    .screen { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px 20px; background: var(--ink); overflow: hidden; }
+    .screen::after { content: ''; position: absolute; right: -160px; bottom: -200px; width: 520px; height: 520px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,165,75,.18), transparent 65%); pointer-events: none; }
+    .screen[hidden], #frame[hidden] { display: none; }
+    .card { position: relative; z-index: 1; width: min(400px, 100%); text-align: center; display: grid; gap: 14px; justify-items: center; }
+    .logo { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 18px 40px -16px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); animation: pop .6s cubic-bezier(.34,1.56,.64,1) both; }
+    h1 { margin: 6px 0 0; font-size: 20px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    h1 em { font-style: normal; color: var(--gold); }
+    p { margin: 0; color: var(--muted); }
+    .spin { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--gold); animation: spin .8s linear infinite; }
+    .btns { display: grid; gap: 10px; width: 100%; margin-top: 6px; }
+    .btn { display: block; width: 100%; padding: 13px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: #fff;
+      font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .btn.primary { border: 0; background: #fff; color: var(--ink); }
+    .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .hint { text-align: left; font-size: 13.5px; color: #e9dcb6; background: rgba(201,165,75,.1); border: 1px solid rgba(201,165,75,.35); border-radius: 14px; padding: 12px 14px; }
+    code { background: rgba(255,255,255,.1); padding: 1px 6px; border-radius: 6px; font-size: .92em; overflow-wrap: anywhere; color: #fff; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .spin, .logo { animation: none; } }
+  </style>
+</head>
+<body>
+  <iframe id="frame" title="PAW Database" allow="clipboard-write" referrerpolicy="no-referrer" hidden></iframe>
+
+  <!-- loading -->
+  <main class="screen" id="loading" hidden>
+    <div class="card">
+      <img class="logo" src="icons/icon-192.png" alt="" width="84" height="84">
+      <h1>PAW Database<em>.</em></h1>
+      <div class="spin" role="status" aria-label="Memuat"></div>
+      <p>Memuat aplikasi…</p>
+    </div>
+  </main>
+
+  <!-- setup (no URL yet) -->
+  <main class="screen" id="setup" hidden>
+    <div class="card">
+      <img class="logo" src="icons/icon-192.png" alt="" width="84" height="84">
+      <h1>Hampir siap<em>.</em></h1>
+      <p>Launcher ini belum tahu alamat aplikasinya.</p>
+      <div class="hint">Buka file <code>docs/config.js</code>, isi <code>APP_URL</code> dengan link Apps Script (berakhiran <code>/exec</code>), lalu simpan dan publikasikan lagi.</div>
+    </div>
+  </main>
+
+  <!-- problem / offline -->
+  <main class="screen" id="problem" hidden>
+    <div class="card">
+      <img class="logo" src="icons/icon-192.png" alt="" width="84" height="84">
+      <h1 id="problemTitle">Aplikasi belum bisa dimuat</h1>
+      <p id="problemText"></p>
+      <div class="btns">
+        <button type="button" class="btn primary" id="retry">Coba lagi</button>
+        <a class="btn" id="openBrowser" target="_blank" rel="noopener">Buka di browser</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var cfg = window.PAW_LAUNCHER || {};
+      var url = String(cfg.APP_URL || '').trim();
+      var frame = document.getElementById('frame');
+      var screens = { loading: document.getElementById('loading'), setup: document.getElementById('setup'), problem: document.getElementById('problem') };
+      var TIMEOUT_MS = 20000;
+      var timer = null, ready = false;
+
+      function show(which) {
+        Object.keys(screens).forEach(function (k) { screens[k].hidden = k !== which; });
+        frame.hidden = which !== 'app';
+      }
+      function problem(title, text) {
+        clearTimeout(timer);
+        document.getElementById('problemTitle').textContent = title;
+        document.getElementById('problemText').textContent = text;
+        show('problem');
+      }
+      function validUrl() {
+        try { var u = new URL(url); return u.protocol === 'https:' && /(^|\.)google\.com$/.test(u.hostname); } catch (e) { return false; }
+      }
+
+      function start() {
+        ready = false;
+        if (!url) return show('setup');
+        if (!validUrl()) return problem('Alamat tidak valid', 'APP_URL di config.js harus link https://script.google.com/… yang berakhiran /exec.');
+        if (navigator.onLine === false) return problem('Tidak ada koneksi', 'Sambungkan ke internet, lalu coba lagi.');
+        document.getElementById('openBrowser').href = url;
+        show('loading');
+        frame.hidden = true;
+        frame.src = url;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (!ready) problem('Aplikasi belum bisa dimuat',
+            'Pastikan Apps Script sudah di-deploy dengan versi terbaru (yang mengizinkan tampil di launcher), atau buka lewat browser.');
+        }, TIMEOUT_MS);
+      }
+
+      // The app tells the launcher when it has really loaded (see Index.html).
+      window.addEventListener('message', function (e) {
+        var okOrigin = false;
+        try { okOrigin = /(^|\.)(googleusercontent|google)\.com$/.test(new URL(e.origin).hostname); } catch (err) { /* opaque origin */ }
+        if (!okOrigin || !e.data || e.data.pawdb !== 'ready') return;
+        ready = true;
+        clearTimeout(timer);
+        show('app');
+      });
+
+      document.getElementById('retry').addEventListener('click', function () { frame.src = 'about:blank'; setTimeout(start, 50); });
+      window.addEventListener('online', function () { if (!screens.problem.hidden) start(); });
+      window.addEventListener('offline', function () { if (!ready) problem('Tidak ada koneksi', 'Sambungkan ke internet, lalu coba lagi.'); });
+
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () { /* the launcher still works without it */ });
+      start();
+    })();
+  </script>
+</body>
+</html>
