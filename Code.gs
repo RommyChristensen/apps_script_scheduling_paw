@@ -1,13 +1,16 @@
 /**
- * Volunteer Directory – PAW AOG JKT
- * A web app that shows the "DATABASE AOG JKT" sheet with search and filters.
+ * PAW AOG JKT – Volunteer Directory (web app)
+ * Shows the "DATABASE AOG JKT" sheet behind a login (see Auth.gs / Users.gs).
  *
- * Deploy: Deploy → New deployment → Web app.
+ * Deploy: Deploy → New deployment → Web app
+ *   Execute as: Me · Who has access: Anyone (the app asks for a login itself).
  */
 
 // The "SCHEDULING PAW AOG JKT - APPS" spreadsheet (the long ID in its URL).
 const SPREADSHEET_ID = '14mPqqlsUydi8dl2FA1rrFSM776iEQ88NtsHOqhwfJRU';
 const SHEET_NAME = 'DATABASE AOG JKT';
+const AUTH_SHEET_NAME = 'Authentication';
+const TIME_ZONE = 'Asia/Jakarta';
 const HEADER_ROW = 2; // headers are in row 2, data starts in row 3
 
 // field: [header text in the sheet, column letter to use if the header isn't found]
@@ -27,19 +30,47 @@ const COLUMNS = {
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('Volunteers · PAW AOG JKT')
+    .setTitle('PAW Database · AOG JKT')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
-/** Called by the page. Returns plain objects only (no Date objects). */
-function getVolunteers() {
-  const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
+let SS_ = null;
+function getSpreadsheet_() {
+  if (!SS_) SS_ = SpreadsheetApp.openById(SPREADSHEET_ID);
+  return SS_;
+}
+
+function norm_(v) {
+  return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toUpperCase();
+}
+
+function now_() {
+  return Utilities.formatDate(new Date(), TIME_ZONE, 'yyyy-MM-dd HH:mm');
+}
+
+/** Runs fn while holding the script lock, so two people can't write the Authentication tab at once. */
+function withScriptLock_(fn) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) throw new Error('Sedang ada yang menyimpan. Coba lagi sebentar.');
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+
+/** Called by the page after login. Returns plain objects only (no Date objects). */
+function getVolunteers(token) {
+  const ss = getSpreadsheet_();
+  const session = requireSession_(token, ss);
+  const data = readVolunteers_(ss);
+  data.user = publicUser_(session);
+  return data;
+}
+
+function readVolunteers_(ss) {
+  const sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) throw new Error('Sheet "' + SHEET_NAME + '" not found.');
   const range = sheet.getDataRange();
   const values = range.getValues();
   const display = range.getDisplayValues(); // exactly what the sheet shows (dates, NIJ, ...)
-  const norm = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toUpperCase();
-  const header = (values[HEADER_ROW - 1] || []).map(norm);
+  const header = (values[HEADER_ROW - 1] || []).map(norm_);
 
   // Every column with a header, for the "Filter ☰" column picker.
   const columns = [];
@@ -51,7 +82,7 @@ function getVolunteers() {
   const col = {};
   Object.keys(COLUMNS).forEach(k => {
     const [title, letter] = COLUMNS[k];
-    const i = header.indexOf(norm(title));
+    const i = header.indexOf(norm_(title));
     col[k] = i >= 0 ? i : letter.charCodeAt(0) - 65;
   });
 

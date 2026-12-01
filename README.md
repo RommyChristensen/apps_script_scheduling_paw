@@ -1,29 +1,44 @@
-# Volunteer Directory · PAW AOG JKT
+# PAW Database · AOG JKT
 
-A web app (Google Apps Script) that shows the **DATABASE AOG JKT** sheet of
-"SCHEDULING PAW AOG JKT" as a searchable directory.
+A Google Apps Script web app for the **DATABASE AOG JKT** tab of "SCHEDULING PAW AOG JKT - APPS",
+behind a login (same system as the AOG Youth Puri dashboard).
 
-- View all volunteers as cards or a table
-- Filter by **Status Pelayanan**, **Penggembalaan**, **Gereja Lokal** and **Role** (pick several at once)
-- Search by name, role or notes (press `/` to jump to search)
-- Click someone to see all their details and notes
-- Reads the sheet live; press **Refresh** for the latest data
+## Pages (sidebar)
+- **Dashboard**: JML VOLUNTEER / AKTIF / NON AKTIF pills, Filter GL, 12 role boxes.
+- **Data Volunteer**: search, *Filter ☰* column picker (every column of the sheet), 4 filter dropdowns,
+  table or cards, WhatsApp buttons, a detail panel with every field.
+- **Kelola Pengguna** (Admin & Core Team): add / edit / reset password / deactivate accounts, default password.
+- **Ganti password** and **Keluar**.
+
+## Roles
+| Role | Data | Kelola Pengguna |
+|---|---|---|
+| **ADMIN** | everything | every account; the only one who can make Core Team / Admin; default password; delete accounts |
+| **CORE** (Core Team) | everything | User accounts only (add, edit, reset, deactivate) |
+| **USER** | view only | — |
+
+## Login (Authentication tab)
+`USERNAME | PASSWORD | NAMA | ROLE | STATUS | WAJIB GANTI | TERAKHIR LOGIN | DIPERBARUI OLEH | CATATAN`
+
+- Type a password in plain text; after the first successful login it is replaced by a salted SHA-256 hash.
+- New accounts and resets use the **default password** (stored only as a hash in Script Properties);
+  the user must create their own password on first login.
+- Sessions last 6 hours from the last activity. 5 wrong passwords lock the username for 15 minutes.
+- Changing a password, role or status signs that user out everywhere straight away.
+- Keep the spreadsheet itself shared only with people who may see everything: the app reads it for them.
 
 ## Files
-- `Code.gs` – reads the sheet (`getVolunteers`) and serves the page (`doGet`)
-- `Index.html` – the page
-- `appsscript.json` – optional project settings
+| File | Purpose |
+|---|---|
+| `Code.gs` | `doGet`, reading DATABASE AOG JKT |
+| `Auth.gs` | login, password hashing, sessions, lock-out |
+| `Users.gs` | Kelola pengguna |
+| `Index.html` | the whole page (login, sidebar, pages) |
+| `appsscript.json` | optional manifest |
 
 ## Deploy
-1. Go to <https://script.google.com> → **New project**.
-2. Paste `Code.gs` into the default `Code.gs`.
-3. Click **＋ → HTML**, name it `Index` (exactly), and paste `Index.html`.
-4. Save, then **Deploy → New deployment** → ⚙️ type **Web app**:
-   - *Execute as*: **Me**
-   - *Who has access*: **Only myself** (or people in your organisation). The page shows personal notes, so don't choose "Anyone".
-5. **Deploy**, allow the permissions, and open the **Web app URL**.
-
-After changing the code: **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy**.
-The URL stays the same.
-
-To open the page locally (e.g. to tweak the design), open `Index.html` in a browser. It shows made-up demo data.
+1. Apps Script project with `Code.gs`, `Auth.gs`, `Users.gs` (scripts) and `Index` (HTML).
+2. **Deploy → New deployment → Web app**: *Execute as* **Me**, *Who has access* **Anyone**
+   (the app asks for a login itself). After changes: **Manage deployments → ✏️ → New version → Deploy**.
+3. In the **Authentication** tab, type a password for your ADMIN row, open the web app and log in.
+4. In **Kelola Pengguna**, set the default password, then add accounts.

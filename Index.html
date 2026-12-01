@@ -33,7 +33,7 @@
     button { cursor: pointer; }
 
     /* ---------- Header ---------- */
-    .top { max-width: 1320px; margin: 0 auto; padding: 26px 32px 0; }
+    .top { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
     .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; font-size: 13px; text-transform: uppercase; }
     .brand-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
@@ -44,7 +44,7 @@
       transition: border-color .15s;
     }
     .refresh:hover { border-color: var(--ink); }
-    .top h1 { margin: 30px 0 6px; font-size: clamp(24px, 3.4vw, 36px); font-weight: 800; letter-spacing: -.01em; line-height: 1.1; text-transform: uppercase; }
+    .top h1 { margin: 18px 0 6px; font-size: clamp(24px, 3.4vw, 36px); font-weight: 800; letter-spacing: -.01em; line-height: 1.1; text-transform: uppercase; }
     .top h1 em { font-style: normal; color: var(--gold); }
     .top .sub { margin: 0; color: var(--muted); font-size: 15px; }
 
@@ -249,13 +249,134 @@
     footer { text-align: center; color: var(--muted); font-size: 12px; padding: 8px 0 28px; }
     footer .brand-dot { margin: 0 6px 2px; }
 
+    /* ---------- App shell: sidebar ---------- */
+    [hidden] { display: none !important; }
+    .app { display: flex; min-height: 100vh; }
+    .side {
+      width: 248px; flex: none; background: var(--ink); color: #fff; position: sticky; top: 0; height: 100vh;
+      display: flex; flex-direction: column; padding: 22px 16px 18px; z-index: 30; overflow-y: auto;
+    }
+    .side-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; padding: 4px 8px 26px; }
+    .side-brand .brand-mark, .auth-art .brand-mark { background: #fff; color: var(--ink); }
+    .side-nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px; width: 100%; border: 0; background: transparent; color: rgba(255,255,255,.64);
+      font-size: 14px; font-weight: 600; padding: 11px 12px; border-radius: 12px; text-align: left; position: relative; transition: background .15s, color .15s;
+    }
+    .nav-item:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .nav-item.on { background: rgba(255,255,255,.11); color: #fff; }
+    .nav-item.on::before { content: ''; position: absolute; left: -16px; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--gold); }
+    .nav-item svg { flex: none; }
+    .side-label { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.36); padding: 20px 12px 6px; }
+    .side-user { border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px; display: flex; flex-direction: column; gap: 2px; }
+    .su-top { display: flex; align-items: center; gap: 10px; padding: 2px 8px 12px; }
+    .su-av { width: 38px; height: 38px; border-radius: 12px; background: #fff; color: var(--ink); display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; }
+    .su-name { font-weight: 700; font-size: 14px; line-height: 1.2; word-break: break-word; }
+    .role-chip { display: inline-block; margin-top: 5px; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); }
+    .main { flex: 1; min-width: 0; }
+    .topbar { display: flex; align-items: center; gap: 12px; max-width: 1320px; margin: 0 auto; padding: 22px 32px 0; }
+    .hello { flex: 1; font-size: 14px; color: var(--muted); }
+    .hello b { color: var(--ink); }
+    .menu-btn { display: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); place-items: center; }
+    .side-scrim { display: none; }
+    .page-pad { padding-top: 18px; }
+    .page-head { margin: 4px 0 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .page-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* ---------- Login / password screens ---------- */
+    .auth { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+    .auth-art { background: var(--ink); color: #fff; padding: 40px 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; position: relative; overflow: hidden; }
+    .auth-art::after { content: ''; position: absolute; right: -160px; bottom: -200px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(201,165,75,.2), transparent 65%); pointer-events: none; }
+    .auth-art .big { font-size: clamp(32px, 4.2vw, 56px); font-weight: 800; text-transform: uppercase; line-height: 1.02; letter-spacing: -.01em; margin: 0 0 14px; max-width: 560px; }
+    .auth-art .big em { font-style: normal; color: var(--gold); }
+    .auth-art p { margin: 0; color: rgba(255,255,255,.6); max-width: 420px; font-size: 15px; }
+    .art-foot { font-size: 12px; color: rgba(255,255,255,.4); letter-spacing: .04em; }
+    .auth-main { display: grid; place-items: center; padding: 40px 24px; }
+    .auth-card { width: min(380px, 100%); display: flex; flex-direction: column; gap: 14px; }
+    .auth-card h2 { font-size: 28px; font-weight: 800; margin: 0; letter-spacing: -.01em; }
+    .auth-card .lead { color: var(--muted); margin: -4px 0 6px; font-size: 14px; line-height: 1.5; }
+    .auth-card .link { align-self: center; }
+    .fine { text-align: center; color: var(--muted); font-size: 12.5px; margin: 2px 0 0; }
+    .fld { display: flex; flex-direction: column; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .fld input, .fld select, .fld textarea {
+      font: inherit; font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink); width: 100%;
+      border: 1px solid var(--line); background: var(--soft); border-radius: 12px; padding: 12px 14px; outline: none; transition: border-color .15s, background .15s;
+    }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--ink); background: var(--paper); }
+    .fld input:disabled { color: var(--muted); }
+    .pw { position: relative; display: block; }
+    .pw input { padding-right: 64px; }
+    .eye { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: 0; background: none; font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; text-transform: none; }
+    .eye:hover { color: var(--ink); }
+    .btn {
+      border: 0; border-radius: 999px; padding: 13px 22px; font-weight: 800; font-size: 14px; background: var(--ink); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: box-shadow .15s, opacity .15s;
+    }
+    .btn:hover { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--gold); }
+    .btn:disabled { opacity: .55; cursor: wait; box-shadow: none; }
+    .btn.ghost { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
+    .btn.ghost:hover { box-shadow: none; border-color: var(--ink); }
+    .form-err { color: #b3261e; font-size: 13px; font-weight: 600; min-height: 18px; line-height: 1.4; }
+    .form-err:empty { min-height: 0; }
+
+    /* ---------- Kelola pengguna ---------- */
+    .card-box { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; background: var(--paper); }
+    .def-pw { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .def-pw .info b { display: block; font-size: 14px; margin-bottom: 2px; }
+    .def-pw .info span { font-size: 12.5px; color: var(--muted); }
+    .def-pw form { display: flex; gap: 8px; flex-wrap: wrap; }
+    .def-pw .dot { display: inline-block; margin-right: 6px; vertical-align: 1px; }
+    .inline-input { border: 1px solid var(--line); background: var(--soft); border-radius: 999px; padding: 11px 16px; font-size: 13.5px; outline: none; min-width: 300px; }
+    .inline-input:focus { border-color: var(--ink); background: var(--paper); }
+    .ubar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .rolechip { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .rolechip.ADMIN { background: var(--ink); color: #fff; }
+    .rolechip.CORE { background: var(--gold-soft); color: #6f5719; box-shadow: inset 0 0 0 1.5px var(--gold); }
+    .rolechip.USER { background: var(--soft); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
+    .utable tbody tr { cursor: default; }
+    .utable td .sub { display: block; color: var(--muted); font-size: 12px; font-weight: 500; margin-top: 2px; }
+    .uacts { display: flex; gap: 6px; }
+    .mini { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .mini:hover { border-color: var(--ink); }
+    .flag { display: block; margin-top: 4px; font-size: 11px; font-weight: 700; color: #8a6d24; }
+    .me { font-size: 12px; color: var(--muted); font-weight: 600; align-self: center; }
+    .roles-help { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; font-size: 13px; color: var(--muted); }
+    .roles-help .rolechip { margin-right: 8px; min-width: 86px; text-align: center; }
+    .acct { max-width: 460px; display: flex; flex-direction: column; gap: 14px; padding: 22px; }
+
+    /* ---------- Modal + toast ---------- */
+    .modal { position: fixed; inset: 0; z-index: 40; background: rgba(10,10,10,.45); display: grid; place-items: center; padding: 16px; }
+    .modal-card { background: var(--paper); border-radius: 22px; width: min(460px, 100%); padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.4); max-height: calc(100vh - 32px); overflow: auto; }
+    .modal-card h3 { margin: 0; font-size: 20px; font-weight: 800; }
+    .modal-card p { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); background: var(--ink); color: #fff; z-index: 50;
+      padding: 12px 20px 12px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none;
+      display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px);
+    }
+    .toast::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 960px) {
       .rowfilters { grid-template-columns: repeat(2, 1fr); }
+      .side { position: fixed; left: 0; top: 0; transform: translateX(-100%); transition: transform .25s cubic-bezier(.2,.8,.2,1); box-shadow: 20px 0 50px -20px rgba(0,0,0,.4); }
+      .app.nav-open .side { transform: none; }
+      .app.nav-open .side-scrim { display: block; position: fixed; inset: 0; background: rgba(10,10,10,.45); z-index: 29; }
+      .menu-btn { display: inline-grid; }
+    }
+    @media (max-width: 860px) {
+      .auth { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      .auth-art { padding: 26px 22px 30px; gap: 22px; }
+      .auth-art .big { font-size: 28px; }
+      .art-foot { display: none; }
+      .auth-main { place-items: start center; padding: 28px 20px 40px; }
     }
     @media (max-width: 720px) {
-      .top { padding: 18px 16px 0; }
-      .top h1 { margin-top: 22px; }
+      .top { padding: 0 16px; }
+      .top h1 { margin-top: 12px; }
+      .topbar { padding: 14px 16px 0; }
       .wrap { padding: 0 16px 40px; }
       .pills { gap: 10px; }
       .pill-stat { flex: 1 1 100%; max-width: none; padding-left: 22px; }
@@ -280,35 +401,112 @@
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="top-bar">
+  <!-- ============ Login ============ -->
+  <div class="auth" id="loginView" hidden>
+    <div class="auth-art">
       <div class="brand"><div class="brand-mark">P</div>PAW <span class="brand-dot"></span> AOG JKT</div>
-      <button class="refresh" id="refresh" title="Reload data from the sheet">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-        <span>Refresh</span>
-      </button>
-    </div>
-    <h1>Praise and Worship Database<em>.</em></h1>
-    <p class="sub">Dashboard database PAW AOG Central Park, Gandaria City, Puri, Pluit</p>
-    <div class="pills" id="pills"></div>
-  </header>
-
-  <main class="wrap">
-    <section>
-      <div class="dash-head">
-        <div>
-          <h2>Dashboard</h2>
-          <div class="upd" id="updated">Loading…</div>
-        </div>
-        <div>
-          <select class="gl-select" id="gl" aria-label="Filter Gereja Lokal">
-            <option value="">Semua Gereja Lokal</option>
-          </select>
-        </div>
+      <div>
+        <h1 class="big">Praise and Worship Database<em>.</em></h1>
+        <p>Dashboard database PAW AOG Central Park, Gandaria City, Puri, Pluit</p>
       </div>
-      <div class="boxes" id="boxes"></div>
-    </section>
+      <div class="art-foot">Akses hanya untuk tim PAW AOG JKT</div>
+    </div>
+    <div class="auth-main">
+      <form class="auth-card" id="loginForm" autocomplete="on">
+        <h2>Masuk</h2>
+        <p class="lead">Gunakan akun yang diberikan Admin atau Core Team.</p>
+        <label class="fld">Username<input id="lgUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+        <label class="fld">Password
+          <span class="pw"><input id="lgPass" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="lgPass">Lihat</button></span>
+        </label>
+        <div class="form-err" id="lgErr"></div>
+        <button class="btn" type="submit" id="lgBtn">Masuk</button>
+        <p class="fine">Lupa password? Minta Admin atau Core Team untuk reset.</p>
+      </form>
+    </div>
+  </div>
 
+  <!-- ============ Forced password change ============ -->
+  <div class="auth" id="pwView" hidden>
+    <div class="auth-art">
+      <div class="brand"><div class="brand-mark">P</div>PAW <span class="brand-dot"></span> AOG JKT</div>
+      <div>
+        <h1 class="big">Praise and Worship Database<em>.</em></h1>
+        <p>Dashboard database PAW AOG Central Park, Gandaria City, Puri, Pluit</p>
+      </div>
+      <div class="art-foot">Akses hanya untuk tim PAW AOG JKT</div>
+    </div>
+    <div class="auth-main">
+      <form class="auth-card" id="pwForm">
+        <h2>Buat password baru</h2>
+        <p class="lead">Kamu masuk dengan password sementara. Buat password baru dulu, minimal 8 karakter.</p>
+        <label class="fld">Password baru
+          <span class="pw"><input id="pwNew" type="password" autocomplete="new-password" required><button type="button" class="eye" data-eye="pwNew">Lihat</button></span>
+        </label>
+        <label class="fld">Ulangi password baru<input id="pwNew2" type="password" autocomplete="new-password" required></label>
+        <div class="form-err" id="pwErr"></div>
+        <button class="btn" type="submit" id="pwBtn">Simpan &amp; lanjut</button>
+        <button class="link" type="button" data-logout>Keluar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ App ============ -->
+  <div class="app" id="appView" hidden>
+    <aside class="side" id="side">
+      <div class="side-brand"><div class="brand-mark">P</div>PAW <span class="brand-dot"></span> AOG JKT</div>
+      <nav class="side-nav">
+        <button class="nav-item" data-page="dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+        <button class="nav-item" data-page="data"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14.8c1.7.8 2.8 2.5 3.2 5.2"/></svg>Data Volunteer</button>
+        <div class="side-label" data-mgr>Pengaturan</div>
+        <button class="nav-item" data-page="users" data-mgr><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.9-3.4 3.6-5.5 7-5.5"/><circle cx="18" cy="17" r="2.5"/><path d="M18 13v1.5M18 19.5V21M21.5 17H20M16 17h-1.5"/></svg>Kelola Pengguna</button>
+      </nav>
+      <div class="side-user">
+        <div class="su-top"><div class="su-av" id="suAv"></div><div><div class="su-name" id="suName"></div><span class="role-chip" id="suRole"></span></div></div>
+        <button class="nav-item" data-page="account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M17 6l2.5 2.5M14.5 8.5 17 11"/></svg>Ganti password</button>
+        <button class="nav-item" data-logout><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg>Keluar</button>
+      </div>
+    </aside>
+    <div class="side-scrim" id="sideScrim"></div>
+
+    <div class="main">
+      <div class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="hello" id="hello"></div>
+        <button class="refresh" id="refresh" title="Muat ulang data dari sheet">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+
+      <!-- Dashboard -->
+      <div class="page" data-view="dashboard">
+        <header class="top">
+          <h1>Praise and Worship Database<em>.</em></h1>
+          <p class="sub">Dashboard database PAW AOG Central Park, Gandaria City, Puri, Pluit</p>
+          <div class="pills" id="pills"></div>
+        </header>
+        <main class="wrap">
+          <section>
+            <div class="dash-head">
+              <div>
+                <h2>Dashboard</h2>
+                <div class="upd" id="updated">Loading…</div>
+              </div>
+              <div>
+                <select class="gl-select" id="gl" aria-label="Filter Gereja Lokal">
+                  <option value="">Semua Gereja Lokal</option>
+                </select>
+              </div>
+            </div>
+            <div class="boxes" id="boxes"></div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Data Volunteer -->
+      <div class="page" data-view="data">
+        <main class="wrap page-pad">
     <section class="data" id="dataSection">
       <div class="data-head"><span class="section-pill">Data Volunteer</span></div>
       <div class="toolbar">
@@ -340,8 +538,61 @@
 
       <div id="list"></div>
     </section>
-  </main>
-  <footer>PAW AOG JKT <span class="brand-dot"></span> Data from <b>DATABASE AOG JKT</b></footer>
+        </main>
+      </div>
+
+      <!-- Kelola Pengguna -->
+      <div class="page" data-view="users">
+        <main class="wrap page-pad">
+          <div class="page-head">
+            <span class="section-pill">Kelola Pengguna</span>
+            <p>Atur siapa yang bisa masuk ke PAW Database.</p>
+          </div>
+          <div class="card-box def-pw" id="defPw"></div>
+          <div class="ubar">
+            <label class="search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="uq" type="search" placeholder="Cari nama atau username…" autocomplete="off">
+            </label>
+            <button class="btn" id="addUser">+ Tambah pengguna</button>
+          </div>
+          <div id="uList"></div>
+          <div class="roles-help">
+            <div><span class="rolechip ADMIN">Admin</span> Semua akses, kelola semua akun, satu-satunya yang bisa menjadikan Core Team atau Admin.</div>
+            <div><span class="rolechip CORE">Core Team</span> Lihat semua data, kelola akun User.</div>
+            <div><span class="rolechip USER">User</span> Hanya melihat.</div>
+          </div>
+        </main>
+      </div>
+
+      <!-- Ganti password -->
+      <div class="page" data-view="account">
+        <main class="wrap page-pad">
+          <div class="page-head">
+            <span class="section-pill">Ganti Password</span>
+            <p>Setelah diganti, perangkat lain yang masih masuk dengan akun ini akan keluar otomatis.</p>
+          </div>
+          <form class="card-box acct" id="acctForm">
+            <label class="fld">Password lama
+              <span class="pw"><input id="acOld" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="acOld">Lihat</button></span>
+            </label>
+            <label class="fld">Password baru (min. 8 karakter)
+              <span class="pw"><input id="acNew" type="password" autocomplete="new-password" required><button type="button" class="eye" data-eye="acNew">Lihat</button></span>
+            </label>
+            <label class="fld">Ulangi password baru<input id="acNew2" type="password" autocomplete="new-password" required></label>
+            <div class="form-err" id="acErr"></div>
+            <div><button class="btn" type="submit" id="acBtn">Simpan password</button></div>
+          </form>
+        </main>
+      </div>
+
+      <footer>PAW AOG JKT <span class="brand-dot"></span> Data from <b>DATABASE AOG JKT</b></footer>
+    </div>
+  </div>
+
+  <!-- Modal (user form / confirm) + toast -->
+  <div class="modal" id="modal" hidden><div class="modal-card" id="modalCard"></div></div>
+  <div class="toast" id="toast"></div>
 
   <div class="scrim" id="scrim"></div>
   <aside class="drawer" id="drawer" aria-hidden="true"></aside>
@@ -364,6 +615,272 @@
   const lc = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
 
   try { const v = localStorage.getItem('paw-view'); if (v === 'table' || v === 'grid') state.view = v; } catch (e) {}
+
+  // ---------- Server calls, login & pages ----------
+  const TOKEN_KEY = 'paw-token', USER_KEY = 'paw-user', PAGE_KEY = 'paw-page';
+  const DEMO_MODE = !(window.google && google.script && google.script.run);
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
+  };
+  state.token = store.get(TOKEN_KEY) || '';
+  try { state.user = JSON.parse(store.get(USER_KEY) || 'null'); } catch (e) { state.user = null; }
+  state.page = store.get(PAGE_KEY) || 'dashboard';
+
+  const errMsg = e => String(e && e.message || e).replace(/^(Exception|Error):\s*/, '').replace(/^.*?(AUTH|PWCHANGE):\s*/, '');
+
+  function rawCall(fn, args) {
+    return new Promise((resolve, reject) => {
+      if (DEMO_MODE) { setTimeout(() => { try { resolve(demoServer(fn, args)); } catch (e) { reject(e); } }, 250); return; }
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn].apply(null, args);
+    });
+  }
+  /** Server call with the session token; goes back to the login screen when the session is gone. */
+  function api(fn, ...args) {
+    return rawCall(fn, [state.token].concat(args)).catch(err => {
+      const msg = String(err && err.message || err);
+      if (msg.indexOf('AUTH:') >= 0) signOut(errMsg(err));
+      else if (msg.indexOf('PWCHANGE:') >= 0) showPwChange();
+      throw new Error(errMsg(err));
+    });
+  }
+
+  function setToken(t) { state.token = t || ''; store.set(TOKEN_KEY, t || null); }
+  function setUser(u) { state.user = u || null; store.set(USER_KEY, u ? JSON.stringify(u) : null); applyUser(); }
+
+  function showView(id) { ['loginView', 'pwView', 'appView'].forEach(v => $(v).hidden = v !== id); }
+  function showLogin(msg) {
+    closeDrawer(); closeModal();
+    $('toast').classList.remove('show');
+    showView('loginView');
+    $('lgErr').textContent = msg || '';
+    $('lgPass').value = '';
+    setTimeout(() => ($('lgUser').value ? $('lgPass') : $('lgUser')).focus(), 50);
+  }
+  function showPwChange() {
+    showView('pwView');
+    $('pwErr').textContent = ''; $('pwNew').value = ''; $('pwNew2').value = '';
+    setTimeout(() => $('pwNew').focus(), 50);
+  }
+  function signOut(msg) {
+    setToken(''); setUser(null);
+    state.people = []; state.users = null;
+    showLogin(msg);
+  }
+  function enterApp() {
+    showView('appView');
+    applyUser();
+    showPage(state.page);
+    load();
+  }
+
+  function applyUser() {
+    const u = state.user;
+    if (!u) return;
+    $('suName').textContent = u.name || u.username;
+    $('suAv').textContent = initials(u.name || u.username);
+    $('suRole').textContent = u.roleLabel || u.role;
+    $('hello').innerHTML = 'Halo, <b>' + esc((u.name || u.username).split(' ')[0]) + '</b>';
+    document.querySelectorAll('[data-mgr]').forEach(el => el.hidden = !u.canManageUsers);
+  }
+
+  function showPage(page) {
+    if (page === 'users' && !(state.user && state.user.canManageUsers)) page = 'dashboard';
+    if (['dashboard', 'data', 'users', 'account'].indexOf(page) < 0) page = 'dashboard';
+    state.page = page;
+    store.set(PAGE_KEY, page);
+    document.querySelectorAll('.page').forEach(el => el.hidden = el.dataset.view !== page);
+    document.querySelectorAll('.nav-item[data-page]').forEach(el => el.classList.toggle('on', el.dataset.page === page));
+    $('appView').classList.remove('nav-open');
+    $('refresh').hidden = page === 'account';
+    if (page === 'users') loadUsers();
+    if (page === 'account') { ['acOld', 'acNew', 'acNew2'].forEach(id => $(id).value = ''); $('acErr').textContent = ''; }
+    window.scrollTo(0, 0);
+  }
+
+  function busy(btn, on, label) {
+    if (on) { btn.dataset.label = btn.textContent; btn.textContent = label || 'Tunggu…'; btn.disabled = true; }
+    else { btn.textContent = btn.dataset.label || btn.textContent; btn.disabled = false; }
+  }
+  let toastTimer = 0;
+  function toast(msg) {
+    $('toast').textContent = msg;
+    $('toast').classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2800);
+  }
+
+  // ---- Modal: confirm dialog / user form ----
+  let modalDone = null;
+  function openModal(html) { $('modalCard').innerHTML = html; $('modal').hidden = false; }
+  function closeModal(result) { $('modal').hidden = true; if (modalDone) { const f = modalDone; modalDone = null; f(result); } }
+  function confirmBox(title, text, okLabel) {
+    return new Promise(resolve => {
+      modalDone = resolve;
+      openModal('<h3>' + esc(title) + '</h3><p>' + text + '</p><div class="modal-actions">' +
+        '<button class="btn ghost" data-modal="no">Batal</button><button class="btn" data-modal="yes">' + esc(okLabel || 'Ya') + '</button></div>');
+    });
+  }
+
+  // ---- Login / password forms ----
+  $('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const btn = $('lgBtn');
+    $('lgErr').textContent = '';
+    busy(btn, true, 'Masuk…');
+    rawCall('login', [$('lgUser').value, $('lgPass').value]).then(res => {
+      setToken(res.token); setUser(res.user);
+      if (res.mustChange) showPwChange(); else { state.page = 'dashboard'; enterApp(); }
+    }).catch(err => { $('lgErr').textContent = errMsg(err); $('lgPass').select(); })
+      .finally(() => busy(btn, false));
+  });
+  function checkNew(a, b) {
+    if (a.length < 8) return 'Password baru minimal 8 karakter.';
+    if (a !== b) return 'Kedua password baru tidak sama.';
+    return '';
+  }
+  $('pwForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = checkNew($('pwNew').value, $('pwNew2').value);
+    if (bad) { $('pwErr').textContent = bad; return; }
+    busy($('pwBtn'), true, 'Menyimpan…');
+    api('changePassword', { next: $('pwNew').value }).then(res => {
+      setUser(res.user); toast('Password baru tersimpan.'); state.page = 'dashboard'; enterApp();
+    }).catch(err => { $('pwErr').textContent = err.message; }).finally(() => busy($('pwBtn'), false));
+  });
+  $('acctForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = checkNew($('acNew').value, $('acNew2').value);
+    if (bad) { $('acErr').textContent = bad; return; }
+    $('acErr').textContent = '';
+    busy($('acBtn'), true, 'Menyimpan…');
+    api('changePassword', { current: $('acOld').value, next: $('acNew').value }).then(res => {
+      setUser(res.user); toast('Password berhasil diganti.'); showPage('dashboard');
+    }).catch(err => { $('acErr').textContent = err.message; }).finally(() => busy($('acBtn'), false));
+  });
+
+  // ---------- Kelola pengguna ----------
+  function loadUsers() {
+    if (!state.users) $('uList').innerHTML = '<div class="skeleton" style="height:240px"></div>';
+    api('getUsers').then(renderUsers).catch(err => {
+      $('uList').innerHTML = '<div class="error"><b>Tidak bisa memuat pengguna.</b><br><span style="color:var(--muted)">' + esc(err.message) + '</span></div>';
+    });
+  }
+  function renderUsers(d) {
+    state.users = d;
+    // Default password card
+    const meta = d.defaultMeta ? ' · diatur oleh ' + esc(d.defaultMeta.by) + ' (' + esc(d.defaultMeta.at) + ')' : '';
+    $('defPw').innerHTML = '<div class="info"><b><span class="dot ' + (d.defaultSet ? 'on' : 'off') + '"></span>Default password: ' +
+        (d.defaultSet ? 'sudah diatur' : 'belum diatur') + '</b><span>' +
+        (d.defaultSet ? 'Dipakai untuk akun baru & reset password. Pengguna wajib menggantinya saat pertama masuk.' + meta
+          : (d.isAdmin ? 'Atur dulu sebelum menambah pengguna.' : 'Minta Admin mengatur default password sebelum menambah pengguna.')) + '</span></div>' +
+      (d.isAdmin ? '<form id="defForm"><span class="pw"><input class="inline-input" id="defInput" type="password" placeholder="Default password baru (min. 8)" autocomplete="new-password"><button type="button" class="eye" data-eye="defInput">Lihat</button></span>' +
+        '<button class="btn" id="defBtn" type="submit">' + (d.defaultSet ? 'Ganti' : 'Simpan') + '</button></form>' : '');
+    renderUserList();
+  }
+  function renderUserList() {
+    const d = state.users;
+    if (!d) return;
+    const q = lc($('uq').value);
+    const list = d.users.filter(u => !q || lc(u.name + ' ' + u.username + ' ' + u.roleLabel).includes(q));
+    if (!list.length) { $('uList').innerHTML = '<div class="empty"><b>Tidak ada pengguna</b>' + (q ? 'Coba kata kunci lain.' : 'Tambahkan pengguna pertama.') + '</div>'; return; }
+    $('uList').innerHTML = '<div class="table-wrap"><table class="utable"><thead><tr>' +
+      ['Pengguna', 'Role', 'Status', 'Login terakhir', 'Catatan', ''].map(h => '<th>' + h + '</th>').join('') +
+      '</tr></thead><tbody>' + list.map(u => {
+        const st = '<span class="st' + (u.active ? '' : ' off') + '"><span class="dot ' + (u.active ? 'on' : 'off') + '"></span><span class="txt">' + (u.active ? 'Aktif' : 'Nonaktif') + '</span></span>' +
+          (!u.hasPassword ? '<span class="flag">Belum ada password</span>' : u.mustChange ? '<span class="flag">Wajib ganti password</span>' : '');
+        let acts = '';
+        if (u.self) acts = '<span class="me">Akun kamu</span>' + (d.isAdmin ? ' <button class="mini" data-uact="edit" data-u="' + esc(u.username) + '">Edit</button>' : '');
+        else if (u.canManage) acts =
+          '<button class="mini" data-uact="edit" data-u="' + esc(u.username) + '">Edit</button>' +
+          '<button class="mini" data-uact="reset" data-u="' + esc(u.username) + '">Reset password</button>' +
+          '<button class="mini" data-uact="toggle" data-u="' + esc(u.username) + '">' + (u.active ? 'Nonaktifkan' : 'Aktifkan') + '</button>' +
+          (d.isAdmin ? '<button class="mini" data-uact="delete" data-u="' + esc(u.username) + '">Hapus</button>' : '');
+        return '<tr><td><b>' + esc(u.name || u.username) + '</b><span class="sub">@' + esc(u.username) + '</span></td>' +
+          '<td><span class="rolechip ' + u.role + '">' + esc(u.roleLabel) + '</span></td>' +
+          '<td>' + st + '</td>' +
+          '<td>' + (u.lastLogin ? esc(u.lastLogin) : '<span class="nil">Belum pernah</span>') + '</td>' +
+          '<td>' + (u.note ? '<div class="clamp" title="' + esc(u.note) + '">' + esc(u.note) + '</div>' : '<span class="nil">–</span>') + '</td>' +
+          '<td><div class="uacts">' + acts + '</div></td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  function userForm(u) {
+    const d = state.users, isNew = !u;
+    u = u || { username: '', name: '', role: 'USER', note: '' };
+    const roles = d.roles.slice();
+    if (!roles.some(r => r.key === u.role)) roles.push({ key: u.role, label: u.roleLabel || u.role });
+    const lockRole = !isNew && u.self;
+    openModal('<h3>' + (isNew ? 'Tambah pengguna' : 'Edit pengguna') + '</h3>' +
+      '<form id="userForm" style="display:flex;flex-direction:column;gap:14px">' +
+      '<label class="fld">Username<input id="ufUser" value="' + esc(u.username) + '"' + (isNew ? ' required autocapitalize="none" spellcheck="false" placeholder="mis. catherine"' : ' disabled') + '></label>' +
+      '<label class="fld">Nama<input id="ufName" value="' + esc(u.name) + '" required placeholder="Nama lengkap"></label>' +
+      '<label class="fld">Role<select id="ufRole"' + (lockRole ? ' disabled' : '') + '>' + roles.map(r => '<option value="' + r.key + '"' + (r.key === u.role ? ' selected' : '') + '>' + esc(r.label) + '</option>').join('') + '</select></label>' +
+      '<label class="fld">Catatan<input id="ufNote" value="' + esc(u.note || '') + '" placeholder="opsional"></label>' +
+      (isNew ? '<p style="font-size:13px;color:var(--muted)">Akun baru memakai <b>default password</b>. Pengguna wajib membuat password baru saat pertama masuk.</p>' : '') +
+      '<div class="form-err" id="ufErr"></div>' +
+      '<div class="modal-actions"><button class="btn ghost" type="button" data-modal="no">Batal</button><button class="btn" id="ufBtn" type="submit">Simpan</button></div></form>');
+    setTimeout(() => (isNew ? $('ufUser') : $('ufName')).focus(), 50);
+    $('userForm').addEventListener('submit', e => {
+      e.preventDefault();
+      busy($('ufBtn'), true, 'Menyimpan…');
+      api('saveUser', { isNew, username: $('ufUser').value, name: $('ufName').value, role: $('ufRole').value, note: $('ufNote').value })
+        .then(res => { closeModal(); renderUsers(res); toast(isNew ? 'Pengguna ditambahkan.' : 'Perubahan tersimpan.'); })
+        .catch(err => { $('ufErr').textContent = err.message; busy($('ufBtn'), false); });
+    });
+  }
+  function onUserAction(act, username) {
+    const u = state.users.users.find(x => x.username === username);
+    if (!u) return;
+    const who = '<b>' + esc(u.name || u.username) + '</b> (@' + esc(u.username) + ')';
+    const run = (fn, args, msg) => api(fn, ...args).then(res => { renderUsers(res); toast(msg); }).catch(err => toast(err.message));
+    if (act === 'edit') userForm(u);
+    if (act === 'reset') confirmBox('Reset password?', 'Password ' + who + ' kembali ke default password. Dia wajib membuat password baru saat masuk.', 'Reset')
+      .then(ok => ok && run('resetUserPassword', [username], 'Password di-reset.'));
+    if (act === 'toggle') {
+      if (u.active) confirmBox('Nonaktifkan akun?', who + ' langsung keluar dan tidak bisa masuk sampai diaktifkan lagi.', 'Nonaktifkan')
+        .then(ok => ok && run('setUserActive', [username, false], 'Akun dinonaktifkan.'));
+      else run('setUserActive', [username, true], 'Akun diaktifkan.');
+    }
+    if (act === 'delete') confirmBox('Hapus akun?', 'Akun ' + who + ' dihapus dari tab Authentication. Ini tidak bisa dibatalkan. Kalau hanya ingin memblokir sementara, pakai "Nonaktifkan".', 'Hapus')
+      .then(ok => ok && run('deleteUser', [username], 'Akun dihapus.'));
+  }
+
+  // ---------- Demo server (only when the page is opened outside Apps Script) ----------
+  function demoServer(fn, args) {
+    const db = demoServer.db || (demoServer.db = {
+      def: { by: 'rommy', at: '2026-12-01 09:00' },
+      users: [
+        { username: 'rommy', name: 'Rommy Christensen', role: 'ADMIN', active: true, hasPassword: true, mustChange: false, note: 'Developer', lastLogin: '2026-12-01 09:12' },
+        { username: 'catherine', name: 'Catherine Halim', role: 'CORE', active: true, hasPassword: true, mustChange: false, note: '', lastLogin: '2026-11-30 20:41' },
+        { username: 'md.puri', name: 'Raymond Tjahyadi', role: 'USER', active: true, hasPassword: true, mustChange: true, note: 'MD Puri', lastLogin: '' },
+      ],
+    });
+    const labels = { USER: 'User', CORE: 'Core Team', ADMIN: 'Admin' };
+    const me = { username: 'rommy', name: 'Rommy Christensen', role: 'ADMIN', roleLabel: 'Admin', canManageUsers: true, isAdmin: true };
+    const payload = () => ({
+      users: db.users.map(u => Object.assign({}, u, { roleLabel: labels[u.role], self: u.username === me.username, canManage: true })),
+      roles: ['USER', 'CORE', 'ADMIN'].map(k => ({ key: k, label: labels[k] })), isAdmin: true, defaultSet: !!db.def, defaultMeta: db.def,
+    });
+    const find = name => db.users.find(u => u.username === name);
+    switch (fn) {
+      case 'login': return { token: 'demo', user: me, mustChange: false };
+      case 'getVolunteers': return Object.assign({}, DEMO, { user: me });
+      case 'getUsers': return payload();
+      case 'saveUser': {
+        const u = args[1];
+        if (u.isNew) db.users.push({ username: u.username.toLowerCase(), name: u.name, role: u.role, active: true, hasPassword: true, mustChange: true, note: u.note, lastLogin: '' });
+        else Object.assign(find(u.username), { name: u.name, role: u.role, note: u.note });
+        return payload();
+      }
+      case 'setUserActive': find(args[1]).active = args[2]; return payload();
+      case 'resetUserPassword': find(args[1]).mustChange = true; return payload();
+      case 'deleteUser': db.users = db.users.filter(u => u.username !== args[1]); return payload();
+      case 'setDefaultPassword': db.def = { by: 'rommy', at: 'baru saja' }; return payload();
+      case 'changePassword': return { user: me };
+      default: return true;
+    }
+  }
+
 
   // ---------- Columns ("Filter ☰") ----------
   // Shown by default, in this order (from the mockup). Everything else in the sheet comes after, hidden.
@@ -412,14 +929,11 @@
 
   // ---------- Data ----------
   function load() {
-    $('list').innerHTML = '<div class="grid">' + Array(8).fill('<div class="skeleton"></div>').join('') + '</div>';
-    if (window.google && google.script && google.script.run) {
-      google.script.run.withSuccessHandler(onData).withFailureHandler(onError).getVolunteers();
-    } else {
-      setTimeout(() => onData(DEMO), 300); // preview outside Apps Script
-    }
+    if (!state.people.length) $('list').innerHTML = '<div class="skeleton" style="height:320px"></div>';
+    api('getVolunteers').then(onData).catch(err => { if (!$('appView').hidden) onError(err); });
   }
   function onData(res) {
+    if (res.user) setUser(res.user);
     state.people = res.people || [];
     state.columns = buildColumns(res.columns);
     loadVisible();
@@ -442,7 +956,7 @@
   }
   function onError(err) {
     $('updated').textContent = 'Could not load data';
-    $('list').innerHTML = '<div class="error"><b>Something went wrong.</b><br><span style="color:var(--muted)">' + esc(err && err.message || err) + '</span></div>';
+    $('list').innerHTML = '<div class="error"><b>Something went wrong.</b><br><span style="color:var(--muted)">' + esc(errMsg(err)) + '</span></div>';
   }
 
   // ---------- Filtering & sorting ----------
@@ -554,7 +1068,7 @@
     render();
     if (!same) scrollToData();
   }
-  const scrollToData = () => $('dataSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const scrollToData = () => showPage('data');
 
   // ---- Row filters: 4 dropdowns above the table ----
   function renderRowFilters() {
@@ -716,6 +1230,24 @@
 
   // ---------- Events ----------
   document.addEventListener('click', e => {
+    const eye = e.target.closest('[data-eye]');
+    if (eye) {
+      const i = $(eye.dataset.eye);
+      i.type = i.type === 'password' ? 'text' : 'password';
+      eye.textContent = i.type === 'password' ? 'Lihat' : 'Sembunyi';
+      return;
+    }
+    const nav = e.target.closest('[data-page]');
+    if (nav) { showPage(nav.dataset.page); return; }
+    if (e.target.closest('[data-logout]')) { rawCall('logout', [state.token]).catch(() => {}); signOut('Kamu sudah keluar.'); return; }
+    if (e.target.closest('#menuBtn')) { $('appView').classList.toggle('nav-open'); return; }
+    if (e.target.closest('#sideScrim')) { $('appView').classList.remove('nav-open'); return; }
+    const md = e.target.closest('[data-modal]');
+    if (md) { closeModal(md.dataset.modal === 'yes'); return; }
+    if (e.target === $('modal')) { closeModal(false); return; }
+    const ua = e.target.closest('[data-uact]');
+    if (ua) { onUserAction(ua.dataset.uact, ua.dataset.u); return; }
+    if (e.target.closest('#addUser')) { if (state.users) userForm(null); return; }
     // Column picker: toggle / close when clicking elsewhere.
     if (e.target.closest('#colBtn')) { $('colMenu').hidden = !$('colMenu').hidden; return; }
     if (!e.target.closest('.colpick')) $('colMenu').hidden = true;
@@ -751,12 +1283,22 @@
   $('sort').addEventListener('change', e => { state.sortKey = e.target.value; state.sortDir = 1; renderList(); });
   $('vGrid').onclick = () => setView('grid');
   $('vTable').onclick = () => setView('table');
-  $('refresh').onclick = load;
+  $('refresh').onclick = () => (state.page === 'users' ? loadUsers() : load());
+  $('uq').addEventListener('input', renderUserList);
+  document.addEventListener('submit', e => {
+    if (e.target.id !== 'defForm') return;
+    e.preventDefault();
+    const v = $('defInput').value;
+    if (v.length < 8) { toast('Default password minimal 8 karakter.'); return; }
+    busy($('defBtn'), true, 'Menyimpan…');
+    api('setDefaultPassword', v).then(res => { renderUsers(res); toast('Default password tersimpan.'); })
+      .catch(err => { toast(err.message); busy($('defBtn'), false); });
+  });
   $('gl').addEventListener('change', e => { state.gl = e.target.value; renderBoxes(); });
   $('scrim').onclick = closeDrawer;
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeDrawer(); $('colMenu').hidden = true; }
-    if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); }
+    if (e.key === 'Escape') { closeDrawer(); closeModal(false); $('colMenu').hidden = true; $('appView').classList.remove('nav-open'); }
+    if (e.key === '/' && state.page === 'data' && !$('appView').hidden && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); }
   });
   function setView(v) {
     state.view = v;
@@ -792,7 +1334,8 @@
     }) };
   })();
 
-  load();
+  // ---------- Start ----------
+  if (state.token) enterApp(); else showLogin('');
 </script>
 </body>
 </html>
