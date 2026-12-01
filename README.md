@@ -10,6 +10,10 @@ behind a login (same system as the AOG Youth Puri dashboard).
 - **Add / edit / remove volunteers** (Admin & Core Team): *+ Tambah volunteer* above the table, *Edit* / *Hapus*
   in a volunteer's detail panel. Only changed cells are written; the No column (=SEQUENCE) is never touched.
   Removed rows go to the **Arsip Volunteer** tab first; every change is written to **Log Perubahan**.
+- **Jadwal**: month view (WEEK I–V × CP · GANCIT · PURI · PLUIT). Admin & Core Team create/edit a service
+  (group, positions, volunteers) and tick ✓ when a volunteer confirmed; everyone else can view. Stored one row
+  per slot in the **JADWAL** tab. The name picker suggests active people with the right role and church who
+  aren't scheduled elsewhere that day, and shows how often they serve this month.
 - **Kelola Pengguna** (Admin & Core Team): add / edit / reset password / deactivate accounts, default password.
 - **Ganti password** and **Keluar**.
 
@@ -36,12 +40,13 @@ behind a login (same system as the AOG Youth Puri dashboard).
 | `Code.gs` | `doGet`, reading DATABASE AOG JKT |
 | `Auth.gs` | login, password hashing, sessions, lock-out |
 | `Users.gs` | Kelola pengguna |
+| `Schedule.gs` | Jadwal (JADWAL tab) |
 | `Volunteers.gs` | add / edit / remove volunteers, archive, change log |
 | `Index.html` | the whole page (login, sidebar, pages) |
 | `appsscript.json` | optional manifest |
 
 ## Deploy
-1. Apps Script project with `Code.gs`, `Auth.gs`, `Users.gs`, `Volunteers.gs` (scripts) and `Index` (HTML).
+1. Apps Script project with `Code.gs`, `Auth.gs`, `Users.gs`, `Volunteers.gs`, `Schedule.gs` (scripts) and `Index` (HTML).
 2. **Deploy → New deployment → Web app**: *Execute as* **Me**, *Who has access* **Anyone**
    (the app asks for a login itself). After changes: **Manage deployments → ✏️ → New version → Deploy**.
 3. In the **Authentication** tab, type a password for your ADMIN row, open the web app and log in.

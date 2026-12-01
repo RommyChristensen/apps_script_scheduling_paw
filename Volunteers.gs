@@ -19,7 +19,7 @@ function canEditVolunteers_(session) {
 }
 
 function requireEditor_(session) {
-  if (!canEditVolunteers_(session)) throw new Error('Hanya Admin dan Core Team yang bisa mengubah data volunteer.');
+  if (!canEditVolunteers_(session)) throw new Error('Hanya Admin dan Core Team yang bisa mengubah data ini.');
 }
 
 /** Header labels of DATABASE AOG JKT, cleaned the same way as readVolunteers_. */

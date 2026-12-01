@@ -360,6 +360,54 @@
     .dbtn { border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; border-radius: 999px; padding: 7px 16px; font-size: 12.5px; font-weight: 700; }
     .dbtn:hover { border-color: var(--gold); color: var(--gold); }
 
+    /* ---------- Jadwal ---------- */
+    .jd-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    .mnav { display: flex; align-items: center; gap: 10px; }
+    .mnav b { font-size: 20px; font-weight: 800; min-width: 200px; text-align: center; letter-spacing: -.01em; }
+    .jd-sum { font-size: 13px; color: var(--muted); }
+    .jd-sum b { color: var(--ink); }
+    .wk { margin-bottom: 30px; }
+    .wk-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .wk-head h3 { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .08em; background: var(--ink); color: #fff; padding: 7px 16px; border-radius: 999px; }
+    .wk-head .dt { font-weight: 700; font-size: 14px; }
+    .wk-head .prog { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+    .svc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .svc { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 10px; background: var(--paper); display: flex; flex-direction: column; min-width: 0; }
+    .svc-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; min-height: 30px; }
+    .svc-head b { font-size: 15px; font-weight: 800; letter-spacing: .04em; }
+    .svc-head .grp { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; color: #6f5719; background: var(--gold-soft); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+    .svc-head .mini { margin-left: auto; }
+    .slot { display: grid; grid-template-columns: 84px minmax(0, 1fr) 22px; gap: 8px; align-items: center; font-size: 13px; padding: 6px 0; border-top: 1px dashed var(--line); }
+    .slot .pos { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .slot .nm { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+    .slot .nm.none { color: #c8c8c8; }
+    .slot .warn { display: block; font-style: normal; font-size: 10.5px; font-weight: 700; color: #b3261e; }
+    .ck { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid #d6d6d6; background: var(--paper); display: grid; place-items: center; font-size: 12px; font-weight: 900; color: transparent; padding: 0; }
+    button.ck:hover { border-color: var(--ink); color: #d6d6d6; }
+    .ck.on, button.ck.on:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .svc.empty { align-items: flex-start; min-height: 150px; background: var(--soft); border-style: dashed; }
+    .svc.empty p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+    .sv-meta { margin-top: -8px !important; color: var(--muted) !important; font-size: 13.5px !important; }
+    .sv-rows { display: flex; flex-direction: column; gap: 8px; }
+    .sv-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 44px 36px; gap: 8px; align-items: center; }
+    .sv-row input[type=text], .sv-row select { border: 1px solid var(--line); background: var(--soft); border-radius: 10px; padding: 9px 10px; font-size: 13.5px; outline: none; width: 100%; min-width: 0; font-family: inherit; }
+    .sv-row input[type=text]:focus, .sv-row select:focus { border-color: var(--ink); background: var(--paper); }
+    .sv-row .cf { display: flex; justify-content: center; }
+    .sv-row .cf input { width: 18px; height: 18px; accent-color: var(--gold); margin: 0; }
+    .sv-head-row { font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-bottom: -6px; }
+    .sv-head-row span:nth-child(3) { text-align: center; }
+    .xbtn { border: 1px solid var(--line); background: var(--paper); border-radius: 10px; height: 38px; font-size: 18px; line-height: 1; color: var(--muted); }
+    .xbtn:hover { border-color: var(--ink); color: var(--ink); }
+    .sv-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+    @media (max-width: 1200px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) {
+      .svc-grid { grid-template-columns: 1fr; }
+      .mnav b { min-width: 0; font-size: 17px; }
+      .sv-row { grid-template-columns: minmax(0, 1fr) 36px 36px; }
+      .sv-row .pos-in { grid-column: 1 / -1; }
+      .sv-head-row { display: none; }
+    }
+
     /* ---------- Modal + toast ---------- */
     .modal { position: fixed; inset: 0; z-index: 40; background: rgba(10,10,10,.45); display: grid; place-items: center; padding: 16px; }
     .modal-card { background: var(--paper); border-radius: 22px; width: min(460px, 100%); padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.4); max-height: calc(100vh - 32px); overflow: auto; }
@@ -475,6 +523,7 @@
       <nav class="side-nav">
         <button class="nav-item" data-page="dashboard"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
         <button class="nav-item" data-page="data"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14.8c1.7.8 2.8 2.5 3.2 5.2"/></svg>Data Volunteer</button>
+        <button class="nav-item" data-page="jadwal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17.5h6"/></svg>Jadwal</button>
         <div class="side-label" data-mgr>Pengaturan</div>
         <button class="nav-item" data-page="users" data-mgr><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.9-3.4 3.6-5.5 7-5.5"/><circle cx="18" cy="17" r="2.5"/><path d="M18 13v1.5M18 19.5V21M21.5 17H20M16 17h-1.5"/></svg>Kelola Pengguna</button>
       </nav>
@@ -556,6 +605,21 @@
 
       <div id="list"></div>
     </section>
+        </main>
+      </div>
+
+      <!-- Jadwal -->
+      <div class="page" data-view="jadwal">
+        <main class="wrap page-pad">
+          <div class="page-head">
+            <span class="section-pill">Jadwal Pelayanan</span>
+            <p>Jadwal mingguan per gereja. Centang ✓ kalau volunteer sudah konfirmasi.</p>
+          </div>
+          <div class="jd-bar">
+            <div class="mnav"><button class="mini" data-jm="-1" aria-label="Bulan sebelumnya">◀</button><b id="jdMonth"></b><button class="mini" data-jm="1" aria-label="Bulan berikutnya">▶</button></div>
+            <div class="jd-sum" id="jdSum"></div>
+          </div>
+          <div id="jdBody"></div>
         </main>
       </div>
 
@@ -705,7 +769,7 @@
 
   function showPage(page) {
     if (page === 'users' && !(state.user && state.user.canManageUsers)) page = 'dashboard';
-    if (['dashboard', 'data', 'users', 'account'].indexOf(page) < 0) page = 'dashboard';
+    if (['dashboard', 'data', 'jadwal', 'users', 'account'].indexOf(page) < 0) page = 'dashboard';
     state.page = page;
     store.set(PAGE_KEY, page);
     document.querySelectorAll('.page').forEach(el => el.hidden = el.dataset.view !== page);
@@ -713,6 +777,7 @@
     $('appView').classList.remove('nav-open');
     $('refresh').hidden = page === 'account';
     if (page === 'users') loadUsers();
+    if (page === 'jadwal') loadSchedule();
     if (page === 'account') { ['acOld', 'acNew', 'acNew2'].forEach(id => $(id).value = ''); $('acErr').textContent = ''; }
     window.scrollTo(0, 0);
   }
@@ -997,6 +1062,205 @@
     if (act === 'delete') confirmDeleteVolunteer(p);
   }
 
+  // ---------- Jadwal (weekly service schedule) ----------
+  const ID_MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const ID_DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  const fmtLong = iso => { const [y, m, d] = iso.split('-').map(Number); return ID_DAYS[new Date(y, m - 1, d).getDay()] + ', ' + d + ' ' + ID_MONTHS[m - 1] + ' ' + y; };
+  // Which roles fit a position (tested against the volunteer's role tags).
+  const POS_ROLES = [
+    [/^(CO-?)?WL\b|WORSHIP/i, /worship leader|^wl$/i],
+    [/\(GL\)/i, /^gl$|group leader/i],
+    [/SINGER|^B\d$|VOCAL/i, /singer|^gl$|worship leader/i],
+    [/SYNTH/i, /synth|key/i],
+    [/KEY|PIANO/i, /key|piano/i],
+    [/GUITAR/i, /guitar/i], [/BASS/i, /bass/i], [/DRUM/i, /drum/i], [/VIOLIN/i, /violin/i], [/SAX/i, /sax/i],
+  ];
+  const roleTest = pos => { const m = POS_ROLES.find(([p]) => p.test(pos)); return m ? m[1] : null; };
+  state.sched = null;
+  state.schedMonth = store.get('paw-month') || '';
+
+  function personByName(name) {
+    const l = lc(name);
+    return l ? state.people.find(p => lc(p.name) === l) : null;
+  }
+  function loadSchedule(month) {
+    if (!state.sched) $('jdBody').innerHTML = '<div class="skeleton" style="height:320px"></div>';
+    api('getSchedule', month || state.schedMonth || '').then(renderSchedule).catch(err => {
+      $('jdBody').innerHTML = '<div class="error"><b>Tidak bisa memuat jadwal.</b><br><span style="color:var(--muted)">' + esc(err.message) + '</span></div>';
+    });
+  }
+  function shiftMonth(delta) {
+    const [y, m] = (state.sched ? state.sched.month : state.schedMonth).split('-').map(Number);
+    const d = new Date(y, m - 1 + delta, 1);
+    loadSchedule(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'));
+  }
+  /** Times each (lowercased) name is scheduled in the loaded month. */
+  function monthCounts() {
+    const c = {};
+    (state.sched ? state.sched.slots : []).forEach(s => { if (s.name) c[lc(s.name)] = (c[lc(s.name)] || 0) + 1; });
+    return c;
+  }
+
+  function renderSchedule(d) {
+    state.sched = d;
+    state.schedMonth = d.month;
+    store.set('paw-month', d.month);
+    const [y, m] = d.month.split('-').map(Number);
+    $('jdMonth').textContent = ID_MONTHS[m - 1] + ' ' + y;
+    const filled = d.slots.filter(s => s.name).length, conf = d.slots.filter(s => s.name && s.confirmed).length;
+    $('jdSum').innerHTML = d.slots.length
+      ? '<b>' + filled + '</b>/' + d.slots.length + ' posisi terisi · <b>' + conf + '</b> konfirmasi'
+      : 'Belum ada jadwal bulan ini' + (d.canEdit ? ' · klik <b>+ Buat jadwal</b> di gereja mana pun' : '');
+    $('jdBody').innerHTML = d.weeks.map(w => {
+      const wk = d.slots.filter(s => s.date === w.date);
+      const perName = {};
+      wk.forEach(s => { if (s.name) perName[lc(s.name)] = (perName[lc(s.name)] || 0) + 1; });
+      const wf = wk.filter(s => s.name).length, wc = wk.filter(s => s.name && s.confirmed).length;
+      return '<section class="wk"><div class="wk-head"><h3>' + w.label + '</h3><span class="dt">' + fmtLong(w.date) + '</span>' +
+        (wk.length ? '<span class="prog">' + wf + '/' + wk.length + ' terisi · ' + wc + ' konfirmasi</span>' : '') + '</div>' +
+        '<div class="svc-grid">' + d.churches.map(c => serviceCard(d, w, c, wk.filter(s => s.church === c.key), perName)).join('') + '</div></section>';
+    }).join('');
+  }
+
+  function serviceCard(d, w, c, slots, perName) {
+    const attrs = ' data-date="' + w.date + '" data-church="' + c.key + '"';
+    if (!slots.length) {
+      return '<div class="svc empty"><div class="svc-head"><b>' + esc(c.label) + '</b></div><p>Belum ada jadwal</p>' +
+        (d.canEdit ? '<button class="mini" data-svc="edit"' + attrs + '>+ Buat jadwal</button>' : '') + '</div>';
+    }
+    const group = slots[0].group;
+    return '<div class="svc"><div class="svc-head"><b>' + esc(c.label) + '</b>' + (group ? '<span class="grp">' + esc(group) + '</span>' : '') +
+      (d.canEdit ? '<button class="mini" data-svc="edit"' + attrs + '>Edit</button>' : '') + '</div>' +
+      slots.map(s => {
+        const p = personByName(s.name);
+        let warn = '';
+        if (s.name && perName[lc(s.name)] > 1) warn = perName[lc(s.name)] + 'x minggu ini';
+        else if (s.name && state.people.length && !p) warn = 'tidak ada di database';
+        else if (p && !p.active) warn = p.status;
+        const ck = !s.name ? '<span></span>'
+          : d.canEdit ? '<button class="ck' + (s.confirmed ? ' on' : '') + '" data-ck' + attrs + ' data-order="' + s.order + '" data-name="' + esc(s.name) + '" title="' + (s.confirmed ? 'Sudah konfirmasi' : 'Tandai sudah konfirmasi') + '">✓</button>'
+          : '<span class="ck' + (s.confirmed ? ' on' : '') + '">✓</span>';
+        return '<div class="slot"><span class="pos">' + esc(s.position) + '</span><span class="nm' + (s.name ? '' : ' none') + '" title="' + esc(s.note || '') + '">' +
+          (s.name ? esc(s.name) : '–') + (warn ? '<em class="warn">' + esc(warn) + '</em>' : '') + '</span>' + ck + '</div>';
+      }).join('') + '</div>';
+  }
+
+  function toggleConfirm(btn) {
+    const on = !btn.classList.contains('on');
+    btn.classList.toggle('on', on); // optimistic
+    api('setSlotConfirm', { date: btn.dataset.date, church: btn.dataset.church, order: Number(btn.dataset.order), name: btn.dataset.name, confirmed: on })
+      .then(renderSchedule).catch(err => { btn.classList.toggle('on', !on); toast(err.message); });
+  }
+
+  // ---- Editor for one service (one church on one date) ----
+  function serviceEditor(date, churchKey) {
+    const d = state.sched;
+    const c = d.churches.find(x => x.key === churchKey);
+    const existing = d.slots.filter(s => s.date === date && s.church === churchKey);
+    let group = existing.length ? existing[0].group : '';
+    let slots = existing.length
+      ? existing.map(s => ({ position: s.position, name: s.name, confirmed: s.confirmed, note: s.note }))
+      : d.defaultPositions.map(p => ({ position: p, name: '', confirmed: false, note: '' }));
+    const week = d.weeks.find(w => w.date === date);
+    const counts = monthCounts();
+    // Who already serves elsewhere on this date (another church).
+    const elsewhere = {};
+    d.slots.filter(s => s.date === date && s.church !== churchKey && s.name).forEach(s => {
+      elsewhere[lc(s.name)] = (d.churches.find(x => x.key === s.church) || {}).label || s.church;
+    });
+
+    function options(slot, idx) {
+      const test = roleTest(slot.position);
+      const taken = {};
+      slots.forEach((s, j) => { if (j !== idx && s.name) taken[lc(s.name)] = true; });
+      const rows = state.people.map(p => {
+        const l = lc(p.name);
+        const fit = !test || p.roles.some(r => test.test(r));
+        const churchOk = !p.recommended.length || p.recommended.indexOf(c.code) >= 0;
+        const busy = elsewhere[l] ? 'sudah di ' + elsewhere[l] : taken[l] ? 'sudah di jadwal ini' : '';
+        const n = counts[l] || 0;
+        const tier = !p.active ? 3 : fit && churchOk && !busy ? 0 : fit ? 1 : 2;
+        const info = [n + 'x bulan ini'];
+        if (busy) info.push(busy);
+        if (fit && !churchOk) info.push('biasanya ' + p.recommended.join('/'));
+        if (!p.active) info.push(p.status);
+        return { name: p.name, tier, n, label: p.name + ' · ' + info.join(' · ') };
+      }).sort((a, b) => a.tier - b.tier || a.n - b.n || a.name.localeCompare(b.name));
+      const groups = ['Disarankan', 'Role cocok (lainnya)', 'Volunteer lain', 'Tidak aktif'];
+      const opt = r => '<option value="' + esc(r.name) + '"' + (lc(r.name) === lc(slot.name) ? ' selected' : '') + '>' + esc(r.label) + '</option>';
+      let html = '<option value="">— kosong —</option>';
+      if (slot.name && !personByName(slot.name)) html += '<option value="' + esc(slot.name) + '" selected>' + esc(slot.name) + ' · tidak ada di database</option>';
+      groups.forEach((g, t) => {
+        const list = rows.filter(r => r.tier === t);
+        if (list.length) html += '<optgroup label="' + g + '">' + list.map(opt).join('') + '</optgroup>';
+      });
+      return html;
+    }
+    function collect() {
+      const rows = document.querySelectorAll('#svRows .sv-row');
+      slots = [...rows].map(r => ({
+        position: r.querySelector('.pos-in').value.trim(),
+        name: r.querySelector('select').value,
+        confirmed: r.querySelector('.cf input').checked,
+        note: r.dataset.note || '',
+      }));
+      group = $('svGroup').value.trim();
+    }
+    function draw() {
+      const card = $('modalCard'), top = card.scrollTop;
+      openModal('<h3>' + esc(c.label) + ' · ' + esc(week ? week.label : '') + '</h3>' +
+        '<p class="sv-meta">' + fmtLong(date) + ' · ' + esc(c.name) + '</p>' +
+        '<label class="fld">Group<input id="svGroup" list="svGroups" value="' + esc(group) + '" placeholder="mis. GROUP 1A"></label>' +
+        '<datalist id="svGroups">' + d.groupOptions.map(g => '<option value="' + esc(g) + '">').join('') + '</datalist>' +
+        '<datalist id="svPos">' + d.positionTypes.map(p => '<option value="' + esc(p) + '">').join('') + '</datalist>' +
+        '<div class="sv-row sv-head-row"><span>Posisi</span><span>Nama</span><span title="Sudah konfirmasi">Konf.</span><span></span></div>' +
+        '<div class="sv-rows" id="svRows">' + slots.map((s, i) =>
+          '<div class="sv-row" data-note="' + esc(s.note || '') + '">' +
+            '<input class="pos-in" type="text" list="svPos" value="' + esc(s.position) + '">' +
+            '<select data-sv-name="' + i + '">' + options(s, i) + '</select>' +
+            '<label class="cf"><input type="checkbox"' + (s.confirmed ? ' checked' : '') + (s.name ? '' : ' disabled') + '></label>' +
+            '<button type="button" class="xbtn" data-sv-del="' + i + '" title="Hapus posisi">×</button></div>').join('') + '</div>' +
+        '<div><button type="button" class="mini" id="svAdd">+ Tambah posisi</button></div>' +
+        '<div class="form-err" id="svErr"></div>' +
+        '<div class="sv-foot">' + (existing.length ? '<button type="button" class="link" id="svClear">Hapus jadwal ini</button>' : '<span></span>') +
+        '<div class="modal-actions" style="margin:0"><button class="btn ghost" type="button" data-modal="no">Batal</button><button class="btn" type="button" id="svSave">Simpan</button></div></div>');
+      $('modalCard').classList.add('wide');
+      $('modalCard').scrollTop = top;
+      // Refresh the name lists in place (suggestions depend on the position and on who is already picked).
+      $('svRows').addEventListener('change', e => {
+        if (!e.target.matches('select, .pos-in')) return;
+        collect();
+        document.querySelectorAll('#svRows .sv-row').forEach((r, i) => {
+          r.querySelector('select').innerHTML = options(slots[i], i);
+          const cf = r.querySelector('.cf input');
+          cf.disabled = !slots[i].name;
+          if (!slots[i].name) cf.checked = false;
+        });
+      });
+      $('svRows').addEventListener('click', e => {
+        const del = e.target.closest('[data-sv-del]');
+        if (del) { collect(); slots.splice(Number(del.dataset.svDel), 1); draw(); }
+      });
+      $('svAdd').onclick = () => { collect(); slots.push({ position: '', name: '', confirmed: false, note: '' }); draw(); setTimeout(() => { const p = document.querySelectorAll('#svRows .pos-in'); p[p.length - 1].focus(); }, 30); };
+      $('svSave').onclick = () => {
+        collect();
+        if (slots.some(s => !s.position)) { $('svErr').textContent = 'Isi nama posisi yang masih kosong, atau hapus barisnya.'; return; }
+        busy($('svSave'), true, 'Menyimpan…');
+        api('saveService', { date, church: churchKey, group, slots })
+          .then(res => { closeModal(); renderSchedule(res); toast('Jadwal ' + c.label + ' tersimpan.'); })
+          .catch(err => { $('svErr').textContent = err.message; busy($('svSave'), false); });
+      };
+      if ($('svClear')) $('svClear').onclick = () => {
+        confirmBox('Hapus jadwal?', 'Jadwal <b>' + esc(c.label) + '</b> untuk ' + fmtLong(date) + ' dihapus.', 'Hapus').then(ok => {
+          if (!ok) { draw(); return; }
+          api('saveService', { date, church: churchKey, group: '', slots: [] })
+            .then(res => { renderSchedule(res); toast('Jadwal dihapus.'); }).catch(err => toast(err.message));
+        });
+      };
+    }
+    draw();
+  }
+
   // ---------- Demo server (only when the page is opened outside Apps Script) ----------
   function demoServer(fn, args) {
     const db = demoServer.db || (demoServer.db = {
@@ -1031,6 +1295,24 @@
       case 'changePassword': return { user: me };
       case 'saveVolunteer': return { data: Object.assign({}, DEMO, { user: me }), row: args[1].row || DEMO.people[0].id, changes: args[1].fields.length };
       case 'deleteVolunteer': return { data: Object.assign({}, DEMO, { user: me }) };
+      case 'getSchedule': case 'saveService': case 'setSlotConfirm': {
+        const month = (fn === 'getSchedule' ? args[1] : args[1].date) || new Date().toISOString().slice(0, 7);
+        const mo = String(month).slice(0, 7), [yy, mm] = mo.split('-').map(Number);
+        db.slots = db.slots || [];
+        if (fn === 'saveService') {
+          const r = args[1];
+          db.slots = db.slots.filter(x => !(x.date === r.date && x.church === r.church))
+            .concat(r.slots.map((x, i) => ({ date: r.date, week: '', church: r.church, group: r.group, order: i + 1, position: x.position, name: x.name, confirmed: x.confirmed, note: '' })));
+        }
+        if (fn === 'setSlotConfirm') { const x = db.slots.find(z => z.date === args[1].date && z.church === args[1].church && z.order === args[1].order); if (x) x.confirmed = args[1].confirmed; }
+        const weeks = [];
+        for (let dd = 1; dd <= 31; dd++) { const dt = new Date(yy, mm - 1, dd); if (dt.getMonth() !== mm - 1) break; if (dt.getDay() === 6) weeks.push({ date: mo + '-' + String(dd).padStart(2, '0'), label: 'WEEK ' + ['I', 'II', 'III', 'IV', 'V'][Math.floor((dd - 1) / 7)] }); }
+        return { month: mo, weeks, canEdit: true, slots: db.slots.filter(x => x.date.slice(0, 7) === mo),
+          churches: [{ key: 'CP', label: 'CP', name: 'Central Park', code: 'CP' }, { key: 'GANCIT', label: 'GANCIT', name: 'Gandaria City', code: 'GC' }, { key: 'PURI', label: 'PURI', name: 'Puri', code: 'Puri' }, { key: 'PLUIT', label: 'PLUIT', name: 'Pluit', code: 'Pluit' }],
+          defaultPositions: ['WL', 'CO-WL', 'SINGER 1 (GL)', 'SINGER 2', 'SINGER 3', 'SINGER 4', 'SINGER 5', 'LEAD KEYS', 'SYNTHE', 'GUITAR 1', 'BASS', 'DRUM', 'VIOLIN'],
+          positionTypes: ['WL', 'CO-WL', 'SINGER 1 (GL)', 'SINGER 2', 'SINGER 3', 'SINGER 4', 'SINGER 5', 'LEAD KEYS', 'SYNTHE', 'GUITAR 1', 'BASS', 'DRUM', 'VIOLIN', 'SINGER 6', 'GUITAR 2', 'SAXOPHONE'],
+          groupOptions: ['GROUP 1A', 'GROUP 1B', 'GROUP 2A', 'GROUP 2B', 'GROUP 3A', 'GROUP 3B', 'GROUP 4A', 'GROUP 4B'] };
+      }
       default: return true;
     }
   }
@@ -1107,6 +1389,7 @@
       churches.map(c => '<option' + (c === state.gl ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
     renderColMenu();
     render();
+    if (state.sched && state.page === 'jadwal') renderSchedule(state.sched);
   }
   function onError(err) {
     $('updated').textContent = 'Could not load data';
@@ -1401,6 +1684,12 @@
     const md = e.target.closest('[data-modal]');
     if (md) { closeModal(md.dataset.modal === 'yes'); return; }
     if (e.target === $('modal')) { closeModal(false); return; }
+    const jm = e.target.closest('[data-jm]');
+    if (jm) { shiftMonth(Number(jm.dataset.jm)); return; }
+    const sv = e.target.closest('[data-svc]');
+    if (sv) { serviceEditor(sv.dataset.date, sv.dataset.church); return; }
+    const ckb = e.target.closest('button[data-ck]');
+    if (ckb) { toggleConfirm(ckb); return; }
     const va = e.target.closest('[data-vact]');
     if (va) { onVolunteerAction(va.dataset.vact, va.dataset.vid); return; }
     const ua = e.target.closest('[data-uact]');
@@ -1441,7 +1730,7 @@
   $('sort').addEventListener('change', e => { state.sortKey = e.target.value; state.sortDir = 1; renderList(); });
   $('vGrid').onclick = () => setView('grid');
   $('vTable').onclick = () => setView('table');
-  $('refresh').onclick = () => (state.page === 'users' ? loadUsers() : load());
+  $('refresh').onclick = () => (state.page === 'users' ? loadUsers() : state.page === 'jadwal' ? (load(), loadSchedule(state.schedMonth)) : load());
   $('uq').addEventListener('input', renderUserList);
   document.addEventListener('submit', e => {
     if (e.target.id !== 'defForm') return;
