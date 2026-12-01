@@ -7,14 +7,17 @@ behind a login (same system as the AOG Youth Puri dashboard).
 - **Dashboard**: JML VOLUNTEER / AKTIF / NON AKTIF pills, Filter GL, 12 role boxes.
 - **Data Volunteer**: search, *Filter ☰* column picker (every column of the sheet), 4 filter dropdowns,
   table or cards, WhatsApp buttons, a detail panel with every field.
+- **Add / edit / remove volunteers** (Admin & Core Team): *+ Tambah volunteer* above the table, *Edit* / *Hapus*
+  in a volunteer's detail panel. Only changed cells are written; the No column (=SEQUENCE) is never touched.
+  Removed rows go to the **Arsip Volunteer** tab first; every change is written to **Log Perubahan**.
 - **Kelola Pengguna** (Admin & Core Team): add / edit / reset password / deactivate accounts, default password.
 - **Ganti password** and **Keluar**.
 
 ## Roles
 | Role | Data | Kelola Pengguna |
 |---|---|---|
-| **ADMIN** | everything | every account; the only one who can make Core Team / Admin; default password; delete accounts |
-| **CORE** (Core Team) | everything | User accounts only (add, edit, reset, deactivate) |
+| **ADMIN** | everything, incl. add / edit / remove volunteers | every account; the only one who can make Core Team / Admin; default password; delete accounts |
+| **CORE** (Core Team) | everything, incl. add / edit / remove volunteers | User accounts only (add, edit, reset, deactivate) |
 | **USER** | view only | — |
 
 ## Login (Authentication tab)
@@ -33,11 +36,12 @@ behind a login (same system as the AOG Youth Puri dashboard).
 | `Code.gs` | `doGet`, reading DATABASE AOG JKT |
 | `Auth.gs` | login, password hashing, sessions, lock-out |
 | `Users.gs` | Kelola pengguna |
+| `Volunteers.gs` | add / edit / remove volunteers, archive, change log |
 | `Index.html` | the whole page (login, sidebar, pages) |
 | `appsscript.json` | optional manifest |
 
 ## Deploy
-1. Apps Script project with `Code.gs`, `Auth.gs`, `Users.gs` (scripts) and `Index` (HTML).
+1. Apps Script project with `Code.gs`, `Auth.gs`, `Users.gs`, `Volunteers.gs` (scripts) and `Index` (HTML).
 2. **Deploy → New deployment → Web app**: *Execute as* **Me**, *Who has access* **Anyone**
    (the app asks for a login itself). After changes: **Manage deployments → ✏️ → New version → Deploy**.
 3. In the **Authentication** tab, type a password for your ADMIN row, open the web app and log in.

@@ -239,6 +239,7 @@ function publicUser_(s) {
     role: s.role,
     roleLabel: AUTH.ROLE_LABELS[s.role] || s.role,
     canManageUsers: s.role === 'ADMIN' || s.role === 'CORE',
+    canEdit: s.role === 'ADMIN' || s.role === 'CORE', // add / edit / remove volunteers
     isAdmin: s.role === 'ADMIN',
   };
 }

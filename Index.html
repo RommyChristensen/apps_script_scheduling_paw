@@ -344,6 +344,22 @@
     .roles-help .rolechip { margin-right: 8px; min-width: 86px; text-align: center; }
     .acct { max-width: 460px; display: flex; flex-direction: column; gap: 14px; padding: 22px; }
 
+    /* ---------- Volunteer form ---------- */
+    .modal-card.wide { width: min(820px, 100%); }
+    .vform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+    .vform .span2 { grid-column: 1 / -1; }
+    .fld textarea { resize: vertical; min-height: 64px; line-height: 1.45; }
+    .rchips { display: flex; flex-wrap: wrap; gap: 6px; text-transform: none; letter-spacing: 0; }
+    .rchip { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+    .rchip:hover { border-color: var(--ink); }
+    .rchip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .ckrow { display: flex; gap: 8px; flex-wrap: wrap; text-transform: none; letter-spacing: 0; }
+    .ckrow label { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+    .ckrow input { accent-color: var(--ink); margin: 0; }
+    .drawer-acts { display: flex; gap: 8px; margin-top: 16px; }
+    .dbtn { border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; border-radius: 999px; padding: 7px 16px; font-size: 12.5px; font-weight: 700; }
+    .dbtn:hover { border-color: var(--gold); color: var(--gold); }
+
     /* ---------- Modal + toast ---------- */
     .modal { position: fixed; inset: 0; z-index: 40; background: rgba(10,10,10,.45); display: grid; place-items: center; padding: 16px; }
     .modal-card { background: var(--paper); border-radius: 22px; width: min(460px, 100%); padding: 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.4); max-height: calc(100vh - 32px); overflow: auto; }
@@ -397,6 +413,7 @@
       .search kbd { display: none; }
       .grid { grid-template-columns: 1fr; }
       .field { grid-template-columns: 110px 1fr; }
+      .vform { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -515,6 +532,7 @@
           <input id="q" type="search" placeholder="Search…" autocomplete="off">
           <kbd>/</kbd>
         </label>
+        <button class="btn" data-vact="add" data-edit hidden>+ Tambah volunteer</button>
         <div class="colpick">
           <button class="colbtn" id="colBtn" aria-haspopup="true" title="Choose which columns are shown">
             Filter <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -682,6 +700,7 @@
     $('suRole').textContent = u.roleLabel || u.role;
     $('hello').innerHTML = 'Halo, <b>' + esc((u.name || u.username).split(' ')[0]) + '</b>';
     document.querySelectorAll('[data-mgr]').forEach(el => el.hidden = !u.canManageUsers);
+    document.querySelectorAll('[data-edit]').forEach(el => el.hidden = !u.canEdit);
   }
 
   function showPage(page) {
@@ -712,7 +731,7 @@
 
   // ---- Modal: confirm dialog / user form ----
   let modalDone = null;
-  function openModal(html) { $('modalCard').innerHTML = html; $('modal').hidden = false; }
+  function openModal(html) { $('modalCard').classList.remove('wide'); $('modalCard').innerHTML = html; $('modal').hidden = false; }
   function closeModal(result) { $('modal').hidden = true; if (modalDone) { const f = modalDone; modalDone = null; f(result); } }
   function confirmBox(title, text, okLabel) {
     return new Promise(resolve => {
@@ -845,6 +864,139 @@
       .then(ok => ok && run('deleteUser', [username], 'Akun dihapus.'));
   }
 
+  // ---------- Add / edit / remove volunteers (Admin & Core Team) ----------
+  const ROLE_BASE = ['Worship Leader', 'GL', 'Singer', 'SD', 'MD', 'Keyboardist', 'Synthe', 'Guitarist', 'Bassist', 'Drummer', 'Violinist', 'Saxophone'];
+  const CHURCH_CODES = ['CP', 'GC', 'Puri', 'Pluit'];
+  const canEdit = () => !!(state.user && state.user.canEdit);
+  const splitList = s => String(s || '').split(/\s*,\s*/).map(x => x.trim()).filter(Boolean);
+  function toISO(s) {
+    s = String(s || '').trim();
+    if (!s) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const t = Date.parse(s);
+    if (isNaN(t)) return '';
+    const d = new Date(t);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function formKind(c) {
+    const l = lc(c.label);
+    if (/^nama/.test(l)) return 'name';
+    if (l === 'role') return 'roles';
+    if (l === 'm/f') return 'mf';
+    if (l === 'recommended gl') return 'churches';
+    if (l === 'pelayanan dept lain') return 'yesno';
+    if (/tgl|tanggal|lahir/.test(l)) return 'date';
+    if (/e-?mail/.test(l)) return 'email';
+    if (/^(wa|whatsapp|no\.? ?wa|no\.? ?hp)$/.test(l)) return 'tel';
+    if (/alamat|notes?|catatan/.test(l)) return 'area';
+    return 'text';
+  }
+  /** The sheet's real columns (no "No", no virtual Field/Tags), in sheet order. */
+  const formColumns = () => state.columns.filter(c => !c.virtual && !/^no\.?$/i.test(c.label))
+    .sort((a, b) => Number(a.key.slice(1)) - Number(b.key.slice(1)));
+  // Initial value of a field as the form shows it (so untouched fields are never sent).
+  function initialValue(p, c) {
+    const v = p ? ((p.cells || {})[c.key] || '') : '';
+    const k = formKind(c);
+    if (k === 'date') return toISO(v);
+    if (k === 'roles' || k === 'churches') return splitList(v).join(', ');
+    return v;
+  }
+
+  function volunteerForm(p) {
+    const isNew = !p;
+    const cols = formColumns();
+    const roleOpts = ROLE_BASE.slice();
+    state.people.forEach(x => splitList((x.cells || {})[(cols.find(c => formKind(c) === 'roles') || {}).key]).forEach(r => {
+      if (!roleOpts.some(o => o.toLowerCase() === r.toLowerCase())) roleOpts.push(r);
+    }));
+    const lists = [];
+    const html = cols.map(c => {
+      const k = formKind(c), v = initialValue(p, c), id = 'vf_' + c.key, lab = esc(c.label);
+      if (k === 'name') return '<label class="fld span2">' + lab + ' *<input id="' + id + '" value="' + esc(v) + '" required></label>';
+      if (k === 'roles') {
+        const sel = splitList(v).map(x => x.toLowerCase());
+        const extra = splitList(v).filter(x => !roleOpts.some(o => o.toLowerCase() === x.toLowerCase()));
+        return '<div class="fld span2">' + lab + '<div class="rchips" id="' + id + '">' + roleOpts.concat(extra).map(o =>
+          '<button type="button" class="rchip' + (sel.indexOf(o.toLowerCase()) >= 0 ? ' on' : '') + '" data-role="' + esc(o) + '">' + esc(o) + '</button>').join('') + '</div></div>';
+      }
+      if (k === 'churches') {
+        const sel = splitList(v);
+        const opts = CHURCH_CODES.concat(sel.filter(x => CHURCH_CODES.indexOf(x) < 0));
+        return '<div class="fld">' + lab + '<div class="ckrow" id="' + id + '">' + opts.map(o =>
+          '<label><input type="checkbox" value="' + esc(o) + '"' + (sel.indexOf(o) >= 0 ? ' checked' : '') + '>' + esc(o) + '</label>').join('') + '</div></div>';
+      }
+      if (k === 'mf' || k === 'yesno') {
+        const opts = k === 'mf' ? [['', '–'], ['M', 'M (Laki-laki)'], ['F', 'F (Perempuan)']] : [['', '–'], ['Yes', 'Yes'], ['No', 'No']];
+        if (v && !opts.some(o => o[0] === v)) opts.push([v, v]);
+        return '<label class="fld">' + lab + '<select id="' + id + '">' + opts.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select></label>';
+      }
+      if (k === 'date') return '<label class="fld">' + lab + '<input id="' + id + '" type="date" value="' + esc(v) + '"></label>';
+      if (k === 'area') return '<label class="fld span2">' + lab + '<textarea id="' + id + '" rows="2">' + esc(v) + '</textarea></label>';
+      if (k === 'email' || k === 'tel') return '<label class="fld">' + lab + '<input id="' + id + '" type="' + k + '" value="' + esc(v) + '"' + (k === 'tel' ? ' placeholder="62812…"' : '') + '></label>';
+      // Plain text, with the existing values as suggestions when there are only a few.
+      const distinct = [...new Set(state.people.map(x => (x.cells || {})[c.key]).filter(Boolean))];
+      let list = '';
+      if (distinct.length && distinct.length <= 20) { list = ' list="dl_' + c.key + '"'; lists.push('<datalist id="dl_' + c.key + '">' + distinct.map(x => '<option value="' + esc(x) + '">').join('') + '</datalist>'); }
+      return '<label class="fld">' + lab + '<input id="' + id + '" value="' + esc(v) + '"' + list + '></label>';
+    }).join('');
+    openModal('<h3>' + (isNew ? 'Tambah volunteer' : 'Edit ' + esc(p.name)) + '</h3>' +
+      '<form id="volForm" class="vform">' + html + lists.join('') +
+      '<div class="form-err span2" id="vfErr"></div>' +
+      '<div class="modal-actions span2"><button class="btn ghost" type="button" data-modal="no">Batal</button><button class="btn" id="vfBtn" type="submit">' + (isNew ? 'Tambah' : 'Simpan') + '</button></div></form>');
+    $('modalCard').classList.add('wide');
+    setTimeout(() => { const n = cols.find(c => formKind(c) === 'name'); if (n) $('vf_' + n.key).focus(); }, 50);
+
+    $('volForm').addEventListener('click', e => {
+      const chip = e.target.closest('.rchip');
+      if (chip) chip.classList.toggle('on');
+    });
+    $('volForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const fields = [];
+      cols.forEach(c => {
+        const k = formKind(c), el = $('vf_' + c.key);
+        let value;
+        if (k === 'roles') value = [...el.querySelectorAll('.rchip.on')].map(b => b.dataset.role).join(', ');
+        else if (k === 'churches') value = [...el.querySelectorAll('input:checked')].map(i => i.value).join(', ');
+        else value = el.value.trim();
+        if (isNew ? value : value !== initialValue(p, c)) fields.push({ key: c.key, label: c.label, value });
+      });
+      if (!isNew && !fields.length) { closeModal(); toast('Tidak ada perubahan.'); return; }
+      busy($('vfBtn'), true, 'Menyimpan…');
+      api('saveVolunteer', { isNew, row: p && p.id, name: p && p.name, fields })
+        .then(res => {
+          closeModal(); onData(res.data);
+          toast(isNew ? 'Volunteer ditambahkan.' : res.changes ? 'Perubahan tersimpan.' : 'Tidak ada perubahan.');
+          if (state.page === 'data') openDrawer(res.row);
+        })
+        .catch(err => { $('vfErr').textContent = err.message; busy($('vfBtn'), false); });
+    });
+  }
+
+  function confirmDeleteVolunteer(p) {
+    openModal('<h3>Hapus volunteer?</h3>' +
+      '<p><b>' + esc(p.name) + '</b> dipindah ke tab <b>Arsip Volunteer</b> lalu dihapus dari DATABASE AOG JKT. Datanya masih tersimpan di arsip.</p>' +
+      '<label class="fld">Alasan (opsional)<input id="delReason" placeholder="mis. pindah ke Bandung"></label>' +
+      '<div class="form-err" id="delErr"></div>' +
+      '<div class="modal-actions"><button class="btn ghost" type="button" data-modal="no">Batal</button><button class="btn" id="delBtn" type="button">Hapus</button></div>');
+    $('delBtn').onclick = () => {
+      busy($('delBtn'), true, 'Menghapus…');
+      api('deleteVolunteer', { row: p.id, name: p.name, reason: $('delReason').value })
+        .then(res => { closeModal(); closeDrawer(); onData(res.data); toast(p.name + ' dihapus (ada di Arsip Volunteer).'); })
+        .catch(err => { $('delErr').textContent = err.message; busy($('delBtn'), false); });
+    };
+  }
+
+  function onVolunteerAction(act, id) {
+    if (!canEdit()) return;
+    if (act === 'add') { volunteerForm(null); return; }
+    const p = state.people.find(x => String(x.id) === String(id));
+    if (!p) return;
+    if (act === 'edit') volunteerForm(p);
+    if (act === 'delete') confirmDeleteVolunteer(p);
+  }
+
   // ---------- Demo server (only when the page is opened outside Apps Script) ----------
   function demoServer(fn, args) {
     const db = demoServer.db || (demoServer.db = {
@@ -856,7 +1008,7 @@
       ],
     });
     const labels = { USER: 'User', CORE: 'Core Team', ADMIN: 'Admin' };
-    const me = { username: 'rommy', name: 'Rommy Christensen', role: 'ADMIN', roleLabel: 'Admin', canManageUsers: true, isAdmin: true };
+    const me = { username: 'rommy', name: 'Rommy Christensen', role: 'ADMIN', roleLabel: 'Admin', canManageUsers: true, canEdit: true, isAdmin: true };
     const payload = () => ({
       users: db.users.map(u => Object.assign({}, u, { roleLabel: labels[u.role], self: u.username === me.username, canManage: true })),
       roles: ['USER', 'CORE', 'ADMIN'].map(k => ({ key: k, label: labels[k] })), isAdmin: true, defaultSet: !!db.def, defaultMeta: db.def,
@@ -877,6 +1029,8 @@
       case 'deleteUser': db.users = db.users.filter(u => u.username !== args[1]); return payload();
       case 'setDefaultPassword': db.def = { by: 'rommy', at: 'baru saja' }; return payload();
       case 'changePassword': return { user: me };
+      case 'saveVolunteer': return { data: Object.assign({}, DEMO, { user: me }), row: args[1].row || DEMO.people[0].id, changes: args[1].fields.length };
+      case 'deleteVolunteer': return { data: Object.assign({}, DEMO, { user: me }) };
       default: return true;
     }
   }
@@ -1215,7 +1369,9 @@
       '<div class="drawer-head"><button class="close" id="closeDrawer" aria-label="Close">✕</button>' +
         '<div class="avatar">' + esc(initials(p.name)) + '</div><h3>' + esc(p.name) + '</h3>' +
         '<div class="role">' + esc(p.role || 'No role') + '</div>' +
-        '<div class="status' + (p.active ? '' : ' off') + '"><span class="dot ' + (p.active ? 'on' : 'off') + '"></span>' + esc(p.status) + '</div></div>' +
+        '<div class="status' + (p.active ? '' : ' off') + '"><span class="dot ' + (p.active ? 'on' : 'off') + '"></span>' + esc(p.status) + '</div>' +
+        (canEdit() ? '<div class="drawer-acts"><button class="dbtn" data-vact="edit" data-vid="' + p.id + '">Edit</button><button class="dbtn" data-vact="delete" data-vid="' + p.id + '">Hapus</button></div>' : '') +
+      '</div>' +
       '<div class="drawer-body">' + rows.join('') + notes.join('') + '</div>';
     $('drawer').classList.add('open');
     $('drawer').setAttribute('aria-hidden', 'false');
@@ -1245,6 +1401,8 @@
     const md = e.target.closest('[data-modal]');
     if (md) { closeModal(md.dataset.modal === 'yes'); return; }
     if (e.target === $('modal')) { closeModal(false); return; }
+    const va = e.target.closest('[data-vact]');
+    if (va) { onVolunteerAction(va.dataset.vact, va.dataset.vid); return; }
     const ua = e.target.closest('[data-uact]');
     if (ua) { onUserAction(ua.dataset.uact, ua.dataset.u); return; }
     if (e.target.closest('#addUser')) { if (state.users) userForm(null); return; }
