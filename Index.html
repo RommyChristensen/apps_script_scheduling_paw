@@ -97,31 +97,11 @@
     /* ---------- Layout ---------- */
     .wrap { max-width: 1320px; margin: 0 auto; padding: 0 32px 48px; }
 
-    .layout { display: grid; grid-template-columns: 270px 1fr; gap: 26px; align-items: start; }
 
-    /* ---------- Filters ---------- */
-    .filters { position: sticky; top: 16px; }
-    .filters-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; background: var(--paper); }
-    .filters-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .filters-head h2 { font-size: 15px; margin: 0; font-weight: 800; }
+
+    /* ---------- Small text button ---------- */
     .link { background: none; border: 0; padding: 0; font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
     .link:hover { color: var(--ink); }
-    .group { padding: 14px 0; border-top: 1px solid var(--line); }
-    .group:first-of-type { border-top: 0; }
-    .group-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      border: 1px solid var(--line); background: var(--paper); border-radius: 999px;
-      padding: 6px 11px; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
-      transition: border-color .15s, background .15s, color .15s;
-    }
-    .chip:hover { border-color: var(--ink); }
-    .chip .n { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .chip.on .n { color: var(--gold); }
-    .chip.zero { opacity: .4; }
-
-    .mobile-toggle { display: none; }
 
     /* ---------- Toolbar ---------- */
     .toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
@@ -167,17 +147,73 @@
     .card-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--line); padding-top: 12px; }
     .note-flag { font-size: 11px; font-weight: 700; color: var(--muted); }
 
+    /* ---------- Data Volunteer ---------- */
+    .data-head { margin: 4px 0 18px; }
+    .section-pill { display: inline-block; background: var(--ink); color: #fff; border-radius: 999px; padding: 13px 28px; font-weight: 800; font-size: 14px; letter-spacing: .05em; text-transform: uppercase; }
+    .colpick { position: relative; }
+    .colbtn { border: 0; background: var(--ink); color: #fff; border-radius: 999px; padding: 12px 18px; font-size: 13px; font-weight: 700; display: inline-flex; gap: 8px; align-items: center; }
+    .colbtn .n { color: var(--gold); font-weight: 700; }
+    .colmenu {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 15; width: 300px; max-height: 440px; overflow: auto;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 14px;
+      box-shadow: 0 24px 48px -20px rgba(0,0,0,.3);
+    }
+    .colmenu[hidden] { display: none; }
+    .colmenu-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 6px 10px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+    .colmenu-head b { font-size: 13px; }
+    .colmenu-head .acts { display: flex; gap: 10px; }
+    .colmenu label { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .colmenu label:hover { background: var(--soft); }
+    .colmenu input { accent-color: var(--ink); width: 16px; height: 16px; margin: 0; }
+    .colmenu .lock { margin-left: auto; font-size: 11px; color: var(--muted); font-weight: 500; }
+    .colmenu .virt { margin-left: auto; font-size: 10.5px; color: #8a6d24; font-weight: 700; }
+
+    .rowfilters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    .rf { display: flex; flex-direction: column; gap: 5px; }
+    .rf span { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-left: 4px; }
+    .rf select {
+      appearance: none; -webkit-appearance: none; width: 100%; border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px 34px 10px 12px; font-size: 13px; font-weight: 600; outline: none; cursor: pointer; background-color: var(--paper);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center;
+    }
+    .rf select:hover, .rf select:focus { border-color: var(--ink); }
+    .rf.set select { background-color: var(--ink); color: #fff; border-color: var(--ink);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c9a54b' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+
     /* ---------- Table ---------- */
-    .table-wrap { border: 1px solid var(--line); border-radius: var(--radius); overflow: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 860px; }
-    th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; padding: 12px 14px; background: var(--soft); position: sticky; top: 0; cursor: pointer; user-select: none; white-space: nowrap; }
-    th.sorted { color: var(--ink); }
-    td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; }
-    tbody tr { cursor: pointer; transition: background .1s; }
-    tbody tr:hover { background: #fafafa; }
-    td.name { font-weight: 700; }
-    td .sub { color: var(--muted); font-size: 12px; font-weight: 500; }
-    td.notes { color: var(--ink-2); max-width: 280px; }
+    .table-wrap { border: 1px solid var(--line); border-radius: var(--radius); overflow: auto; max-height: 78vh; }
+    table { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+    th {
+      text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700;
+      padding: 13px 12px; background: var(--soft); position: sticky; top: 0; z-index: 2; cursor: pointer; user-select: none; vertical-align: bottom; line-height: 1.35;
+    }
+    th:hover, th.sorted { color: var(--ink); }
+    th .arr { color: var(--gold); margin-left: 4px; }
+    td { padding: 11px 12px; border-top: 1px solid var(--line); vertical-align: middle; white-space: nowrap; background: var(--paper); }
+    th.sticky, td.sticky { position: sticky; left: 0; }
+    th.sticky { z-index: 3; }
+    td.sticky { z-index: 1; box-shadow: 1px 0 0 var(--line); }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover td { background: #fafafa; }
+    td.name { font-weight: 700; white-space: normal; min-width: 150px; max-width: 180px; }
+    th { max-width: 110px; }
+    th.sticky { max-width: none; }
+    td.name.off { color: var(--muted); }
+    .badge { display: inline-block; border: 1.5px solid var(--ink); border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; margin-right: 4px; }
+    .tag { display: inline-block; background: var(--ink); color: #fff; border-radius: 6px; padding: 3px 7px; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; margin-right: 4px; }
+    .st { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--gold-soft); color: #6f5719; max-width: 136px; }
+    .st .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .st.off { background: #ededed; color: var(--muted); }
+    .wa { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; display: inline-grid; place-items: center; transition: transform .15s, color .15s; }
+    .wa:hover { transform: scale(1.08); color: var(--gold); }
+    .clamp { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; width: 190px; line-height: 1.4; }
+    a.lnk { color: var(--ink); text-decoration: underline; text-decoration-color: #cfcfcf; text-underline-offset: 3px; }
+    a.lnk:hover { text-decoration-color: var(--gold); }
+    .nil { color: #c8c8c8; }
+    .reset { margin-left: 4px; }
+    .wa-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; border-radius: 999px; padding: 8px 14px 8px 10px; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .wa-btn:hover { color: var(--gold); }
 
     /* ---------- Drawer ---------- */
     .scrim { position: fixed; inset: 0; background: rgba(10,10,10,.45); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
@@ -215,11 +251,7 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 960px) {
-      .layout { grid-template-columns: 1fr; }
-      .filters { position: static; }
-      .mobile-toggle { display: inline-flex; }
-      .filters-card { display: none; }
-      .filters.open .filters-card { display: block; margin-bottom: 14px; }
+      .rowfilters { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 720px) {
       .top { padding: 18px 16px 0; }
@@ -235,6 +267,12 @@
       .dash-head > div:last-child { width: 100%; }
       .refresh span { display: none; }
       .search { min-width: 100%; order: -1; }
+      .colmenu { right: auto; left: 0; width: min(300px, calc(100vw - 32px)); }
+      .clamp { width: 200px; }
+      .toolbar { gap: 8px; }
+      .toolbar > .select { flex: 1; min-width: 0; }
+      .colbtn { padding: 11px 14px; }
+      td.name { min-width: 130px; max-width: 150px; }
       .search kbd { display: none; }
       .grid { grid-template-columns: 1fr; }
       .field { grid-template-columns: 110px 1fr; }
@@ -271,45 +309,37 @@
       <div class="boxes" id="boxes"></div>
     </section>
 
-    <div class="layout">
-      <aside class="filters" id="filters">
-        <div class="filters-card">
-          <div class="filters-head">
-            <h2>Filters</h2>
-            <button class="link" id="clearAll">Clear all</button>
-          </div>
-          <div id="groups"></div>
+    <section class="data" id="dataSection">
+      <div class="data-head"><span class="section-pill">Data Volunteer</span></div>
+      <div class="toolbar">
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search…" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <div class="colpick">
+          <button class="colbtn" id="colBtn" aria-haspopup="true" title="Choose which columns are shown">
+            Filter <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span class="n" id="colCount"></span>
+          </button>
+          <div class="colmenu" id="colMenu" hidden></div>
         </div>
-      </aside>
-
-      <section>
-        <div class="toolbar">
-          <label class="search">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="q" type="search" placeholder="Search name, role, notes…" autocomplete="off">
-            <kbd>/</kbd>
-          </label>
-          <button class="select mobile-toggle" id="mobileFilters">Filters <span id="filterCount"></span></button>
-          <select class="select" id="sort" aria-label="Sort">
-            <option value="name">Sort: Name A–Z</option>
-            <option value="role">Sort: Role</option>
-            <option value="church">Sort: Gereja Lokal</option>
-            <option value="status">Sort: Status</option>
-          </select>
-          <div class="seg" role="tablist" aria-label="View">
-            <button id="vGrid" class="on" title="Cards"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
-            <button id="vTable" title="Table"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-          </div>
+        <select class="select" id="sort" aria-label="Urutkan" title="Urutkan"></select>
+        <div class="seg" role="tablist" aria-label="View">
+          <button id="vTable" title="Table"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <button id="vGrid" title="Cards"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
         </div>
+      </div>
 
-        <div class="result-line">
-          <div id="count"></div>
-          <div class="active-tags" id="activeTags"></div>
-        </div>
+      <div class="rowfilters" id="rowFilters"></div>
 
-        <div id="list"></div>
-      </section>
-    </div>
+      <div class="result-line">
+        <div id="count"></div>
+        <div class="active-tags" id="activeTags"></div>
+      </div>
+
+      <div id="list"></div>
+    </section>
   </main>
   <footer>PAW AOG JKT <span class="brand-dot"></span> Data from <b>DATABASE AOG JKT</b></footer>
 
@@ -324,12 +354,61 @@
     { key: 'church', title: 'Gereja Lokal',     get: p => [p.church] },
     { key: 'role',   title: 'Role',             get: p => p.roles.length ? p.roles : ['No role'] },
   ];
-  const state = { gl: '', people: [], q: '', sort: 'name', view: 'grid', sel: { status: new Set(), pengg: new Set(), church: new Set(), role: new Set() } };
+  const state = {
+    gl: '', people: [], columns: [], visible: new Set(), q: '', sortKey: '', sortDir: 1, view: 'table',
+    sel: { status: new Set(), pengg: new Set(), church: new Set(), role: new Set() },
+  };
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const lc = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
 
   try { const v = localStorage.getItem('paw-view'); if (v === 'table' || v === 'grid') state.view = v; } catch (e) {}
+
+  // ---------- Columns ("Filter ☰") ----------
+  // Shown by default, in this order (from the mockup). Everything else in the sheet comes after, hidden.
+  const DEFAULT_COLS = ['nama', 'nij', 'pengembalaan', 'penggembalaan', 'tahun join servo', 'field pelayanan', 'tags',
+    'tgl lahir', 'alamat', 'status pelayanan', 'wa'];
+  // GL / SD / MD in the Role column are shown as "Tags"; the rest of Role is "Field Pelayanan".
+  const TAG_RE = /^(gl|sd|md|group leader|singer director|music director)$/i;
+  const fieldOf = p => p.roles.filter(r => !TAG_RE.test(r));
+  const tagsOf = p => p.roles.filter(r => TAG_RE.test(r))
+    .map(r => /group/i.test(r) ? 'GL' : /singer dir/i.test(r) ? 'SD' : /music dir/i.test(r) ? 'MD' : r.toUpperCase());
+
+  function kindOf(c) {
+    const l = lc(c.label);
+    if (c.key === 'v_field') return 'field';
+    if (c.key === 'v_tags') return 'tags';
+    if (/^nama/.test(l)) return 'name';
+    if (/^status pelayanan/.test(l)) return 'status';
+    if (/^(wa|whatsapp|no\.? ?wa|no\.? ?hp)$/.test(l)) return 'wa';
+    if (/e-?mail/.test(l)) return 'email';
+    if (/^(instagram|ig)$/.test(l)) return 'ig';
+    if (/alamat|notes?|catatan/.test(l)) return 'long';
+    if (/tgl|tanggal|lahir|date/.test(l)) return 'date';
+    return 'text';
+  }
+  function buildColumns(cols) {
+    const list = (cols || []).map(c => ({ key: c.key, label: c.label }));
+    const roleAt = list.findIndex(c => lc(c.label) === 'role');
+    list.splice(roleAt >= 0 ? roleAt + 1 : list.length, 0,
+      { key: 'v_field', label: 'Field Pelayanan', virtual: true }, { key: 'v_tags', label: 'Tags', virtual: true });
+    list.forEach(c => c.kind = kindOf(c));
+    const rank = c => { const i = DEFAULT_COLS.indexOf(lc(c.label)); return i < 0 ? 100 : i; };
+    return list.map((c, i) => ({ c, i })).sort((a, b) => (rank(a.c) - rank(b.c)) || (a.i - b.i)).map(x => x.c);
+  }
+  function loadVisible() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('paw-cols') || 'null'); } catch (e) {}
+    const want = Array.isArray(saved) && saved.length ? saved : DEFAULT_COLS;
+    state.visible = new Set(state.columns.filter(c => c.kind === 'name' || want.indexOf(lc(c.label)) >= 0).map(c => c.key));
+  }
+  function saveVisible() {
+    try { localStorage.setItem('paw-cols', JSON.stringify(state.columns.filter(c => state.visible.has(c.key)).map(c => lc(c.label)))); } catch (e) {}
+  }
+  const val = (p, c) => c.key === 'v_field' ? fieldOf(p).join(', ')
+    : c.key === 'v_tags' ? tagsOf(p).join(', ')
+    : ((p.cells || {})[c.key] || '');
 
   // ---------- Data ----------
   function load() {
@@ -342,14 +421,23 @@
   }
   function onData(res) {
     state.people = res.people || [];
+    state.columns = buildColumns(res.columns);
+    loadVisible();
+    if (!state.columns.some(c => c.key === state.sortKey)) {
+      const n = state.columns.find(c => c.kind === 'name');
+      state.sortKey = n ? n.key : ''; state.sortDir = 1;
+    }
+    state.people.forEach(p => {
+      p._hay = [p.name, p.role, p.status, p.church, p.pengg, p.notes].concat(Object.values(p.cells || {})).join(' ').toLowerCase();
+    });
     const t = new Date(res.updatedAt || Date.now());
     $('updated').textContent = 'Updated per ' + t.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) +
       ', ' + t.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-    // Gereja Lokal options for the dashboard filter.
     const churches = [...new Set(state.people.map(p => p.church))].sort();
+    if (churches.indexOf(state.gl) < 0) state.gl = '';
     $('gl').innerHTML = '<option value="">Semua Gereja Lokal</option>' +
       churches.map(c => '<option' + (c === state.gl ? ' selected' : '') + '>' + esc(c) + '</option>').join('');
-    if (churches.indexOf(state.gl) < 0) state.gl = '';
+    renderColMenu();
     render();
   }
   function onError(err) {
@@ -357,38 +445,43 @@
     $('list').innerHTML = '<div class="error"><b>Something went wrong.</b><br><span style="color:var(--muted)">' + esc(err && err.message || err) + '</span></div>';
   }
 
-  // ---------- Filtering ----------
+  // ---------- Filtering & sorting ----------
   function matches(p, skipKey) {
     for (const g of GROUPS) {
       if (g.key === skipKey) continue;
       const set = state.sel[g.key];
       if (set.size && !g.get(p).some(v => set.has(v))) return false;
     }
-    if (state.q) {
-      const hay = [p.name, p.role, p.status, p.church, p.pengg, p.notes, p.deptName, p.recommended.join(' ')].join(' ').toLowerCase();
-      if (!state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
-    }
+    if (state.q && !state.q.toLowerCase().split(/\s+/).every(w => p._hay.includes(w))) return false;
     return true;
+  }
+  function compare(a, b, c) {
+    const x = val(a, c), y = val(b, c);
+    if (c.kind === 'date') {
+      const dx = Date.parse(x), dy = Date.parse(y);
+      if (!isNaN(dx) && !isNaN(dy)) return dx - dy;
+    }
+    return x.localeCompare(y, 'id', { numeric: true, sensitivity: 'base' });
   }
   function filtered() {
     const list = state.people.filter(p => matches(p));
-    const by = state.sort;
-    list.sort((a, b) => by === 'name' ? a.name.localeCompare(b.name)
-      : (String(a[by === 'role' ? 'role' : by]).localeCompare(String(b[by === 'role' ? 'role' : by])) || a.name.localeCompare(b.name)));
+    const c = state.columns.find(c => c.key === state.sortKey);
+    if (c) list.sort((a, b) => {
+      const ea = !val(a, c), eb = !val(b, c);
+      if (ea !== eb) return ea ? 1 : -1; // empty cells always last
+      return compare(a, b, c) * state.sortDir || a.name.localeCompare(b.name);
+    });
     return list;
   }
 
   // ---------- Render ----------
   function render() {
-    renderStats();
-    renderGroups();
-    renderList();
-    renderActiveTags();
-  }
-
-  function renderStats() {
     renderPills();
     renderBoxes();
+    renderRowFilters();
+    renderSort();
+    renderList();
+    renderActiveTags();
   }
 
   // ---- The three black pills (all churches). Click = filter the list by status. ----
@@ -413,6 +506,7 @@
     state.sel.status.clear();
     if (!same) target.forEach(v => state.sel.status.add(v));
     render();
+    if (!same && key !== 'all') scrollToData();
   }
 
   // ---- Dashboard boxes, counted from the Role column ("GL, Singer", "Keyboardist, MD", ...) ----
@@ -446,7 +540,7 @@
         '<div class="bn">' + people.length + '</div></button>';
     }).join('');
   }
-  // Clicking a box shows those people in the list below (same church as the dashboard filter).
+  // Clicking a box shows those people in the table (same church as the dashboard filter).
   function onBox(i) {
     const tags = tagsFor(BOXES[i][2]);
     if (!tags.length) return;
@@ -458,40 +552,103 @@
       if (state.gl) state.sel.church.add(state.gl);
     }
     render();
-    if (!same) document.querySelector('.layout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!same) scrollToData();
   }
+  const scrollToData = () => $('dataSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-  function renderGroups() {
-    $('groups').innerHTML = GROUPS.map(g => {
+  // ---- Row filters: 4 dropdowns above the table ----
+  function renderRowFilters() {
+    $('rowFilters').innerHTML = GROUPS.map(g => {
       // Count each option against the other active filters, so the numbers stay meaningful.
       const counts = {};
       state.people.forEach(p => g.get(p).forEach(v => counts[v] = counts[v] || 0));
       state.people.filter(p => matches(p, g.key)).forEach(p => g.get(p).forEach(v => counts[v]++));
       const opts = Object.keys(counts).sort((a, b) => g.key === 'status'
-        ? (/^aktif/i.test(b) - /^aktif/i.test(a)) || a.localeCompare(b)
-        : a.localeCompare(b));
-      return '<div class="group"><div class="group-title">' + g.title + '</div><div class="chips">' +
-        opts.map(v => {
-          const on = state.sel[g.key].has(v);
-          return '<button class="chip' + (on ? ' on' : '') + (!counts[v] && !on ? ' zero' : '') +
-            '" data-g="' + g.key + '" data-v="' + esc(v) + '">' + esc(v) + ' <span class="n">' + counts[v] + '</span></button>';
-        }).join('') + '</div></div>';
+        ? (/^aktif/i.test(b) - /^aktif/i.test(a)) || a.localeCompare(b) : a.localeCompare(b));
+      const set = state.sel[g.key];
+      let cur = '';
+      if (set.size === 1) cur = [...set][0];
+      else if (set.size > 1) cur = g.key === 'status' && sameSet(set, statusesWhere(true)) ? '__active'
+        : g.key === 'status' && sameSet(set, statusesWhere(false)) ? '__inactive' : '__multi';
+      const opt = (v, label) => '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(label) + '</option>';
+      let html = opt('', 'Semua');
+      if (g.key === 'status') html += opt('__active', 'Semua Aktif') + opt('__inactive', 'Semua Non Aktif');
+      if (cur === '__multi') html += opt('__multi', set.size + ' dipilih');
+      html += opts.map(v => opt(v, v + ' (' + counts[v] + ')')).join('');
+      return '<label class="rf' + (set.size ? ' set' : '') + '"><span>' + g.title + '</span><select data-rf="' + g.key + '">' + html + '</select></label>';
     }).join('');
-    const n = GROUPS.reduce((s, g) => s + state.sel[g.key].size, 0);
-    $('filterCount').textContent = n ? '(' + n + ')' : '';
+  }
+  function onRowFilter(key, v) {
+    if (v === '__multi') return;
+    const set = state.sel[key];
+    set.clear();
+    if (v === '__active') statusesWhere(true).forEach(x => set.add(x));
+    else if (v === '__inactive') statusesWhere(false).forEach(x => set.add(x));
+    else if (v) set.add(v);
+    render();
   }
 
   function renderActiveTags() {
     const tags = [];
     GROUPS.forEach(g => state.sel[g.key].forEach(v => tags.push('<span class="tag-x">' + esc(v) +
       '<button data-g="' + g.key + '" data-v="' + esc(v) + '" aria-label="Remove">×</button></span>')));
+    if (tags.length || state.q) tags.push('<button class="link reset" id="resetAll">Reset</button>');
     $('activeTags').innerHTML = tags.join('');
   }
 
-  function statusHtml(p) {
-    return '<span class="status' + (p.active ? '' : ' off') + '"><span class="dot ' + (p.active ? 'on' : 'off') + '"></span>' + esc(p.status) + '</span>';
+  // ---- Sort dropdown (any column) ----
+  function renderSort() {
+    $('sort').innerHTML = state.columns.map(c =>
+      '<option value="' + c.key + '"' + (c.key === state.sortKey ? ' selected' : '') + '>↕ ' + esc(c.label) + '</option>').join('');
   }
 
+  // ---- Column picker ----
+  function renderColMenu() {
+    const shown = state.columns.filter(c => state.visible.has(c.key)).length;
+    $('colCount').textContent = shown + '/' + state.columns.length;
+    $('colMenu').innerHTML =
+      '<div class="colmenu-head"><b>Kolom yang ditampilkan</b><span class="acts">' +
+        '<button class="link" data-cols="all">Semua</button><button class="link" data-cols="default">Default</button></span></div>' +
+      state.columns.map(c => {
+        const lock = c.kind === 'name';
+        return '<label><input type="checkbox" data-col="' + c.key + '"' + (state.visible.has(c.key) ? ' checked' : '') + (lock ? ' disabled' : '') + '>' +
+          esc(c.label) + (lock ? '<span class="lock">selalu tampil</span>' : c.virtual ? '<span class="virt">dari Role</span>' : '') + '</label>';
+      }).join('');
+  }
+  function setCols(mode) {
+    if (mode === 'all') state.visible = new Set(state.columns.map(c => c.key));
+    else { try { localStorage.removeItem('paw-cols'); } catch (e) {} loadVisible(); }
+    saveVisible(); renderColMenu(); renderList();
+  }
+
+  // ---- Cells ----
+  const WA_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15.01L2 22l5.1-1.33A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.03.8.81-2.95-.2-.31A8.2 8.2 0 1 1 12 20.2zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31c-.23.25-.86.84-.86 2.06 0 1.21.88 2.38 1 2.55.13.16 1.74 2.66 4.22 3.73.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.47-.29z"/></svg>';
+  const waNumber = s => {
+    let d = String(s || '').replace(/\D/g, '');
+    if (d.startsWith('0')) d = '62' + d.slice(1); else if (d.startsWith('8')) d = '62' + d;
+    return d.length >= 9 ? d : '';
+  };
+  const statusPill = p => '<span class="st' + (p.active ? '' : ' off') + '" title="' + esc(p.status) + '"><span class="dot ' + (p.active ? 'on' : 'off') + '"></span><span class="txt">' + esc(p.status) + '</span></span>';
+  function cellHtml(p, c) {
+    const v = val(p, c);
+    if (c.kind === 'status') return statusPill(p);
+    if (c.kind === 'field') return v ? fieldOf(p).map(r => '<span class="badge">' + esc(r) + '</span>').join('') : '<span class="nil">–</span>';
+    if (c.kind === 'tags') return v ? tagsOf(p).map(t => '<span class="tag">' + esc(t) + '</span>').join('') : '<span class="nil">–</span>';
+    if (!v) return '<span class="nil">–</span>';
+    if (c.kind === 'wa') {
+      const n = waNumber(v);
+      return n ? '<a class="wa" href="https://wa.me/' + n + '" target="_blank" rel="noopener" title="Chat WhatsApp +' + n + '">' + WA_ICON + '</a>' : esc(v);
+    }
+    if (c.kind === 'email') return '<a class="lnk" href="mailto:' + esc(v) + '">' + esc(v) + '</a>';
+    if (c.kind === 'ig') {
+      const h = v.replace(/^@/, '').trim();
+      return /^[\w.]+$/.test(h) ? '<a class="lnk" href="https://instagram.com/' + esc(h) + '" target="_blank" rel="noopener">@' + esc(h) + '</a>' : esc(v);
+    }
+    if (c.kind === 'long') return '<div class="clamp" title="' + esc(v) + '">' + esc(v) + '</div>';
+    return esc(v);
+  }
+
+  // ---- List: table (default) or cards ----
   function renderList() {
     const list = filtered();
     $('count').innerHTML = 'Showing <b>' + list.length + '</b> of ' + state.people.length + ' volunteers';
@@ -508,37 +665,44 @@
           '<div><div class="card-name">' + esc(p.name) + '</div><div class="card-role">' + esc(p.role || 'No role') + '</div></div></div>' +
           '<div class="meta"><span class="pill">' + esc(p.church) + '</span><span class="pill outline">' + esc(p.pengg) + '</span>' +
           (p.gender ? '<span class="pill outline">' + esc(p.gender) + '</span>' : '') + '</div>' +
-          '<div class="card-foot">' + statusHtml(p) + (p.notes ? '<span class="note-flag">NOTE</span>' : '') + '</div>' +
+          '<div class="card-foot">' + statusPill(p) + (p.notes ? '<span class="note-flag">NOTE</span>' : '') + '</div>' +
         '</button>').join('') + '</div>';
-    } else {
-      const cols = [['name', 'Name'], ['role', 'Role'], ['church', 'Gereja Lokal'], ['pengg', 'Penggembalaan'], ['status', 'Status'], ['notes', 'Notes']];
-      $('list').innerHTML = '<div class="table-wrap"><table><thead><tr>' +
-        cols.map(([k, t]) => '<th data-sort="' + k + '" class="' + (state.sort === k ? 'sorted' : '') + '">' + t + (state.sort === k ? ' ↓' : '') + '</th>').join('') +
-        '</tr></thead><tbody>' + list.map(p =>
-          '<tr data-id="' + p.id + '"><td class="name">' + esc(p.name) + (p.gender ? ' <span class="sub">· ' + esc(p.gender) + '</span>' : '') + '</td>' +
-          '<td>' + esc(p.role) + '</td><td>' + esc(p.church) + '</td><td>' + esc(p.pengg) + '</td><td>' + statusHtml(p) + '</td>' +
-          '<td class="notes">' + esc(p.notes) + '</td></tr>').join('') + '</tbody></table></div>';
+      return;
     }
+    const cols = state.columns.filter(c => state.visible.has(c.key));
+    $('list').innerHTML = '<div class="table-wrap"><table><thead><tr>' +
+      cols.map(c => '<th data-sort="' + c.key + '" class="' + (c.kind === 'name' ? 'sticky ' : '') + (state.sortKey === c.key ? 'sorted' : '') + '">' +
+        esc(c.kind === 'name' ? 'Nama Volunteer' : c.label) +
+        (state.sortKey === c.key ? '<span class="arr">' + (state.sortDir > 0 ? '↑' : '↓') + '</span>' : '') + '</th>').join('') +
+      '</tr></thead><tbody>' + list.map(p => '<tr data-id="' + p.id + '">' + cols.map(c =>
+        c.kind === 'name'
+          ? '<td class="name sticky' + (p.active ? '' : ' off') + '">' + esc(p.name) + '</td>'
+          : '<td>' + cellHtml(p, c) + '</td>').join('') + '</tr>').join('') +
+      '</tbody></table></div>';
   }
 
-  // ---------- Drawer ----------
+  // ---------- Drawer: every field of the person ----------
   function openDrawer(id) {
     const p = state.people.find(x => String(x.id) === String(id));
     if (!p) return;
-    const field = (k, v) => v ? '<div class="field"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>' : '';
+    const rows = [], notes = [];
+    state.columns.forEach(c => {
+      if (['name', 'status', 'field', 'tags'].indexOf(c.kind) >= 0 || lc(c.label) === 'role') return;
+      const v = val(p, c);
+      if (!v) return;
+      if (/notes?|catatan/i.test(c.label)) { notes.push('<div class="notes-box"><div class="k">' + esc(c.label) + '</div>' + esc(v) + '</div>'); return; }
+      let html = esc(v);
+      if (c.kind === 'wa' && waNumber(v)) html = '<a class="wa-btn" href="https://wa.me/' + waNumber(v) + '" target="_blank" rel="noopener">' + WA_ICON + ' +' + waNumber(v) + '</a>';
+      else if (c.kind === 'email' || c.kind === 'ig') html = cellHtml(p, c);
+      rows.push('<div class="field"><div class="k">' + esc(c.label) + '</div><div class="v">' + html + '</div></div>');
+    });
+    const tags = tagsOf(p);
     $('drawer').innerHTML =
       '<div class="drawer-head"><button class="close" id="closeDrawer" aria-label="Close">✕</button>' +
         '<div class="avatar">' + esc(initials(p.name)) + '</div><h3>' + esc(p.name) + '</h3>' +
-        '<div class="role">' + esc(p.role || 'No role') + '</div>' + statusHtml(p) + '</div>' +
-      '<div class="drawer-body">' +
-        field('Gereja Lokal', esc(p.church)) +
-        field('Penggembalaan', esc(p.pengg)) +
-        field('Gender', esc(p.gender === 'F' ? 'Female' : p.gender === 'M' ? 'Male' : p.gender)) +
-        field('Assigned GL', p.assignedGL ? 'Group ' + esc(p.assignedGL) : '') +
-        field('Can serve at', p.recommended.map(c => '<span class="pill" style="margin:0 4px 4px 0;display:inline-block">' + esc(c) + '</span>').join('')) +
-        field('Other dept.', p.deptLain ? 'Yes' + (p.deptName ? ' · ' + esc(p.deptName) : '') : 'No') +
-        (p.notes ? '<div class="notes-box"><div class="k">Notes</div>' + esc(p.notes) + '</div>' : '') +
-      '</div>';
+        '<div class="role">' + esc(p.role || 'No role') + '</div>' +
+        '<div class="status' + (p.active ? '' : ' off') + '"><span class="dot ' + (p.active ? 'on' : 'off') + '"></span>' + esc(p.status) + '</div></div>' +
+      '<div class="drawer-body">' + rows.join('') + notes.join('') + '</div>';
     $('drawer').classList.add('open');
     $('drawer').setAttribute('aria-hidden', 'false');
     $('scrim').classList.add('open');
@@ -552,33 +716,46 @@
 
   // ---------- Events ----------
   document.addEventListener('click', e => {
+    // Column picker: toggle / close when clicking elsewhere.
+    if (e.target.closest('#colBtn')) { $('colMenu').hidden = !$('colMenu').hidden; return; }
+    if (!e.target.closest('.colpick')) $('colMenu').hidden = true;
+    const colsBtn = e.target.closest('[data-cols]');
+    if (colsBtn) { setCols(colsBtn.dataset.cols); return; }
+    if (e.target.closest('a')) return; // WA / email / IG links open normally
+    if (e.target.closest('#resetAll')) { GROUPS.forEach(g => state.sel[g.key].clear()); state.q = ''; $('q').value = ''; render(); return; }
     const pill = e.target.closest('[data-pill]');
     if (pill) { onPill(pill.dataset.pill); return; }
     const box = e.target.closest('[data-box]');
     if (box) { onBox(Number(box.dataset.box)); return; }
     const chip = e.target.closest('[data-g]');
-    if (chip) {
-      const set = state.sel[chip.dataset.g], v = chip.dataset.v;
-      set.has(v) ? set.delete(v) : set.add(v);
-      render();
-      return;
+    if (chip) { state.sel[chip.dataset.g].delete(chip.dataset.v); render(); return; }
+    const th = e.target.closest('th[data-sort]');
+    if (th) {
+      if (state.sortKey === th.dataset.sort) state.sortDir = -state.sortDir;
+      else { state.sortKey = th.dataset.sort; state.sortDir = 1; }
+      renderSort(); renderList(); return;
     }
     const item = e.target.closest('[data-id]');
-    if (item) { openDrawer(item.dataset.id); return; }
-    const th = e.target.closest('th[data-sort]');
-    if (th) { state.sort = th.dataset.sort === 'notes' ? 'name' : th.dataset.sort; $('sort').value = state.sort; renderList(); }
+    if (item) openDrawer(item.dataset.id);
+  });
+  document.addEventListener('change', e => {
+    const rf = e.target.closest('select[data-rf]');
+    if (rf) { onRowFilter(rf.dataset.rf, rf.value); return; }
+    const cb = e.target.closest('input[data-col]');
+    if (cb) {
+      cb.checked ? state.visible.add(cb.dataset.col) : state.visible.delete(cb.dataset.col);
+      saveVisible(); renderColMenu(); renderList();
+    }
   });
   $('q').addEventListener('input', e => { state.q = e.target.value.trim(); render(); });
-  $('sort').addEventListener('change', e => { state.sort = e.target.value; renderList(); });
-  $('clearAll').onclick = () => { GROUPS.forEach(g => state.sel[g.key].clear()); state.q = ''; $('q').value = ''; render(); };
+  $('sort').addEventListener('change', e => { state.sortKey = e.target.value; state.sortDir = 1; renderList(); });
   $('vGrid').onclick = () => setView('grid');
   $('vTable').onclick = () => setView('table');
-  $('mobileFilters').onclick = () => $('filters').classList.toggle('open');
   $('refresh').onclick = load;
   $('gl').addEventListener('change', e => { state.gl = e.target.value; renderBoxes(); });
   $('scrim').onclick = closeDrawer;
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeDrawer();
+    if (e.key === 'Escape') { closeDrawer(); $('colMenu').hidden = true; }
     if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); }
   });
   function setView(v) {
@@ -589,18 +766,29 @@
 
   // ---------- Demo data (only used when opened outside Apps Script) ----------
   const DEMO = (() => {
+    const labels = ['No', 'Nama', 'Role', 'M/F', 'Status Pelayanan', 'Gereja Lokal', 'Pengembalaan', 'Assigned GL', 'Recommended GL',
+      'Notes', 'Pelayanan Dept Lain', 'Dept lain', 'NIJ', 'WA', 'Email', 'Tgl Lahir', 'Tahun Join Servo', 'Alamat',
+      'Status dalam Penggembalaan', 'Instagram', 'Catatan (Full Database)'];
+    const columns = labels.map((l, i) => ({ key: 'c' + (i + 1), label: l }));
     const first = ['Andre', 'Bella', 'Clara', 'Daniel', 'Elisa', 'Felix', 'Grace', 'Hana', 'Ivan', 'Joy', 'Kevin', 'Laura', 'Mario', 'Nadia', 'Oscar', 'Priska', 'Rafael', 'Sarah', 'Timo', 'Vania', 'Willy', 'Yosua', 'Zara', 'Bima'];
     const last = ['Santoso', 'Wijaya', 'Halim', 'Tanoto', 'Gunawan', 'Lim', 'Pratama', 'Susanto'];
     const roles = ['Worship Leader', 'GL, Singer', 'Singer, SD', 'Singer', 'Keyboardist, MD', 'Drummer', 'Bassist', 'Guitarist', 'Synthe', 'Violinist', 'Keyboardist'];
     const status = ['Aktif', 'Aktif', 'Aktif', 'Aktif', 'Active – With Notes', 'Cuti - Intern/Kelas Sabtu', 'On Hold - Pengembalaan', 'Tidak di Jakarta'];
     const church = ['Central Park', 'Central Park', 'Puri', 'Gandaria City', 'Pluit'];
     const pengg = ['AOG Youth', 'AOG Youth', 'AOG Youth', 'AOG Teens', 'YA'];
-    return { updatedAt: new Date().toISOString(), people: first.map((f, i) => {
-      const role = roles[i % roles.length], st = status[(i * 3) % status.length];
-      return { id: i + 3, name: f + ' ' + last[i % last.length], role, roles: role.split(',').map(s => s.trim()),
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return { updatedAt: new Date().toISOString(), columns, people: first.map((f, i) => {
+      const name = f + ' ' + last[i % last.length], role = roles[i % roles.length], st = status[(i * 3) % status.length];
+      const p = { id: i + 3, name, role, roles: role.split(',').map(s => s.trim()),
         gender: i % 2 ? 'F' : 'M', status: st, active: /^(aktif|active)/i.test(st), church: church[i % church.length],
-        pengg: pengg[i % pengg.length], assignedGL: String(1 + i % 4), recommended: ['CP', 'GC', 'Puri', 'Pluit'].slice(0, 1 + i % 4),
-        notes: i % 4 === 0 ? 'Bisa melayani 2x sebulan.' : '', deptLain: i % 5 === 0, deptName: i % 5 === 0 ? 'Multimedia' : '' };
+        pengg: pengg[i % pengg.length], notes: i % 4 === 0 ? 'Bisa melayani 2x sebulan.' : '' };
+      const vals = [String(i + 1), name, role, p.gender, st, p.church, p.pengg, String(1 + i % 4), ['CP', 'CP, GC', 'Puri, CP', 'GC, Pluit'][i % 4],
+        p.notes, i % 5 === 0 ? 'Yes' : 'No', i % 5 === 0 ? 'Multimedia' : '', String(22000000 + i * 137), '62812000' + String(1000 + i),
+        f.toLowerCase() + '@example.com', String(1 + i % 27).padStart(2, '0') + ' ' + months[i % 12] + ' ' + (2000 + i % 9),
+        String(2019 + i % 7), 'Jl. Contoh No. ' + (i + 1) + ', Jakarta Barat', ['Member', 'Sponsor', 'CG Leader', 'Coach'][i % 4],
+        '@' + f.toLowerCase(), i % 6 === 0 ? 'Contoh catatan' : ''];
+      p.cells = {}; columns.forEach((c, j) => p.cells[c.key] = vals[j] || '');
+      return p;
     }) };
   })();
 

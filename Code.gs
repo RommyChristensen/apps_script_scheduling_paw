@@ -35,9 +35,18 @@ function doGet() {
 function getVolunteers() {
   const sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
   if (!sheet) throw new Error('Sheet "' + SHEET_NAME + '" not found.');
-  const values = sheet.getDataRange().getValues();
+  const range = sheet.getDataRange();
+  const values = range.getValues();
+  const display = range.getDisplayValues(); // exactly what the sheet shows (dates, NIJ, ...)
   const norm = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toUpperCase();
   const header = (values[HEADER_ROW - 1] || []).map(norm);
+
+  // Every column with a header, for the "Filter ☰" column picker.
+  const columns = [];
+  (display[HEADER_ROW - 1] || []).forEach((h, i) => {
+    const label = String(h).replace(/\s+/g, ' ').trim();
+    if (label) columns.push({ key: 'c' + i, label });
+  });
 
   const col = {};
   Object.keys(COLUMNS).forEach(k => {
@@ -74,7 +83,11 @@ function getVolunteers() {
       notes: clean(row[col.notes]),
       deptLain: /^(yes|ya|true)$/i.test(clean(row[col.deptLain])),
       deptName: clean(row[col.deptName]),
+      cells: columns.reduce((o, c) => {
+        o[c.key] = String(display[r][Number(c.key.slice(1))] || '').trim();
+        return o;
+      }, {}),
     });
   }
-  return { people, updatedAt: new Date().toISOString() };
+  return { columns, people, updatedAt: new Date().toISOString() };
 }
